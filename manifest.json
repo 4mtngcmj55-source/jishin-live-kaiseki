@@ -1,0 +1,15 @@
+{
+  "name": "地震ライブと解析",
+  "short_name": "地震ライブ",
+  "description": "日本の地震をリアルタイムに監視・解析し、津波避難の行き先を調べるアプリ",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1720",
+  "theme_color": "#0f1720",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

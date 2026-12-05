@@ -1,0 +1,15 @@
+# 別のリポジトリで管理するアプリ
+英語リアルタイム翻訳アプリ/
+
+# 秘密の情報・ログイン情報（念のため）
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+
+# Windowsが自動で作るファイル
+Thumbs.db
+desktop.ini
