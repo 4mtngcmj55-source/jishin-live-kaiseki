@@ -4727,8 +4727,8 @@ setInterval(kmJma, 2000);
 
 /* ================= 揺れた人（P2P地震情報 地震感知情報 561：1人ずつの「揺れた！」報告） ================= */
 // 報告した人の地域の真ん中あたりに、1人1つの緑の小さな点を描く（同じ地域の点は少しずらす）。3分で消える。
-// 1件だけぽつんと来る報告は、いたずら・誤操作が多いので、1分間に6件以上来たとき（または揺れた報告の解析結果が出ているとき）だけ描く。
-const FELT_KEEP = 3 * 60e3, FELT_BURST = 6;
+// 1件だけの報告も、すべて描く（誤操作の報告がまじることもある）。
+const FELT_KEEP = 3 * 60e3, FELT_BURST = 1;
 const felt = {list: [], on: false, layer: L.layerGroup().addTo(map)};
 function onFelt(m, test){
   const a = P2P_AREA[+m.area]; if (!a) return;
