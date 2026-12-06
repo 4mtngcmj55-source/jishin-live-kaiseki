@@ -338,6 +338,9 @@ details.other > summary:hover{color:var(--text)}
 .leaflet-kmPane-pane{mix-blend-mode:multiply;pointer-events:none}
 .leaflet-kmPane-pane img,.leaflet-kmCalPane-pane img{image-rendering:pixelated}
 .leaflet-kmCalPane-pane{pointer-events:none}
+/* 画像の左上の枠（南西諸島）と題名を、本土の重ねから外し、枠だけを本当の位置に重ねる */
+.km-main{clip-path:polygon(49.4% 0,100% 0,100% 100%,0 100%,0 54.4%,31.7% 54.4%,49.4% 35.9%)}
+.km-inset{clip-path:polygon(0 13%,49.4% 13%,49.4% 35.9%,31.7% 54.4%,0 54.4%)}
 .km-cal-img{filter:sepia(1) saturate(8) hue-rotate(-30deg)}
 .km-map-badge{background:rgba(255,255,255,.96);color:#14202c;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22);display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .km-map-badge i{width:8px;height:8px;border-radius:50%;background:var(--quake)}
@@ -572,8 +575,8 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
           </div>
           <div class="km-scale"><i style="background:#0000cd"></i><i style="background:#00a0ff"></i><i style="background:#00e0a0"></i><i style="background:#60f000"></i><i style="background:#f0f000"></i><i style="background:#ff9000"></i><i style="background:#ff2000"></i><i style="background:#c00000"></i></div>
           <div class="km-scl" id="kmScl"></div>
-          <label class="sw km-sw"><input type="checkbox" id="kmOnMap"><span class="swt">地図に重ねる<small>位置はだいたいです</small></span><i></i></label>
-          <details class="km-cal" id="kmCal"><summary>位置合わせ</summary>
+          <label class="sw km-sw"><input type="checkbox" id="kmOnMap"><span class="swt">地図に重ねる</span><i></i></label>
+          <details class="km-cal" id="kmCal"><summary>位置の微調整</summary>
             <div class="muted">強震モニタの海岸線（赤い線）を地図に合わせてください。</div>
             <div class="km-calg">
               <span>上下</span><button type="button" data-cal="n,1,s,1">↑</button><button type="button" data-cal="n,-1,s,-1">↓</button>
@@ -4629,10 +4632,14 @@ const KM_MODE = {
   jma: {path: 'jma_s', scl: ['揺れなし', '震度1', '3', '5', '7']},
   pga: {path: 'acmap_s', scl: ['0.01', '0.1', '1', '10', '100', '1000 gal']}
 };
-// 地図に重ねる位置（強震モニタの画像の四隅の緯度・経度のだいたいの値。位置合わせで変えられる）
-const KM_BOUNDS0 = {n:46.3, s:23.4, w:121.6, e:148.6};
-const km = {mode:'jma', on:true, onMap:false, b:{...KM_BOUNDS0}, layer:null, cal:null, badge:null, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
-try { km.onMap = localStorage.getItem('jishinLive.kmMap') === '1'; const b = JSON.parse(localStorage.getItem('jishinLive.kmBounds') || 'null'); if (b && ['n','s','w','e'].every(k => isFinite(b[k]))) km.b = b; } catch (_) {}
+// 地図に重ねる位置：強震モニタの画像の四隅の緯度・経度。
+// 画像はメルカトル図法で、利尻・根室・隠岐・能登・対馬などの位置から求めた。
+// 左上の枠の中の南西諸島は、本当の位置から（経度−6.12°、メルカトルで−0.2936）ずらして描かれているので、
+// その枠だけを切り出して本当の位置に戻す（那覇・石垣・宮古・奄美で確かめた）。
+const KM_BOUNDS0 = {n:45.704, s:30.319, w:128.6, e:145.9};
+const KM_INSET = {dlng:-6.123, dmerc:-0.2936};
+const km = {mode:'jma', on:true, onMap:false, b:{...KM_BOUNDS0}, layer:null, inset:null, cal:null, badge:null, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
+try { km.onMap = localStorage.getItem('jishinLive.kmMap') === '1'; const b = JSON.parse(localStorage.getItem('jishinLive.kmBounds2') || 'null'); if (b && ['n','s','w','e'].every(k => isFinite(b[k]))) km.b = b; } catch (_) {}
 try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; if (localStorage.getItem('jishinLive.kmMode') === 'pga') km.mode = 'pga'; } catch (_) {}
 const KM_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
 function kmStamp(d){
@@ -4667,6 +4674,7 @@ async function kmTick(){
     if (mode !== km.mode){ km.busy = false; return; } // 読んでいる間に切り替えた
     $('kmRt').src = n.src;
     if (km.layer) km.layer.setUrl(n.src);
+    if (km.inset) km.inset.setUrl(n.src);
     if (km.badge) km.badge.getContainer().innerHTML = '<i></i>' + (mode === 'pga' ? '加速度 ' : '震度 ') + t.hms;
     $('kmTime').textContent = t.hms;
     $('kmMsg').textContent = '';
@@ -4711,14 +4719,18 @@ $('kmMode').addEventListener('click', e => {
 map.createPane('kmPane'); map.getPane('kmPane').style.zIndex = 420;
 map.createPane('kmCalPane'); map.getPane('kmCalPane').style.zIndex = 421;
 const kmLL = () => [[km.b.s, km.b.w], [km.b.n, km.b.e]];
+const kmInsetLL = () => [[mercLat(mercY(km.b.s) + KM_INSET.dmerc), km.b.w + KM_INSET.dlng], [mercLat(mercY(km.b.n) + KM_INSET.dmerc), km.b.e + KM_INSET.dlng]];
 const KmBadge = L.Control.extend({options:{position:'bottomleft'}, onAdd(){ const d = L.DomUtil.create('div', 'km-map-badge'); d.innerHTML = '<i></i>強震モニタ'; return d; }});
 function kmMapApply(){
   if (km.onMap){
-    if (!km.layer) km.layer = L.imageOverlay($('kmRt').getAttribute('src') || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', kmLL(), {pane:'kmPane', opacity:.95, interactive:false}).addTo(map);
+    const src0 = $('kmRt').getAttribute('src') || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+    if (!km.layer) km.layer = L.imageOverlay(src0, kmLL(), {pane:'kmPane', opacity:.95, interactive:false, className:'km-main'}).addTo(map);
+    if (!km.inset) km.inset = L.imageOverlay(src0, kmInsetLL(), {pane:'kmPane', opacity:.95, interactive:false, className:'km-inset'}).addTo(map);
     if (!km.badge) km.badge = new KmBadge().addTo(map);
     map.attributionControl.addAttribution(KM_CREDIT);
   } else {
     if (km.layer){ map.removeLayer(km.layer); km.layer = null; }
+    if (km.inset){ map.removeLayer(km.inset); km.inset = null; }
     if (km.badge){ km.badge.remove(); km.badge = null; }
     map.attributionControl.removeAttribution(KM_CREDIT);
   }
@@ -4729,9 +4741,10 @@ const KM_CREDIT = '揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_bl
 // 位置合わせ：開いている間だけ、強震モニタの海岸線（白地図）を赤く重ねる
 function kmCalApply(){
   const open = $('kmCal').open && km.onMap;
-  if (open && !km.cal) km.cal = L.imageOverlay(KM + 'CommonImg/base_map_w.gif', kmLL(), {pane:'kmCalPane', opacity:.55, interactive:false, className:'km-cal-img'}).addTo(map);
+  if (open && !km.cal) km.cal = L.imageOverlay(KM + 'CommonImg/base_map_w.gif', kmLL(), {pane:'kmCalPane', opacity:.55, interactive:false, className:'km-cal-img km-main'}).addTo(map);
   if (!open && km.cal){ map.removeLayer(km.cal); km.cal = null; }
   if (km.layer) km.layer.setBounds(L.latLngBounds(kmLL()));
+  if (km.inset) km.inset.setBounds(L.latLngBounds(kmInsetLL()));
   if (km.cal) km.cal.setBounds(L.latLngBounds(kmLL()));
   $('kmCalV').textContent = '北' + km.b.n.toFixed(2) + ' 南' + km.b.s.toFixed(2) + ' 西' + km.b.w.toFixed(2) + ' 東' + km.b.e.toFixed(2);
 }
@@ -4743,7 +4756,7 @@ $('kmCal').addEventListener('click', e => {
     for (let i = 0; i < a.length; i += 2) km.b[a[i]] = +(km.b[a[i]] + st * +a[i+1]).toFixed(3);
   } else if (e.target.id === 'kmCalReset') km.b = {...KM_BOUNDS0};
   else return;
-  try { localStorage.setItem('jishinLive.kmBounds', JSON.stringify(km.b)); } catch (_) {}
+  try { localStorage.setItem('jishinLive.kmBounds2', JSON.stringify(km.b)); } catch (_) {}
   kmCalApply();
 });
 function kmApply(){
