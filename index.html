@@ -7,8 +7,9 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="地震ライブ">
 <link rel="stylesheet" href="lib/leaflet/leaflet.min.css">
@@ -392,7 +393,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 /* 上のバー */
 header{height:56px;gap:14px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .brand{display:flex;align-items:center;gap:9px}
-.logo{width:30px;height:30px;border-radius:9px;background:var(--quake);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,77,85,.18)}
+.logo{width:30px;height:30px;border-radius:9px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .logo svg{width:19px;height:19px}
 header h1{font-size:17px;letter-spacing:.02em}
 .conn{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
@@ -552,7 +553,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 13 3-16 3 14 2-5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <header>
-  <div class="brand"><span class="logo"><svg><use href="#i-wave"/></svg></span><h1>地震ライブ</h1></div>
+  <div class="brand"><img class="logo" src="icon.svg" alt=""><h1>地震ライブ</h1></div>
   <div class="conn">
     <div class="status"><span id="dotQ" class="dot"></span>地震情報</div>
     <div class="status"><span id="dotE" class="dot"></span>速報</div>
