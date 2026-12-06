@@ -1831,12 +1831,12 @@ function renderWavePanel(force){
   panelShown = w.id;
   el.style.display = 'block';
   el.innerHTML = '<button class="x" id="waveClose">×</button><div class="wt">' + esc(w.title) + '</div><div class="ws">' + esc(w.sub || '') + '</div>' +
-    (estOn ? '<div id="estNote" class="' + (estWhyNot(w) ? 'no' : 'muted') + '">' + esc(estNoteText(w)) + '</div>' + (estWhyNot(w) ? '' : estLegend(w)) : '') +
+    (estOn && !estBanned(w) ? '<div id="estNote" class="' + (estWhyNot(w) ? 'no' : 'muted') + '">' + esc(estNoteText(w)) + '</div>' + (estWhyNot(w) ? '' : estLegend(w)) : '') +
     '<div class="wclock">' + (w.kind === 'replay' ? '円が表している時刻（再現）' : '現在の時刻') + '<b id="waveClock">--時--分--秒</b>' + (w.timeNote ? esc(w.timeNote) : '') + '</div>' +
     '<div class="muted">青い点線＝P波、赤＝S波（イメージ）</div>' +
-    '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" id="estOnBox"' + (estOn ? ' checked' : '') + '> S波が通った所に推定震度を描く</label>';
+    (estBanned(w) ? '' : '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" id="estOnBox"' + (estOn ? ' checked' : '') + '> S波が通った所に推定震度を描く</label>');
   $('waveClose').onclick = () => { for (const id of [...waves.keys()]) stopWave(id); };
-  $('estOnBox').onchange = e => {
+  if ($('estOnBox')) $('estOnBox').onchange = e => {
     estOn = e.target.checked; try { localStorage.setItem('jishinLive.estOn', estOn ? '1' : '0'); } catch (_) {}
     for (const x of waves.values()){ if (estOn) ensureEst(x); else dropEst(x); }
     if (estOn) queueEstGround();
@@ -1862,8 +1862,12 @@ function estIntensity(M, dep, h){
 const estClass = I => I >= 6.5 ? 70 : I >= 6 ? 60 : I >= 5.5 ? 55 : I >= 5 ? 50 : I >= 4.5 ? 45 : I >= 3.5 ? 40 : I >= 2.5 ? 30 : I >= 1.5 ? 20 : I >= .5 ? 10 : 0;
 const EST_S = [10, 20, 30, 40, 45, 50, 55, 60, 70];
 const EST_RGB = EST_S.map(v => { const n = parseInt(scaleColor(v)[0].slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; });
+// 緊急地震速報の震源から各地の震度を計算して出すことは、気象業務法の「地震動の予報」に当たり許可が要るため、
+// 緊急地震速報のあいだは描かない（描くのは、地震が終わったあとの再生だけ）。
+const estBanned = w => !!w && w.kind === 'eew';
 function estWhyNot(w){
   if (!w) return '';
+  if (estBanned(w)) return '';
   if (w.mag == null || !(w.mag > 0)) return '規模が分からないため、推定震度は描けません。';
   if ((w.depth || 0) > 150) return '深さ150kmより深い地震のため、推定震度は描きません。';
   if (w.assumption) return '仮定震源（震源がまだ決まっていない）のため、推定震度は描きません。';
@@ -1919,7 +1923,7 @@ async function loadEstGround(){
 }
 
 async function ensureEst(w){
-  if (!estOn || w.mag == null || !(w.mag > 0) || (w.depth || 0) > 150 || w.assumption || w.noDepth){ dropEst(w); return; }
+  if (!estOn || estBanned(w) || w.mag == null || !(w.mag > 0) || (w.depth || 0) > 150 || w.assumption || w.noDepth){ dropEst(w); return; }
   const key = [w.lat, w.lng, w.depth || 0, w.mag].join(',');
   if (w.estKey === key) return; // 同じ震源・規模なら作り直さない
   const old = w.est; w.estKey = key; w.estErr = '';
