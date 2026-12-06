@@ -347,6 +347,22 @@ details.other > summary:hover{color:var(--text)}
 .km-cal-img{filter:sepia(1) saturate(8) hue-rotate(-30deg)}
 .km-map-badge{background:rgba(255,255,255,.96);color:#14202c;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22);display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .km-map-badge i{width:8px;height:8px;border-radius:50%;background:var(--quake)}
+.km.nomap .km-map{aspect-ratio:auto;min-height:0;padding:16px 10px;background:var(--panel2)}
+.km.nomap .km-map img{display:none}
+.km.nomap .km-msg{position:static;color:var(--muted)}
+.km.nomap .km-scale,.km.nomap .km-scl,.km.nomap .km-sw,.km.nomap .km-cal{display:none}
+.uq{margin-top:10px;border:1px solid #6b2a2f;background:#2a1014;border-radius:12px;padding:10px 12px}
+.uq-h{display:flex;align-items:center;gap:8px;font-weight:800}
+.uq-h i{width:9px;height:9px;border-radius:50%;background:var(--quake);animation:kmb 1s ease-out infinite}
+.uq-h small{margin-left:auto;font-weight:400;color:var(--muted);font-size:11px}
+.uq-l{margin-top:6px;display:grid;gap:4px}
+.uq-r{display:grid;grid-template-columns:1fr auto 48px;gap:8px;align-items:center;font-size:13px}
+.uq-r b{font-variant-numeric:tabular-nums;text-align:right}
+.uq-bar{height:6px;border-radius:3px;background:#3a1d22;overflow:hidden}
+.uq-bar i{display:block;height:100%;background:var(--quake)}
+.uq-n{font-size:11px;color:var(--muted);margin-top:6px}
+.uqm{border-radius:50%;background:rgba(255,77,85,.35);border:2px solid #ff4d55;box-shadow:0 0 0 4px rgba(255,77,85,.15);animation:uqp 1.6s ease-out infinite}
+@keyframes uqp{0%{box-shadow:0 0 0 0 rgba(255,77,85,.5)}100%{box-shadow:0 0 0 14px rgba(255,77,85,0)}}
 .km-jma{margin-top:10px}
 .km-jma:empty{display:none}
 .km-jma button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:10px;background:var(--panel2)}
@@ -590,8 +606,9 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
             <div class="km-calf"><label>動かす量 <select id="kmStep"><option value="0.5">大</option><option value="0.1" selected>中</option><option value="0.02">小</option></select></label><button type="button" id="kmCalReset" class="sm">元に戻す</button></div>
             <div class="km-calv" id="kmCalV"></div>
           </details>
+          <div class="uq" id="uqBox" hidden></div>
           <div class="km-jma" id="kmJma"></div>
-          <div class="km-src">強震モニタ（<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">防災科研</a>）・震度は気象庁の発表</div>
+          <div class="km-src">強震モニタ（<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">防災科研</a>）・揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・震度は気象庁の発表</div>
         </div>
       </div>
       <div class="section" id="hereNow" hidden></div>
@@ -648,6 +665,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>道路・建物・水面・鉄道・崖・田畑などの記号：<a href="https://github.com/gsi-cyberjapan/gsimaps-vector-experiment" target="_blank" rel="noopener">国土地理院ベクトルタイル提供実験</a>（地理院地図Vector）を加工して作成。</li>
     <li>指定緊急避難場所（津波）：出典：国土地理院ウェブサイト（<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">https://www.gsi.go.jp/bousaichiri/hinanbasho.html</a>）。</li>
     <li>津波浸水想定：出典：「ハザードマップポータルサイト」（<a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html" target="_blank" rel="noopener">オープンデータ</a>）、PDL1.0。このアプリの作成者が地図に重ね、区域の内か外かを判定しています。</li>
+    <li>揺れた報告：<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a> の地震感知情報（利用者の報告をまとめたもの）。地域の位置は P2P地震情報の地域コード表（epsp-specifications、MIT License、© 2018 takuya (P2PQuake)）を使っています。</li>
     <li>今の揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタ</a>（防災科学技術研究所）の画像を、見ている人のブラウザが防災科研から直接読み込んで表示しています（このアプリでは保存・配信していません）。</li>
     <li>地質図：産総研地質調査総合センター，<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">20万分の1日本シームレス地質図V2</a>。</li>
     <li>自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>）。</li>
@@ -2102,6 +2120,7 @@ function handle(m, live){
   if (m.code === 551){ const res = ingest(m); if (live) onLive551(res); }
   else if (m.code === 552){ handleTsunami(m); if (live) alertTsunami(m); }
   else if (m.code === 556 && live) fromP2P556(m);
+  else if (m.code === 9611 && live) onUserQuake(m);
 }
 
 /* ================= 解析 ================= */
@@ -4692,7 +4711,7 @@ async function kmTick(){
     if (km.inset) km.inset.setUrl(n.src);
     if (km.badge) km.badge.getContainer().innerHTML = '<i></i>' + (mode === 'pga' ? '加速度 ' : '震度 ') + t.hms;
     $('kmTime').textContent = t.hms;
-    $('kmMsg').textContent = ''; km.lastOk = Date.now(); km.srcOk = true;
+    $('kmMsg').textContent = ''; km.lastOk = Date.now(); km.srcOk = true; $('kmoni').classList.remove('nomap');
     try { localStorage.setItem('jishinLive.kmSrc', kmSrc); } catch (_) {}
     $('kmDot').classList.add('on');
     km.ok++; km.fail = 0;
@@ -4709,7 +4728,7 @@ async function kmTick(){
     if (km.fail >= 3 && !km.srcOk && km.tried < KM_SRCS.length - 1){
       km.tried++; kmSrc = (kmSrc + 1) % KM_SRCS.length; km.fail = 0; km.delay = 3;
       $('kmBase').removeAttribute('src'); $('kmBase').src = kmUrl() + 'CommonImg/base_map_w.gif';
-    } else if (km.fail >= 3){ $('kmDot').classList.remove('on');
+    } else if (km.fail >= 3){ $('kmDot').classList.remove('on'); if (!km.lastOk) $('kmoni').classList.add('nomap');
       $('kmMsg').innerHTML = '強震モニタに接続できません（' + sinceTag(from) + '）<br><a class="km-open" href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタを開く</a>'; }
     else if (!km.lastOk) $('kmMsg').innerHTML = '読み込み中… ' + sinceTag(from);
   }
@@ -4795,6 +4814,43 @@ $('kmBase').onerror = () => { $('kmBase').style.visibility = 'hidden'; };
 $('kmBase').onload = () => { $('kmBase').style.visibility = ''; };
 kmApply(); kmMapApply();
 setInterval(kmTick, 1000);
+
+/* ================= 揺れた報告（P2P地震情報 地震感知情報の解析結果 9611） ================= */
+// 利用者の「揺れた」という報告を、P2P地震情報が地域ごとにまとめて、地震の数秒〜十数秒後に配信する。
+// 地震計のデータではないので、間違い（いたずら・勘違い）もありうる。信頼度の低い地域は出さない。
+const P2P_AREA = {"10":["北海道 石狩",43.062,141.354],"15":["北海道 渡島",41.82,140.753],"20":["北海道 檜山",41.859,140.128],"25":["北海道 後志",42.902,140.756],"30":["北海道 空知",43.198,141.767],"35":["北海道 上川",43.808,142.439],"40":["北海道 留萌",43.935,141.656],"45":["北海道 宗谷",45.398,141.7],"50":["北海道 網走",44.027,144.261],"55":["北海道 胆振",42.321,140.972],"60":["北海道 日高",42.173,142.768],"65":["北海道 十勝",42.93,143.208],"70":["北海道 釧路",42.977,144.345],"75":["北海道 根室",43.33,145.585],"100":["青森津軽",40.759,140.428],"105":["青森三八上北",40.61,141.325],"106":["青森下北",41.293,141.183],"110":["岩手沿岸北部",39.843,141.796],"111":["岩手沿岸南部",39.082,141.709],"115":["岩手内陸",39.702,141.154],"120":["宮城北部",38.54,141.128],"125":["宮城南部",38.172,140.892],"130":["秋田沿岸",39.72,140.104],"135":["秋田内陸",39.7,140.731],"140":["山形庄内",38.727,139.827],"141":["山形最上",38.765,140.302],"142":["山形村山",38.255,140.34],"143":["山形置賜",37.922,140.117],"150":["福島中通り",37.401,140.36],"151":["福島浜通り",37.449,141.013],"152":["福島会津",37.46,139.841],"200":["茨城北部",36.457,140.486],"205":["茨城南部",36.083,140.076],"210":["栃木北部",36.961,140.046],"215":["栃木南部",36.426,139.803],"220":["群馬北部",36.678,138.999],"225":["群馬南部",36.389,139.063],"230":["埼玉北部",36.147,139.388],"231":["埼玉南部",35.925,139.485],"232":["埼玉秩父",35.991,139.085],"240":["千葉北東部",35.707,140.564],"241":["千葉北西部",35.607,140.106],"242":["千葉南部",35.33,139.902],"250":["東京",35.699,139.502],"255":["伊豆諸島北部",34.377,139.257],"260":["伊豆諸島南部",34.075,139.479],"265":["小笠原",27.094,142.191],"270":["神奈川東部",35.443,139.638],"275":["神奈川西部",35.348,139.139],"300":["新潟上越",37.147,138.236],"301":["新潟中越",37.446,138.851],"302":["新潟下越",37.948,139.327],"305":["新潟佐渡",38.018,138.368],"310":["富山東部",36.827,137.409],"315":["富山西部",36.647,136.962],"320":["石川能登",37.39,136.899],"325":["石川加賀",36.561,136.656],"330":["福井嶺北",35.956,136.184],"335":["福井嶺南",35.461,135.857],"340":["山梨東部",35.551,138.905],"345":["山梨中・西部",35.608,138.464],"350":["長野北部",36.648,138.194],"351":["長野中部",36.238,137.972],"355":["長野南部",35.551,137.878],"400":["岐阜飛騨",36.146,137.252],"405":["岐阜美濃",35.544,136.907],"410":["静岡伊豆",34.976,138.946],"411":["静岡東部",35.161,138.676],"415":["静岡中部",34.867,138.257],"416":["静岡西部",34.717,137.851],"420":["愛知東部",34.898,137.497],"425":["愛知西部",35.053,137.012],"430":["三重北中部",34.881,136.584],"435":["三重南部",34.211,136.337],"440":["滋賀北部",35.38,136.278],"445":["滋賀南部",35.067,136.025],"450":["京都北部",35.474,135.385],"455":["京都南部",35.011,135.768],"460":["大阪北部",34.816,135.568],"465":["大阪南部",34.483,135.423],"470":["兵庫北部",35.544,134.82],"475":["兵庫南部",34.853,134.931],"480":["奈良",34.396,135.857],"490":["和歌山北部",34.065,135.254],"495":["和歌山南部",33.678,135.348],"500":["鳥取東部",35.501,134.235],"505":["鳥取中・西部",35.495,133.693],"510":["島根東部",35.367,132.754],"515":["島根西部",34.899,132.079],"514":["島根隠岐",36.209,133.321],"520":["岡山北部",35.069,134.004],"525":["岡山南部",34.655,133.919],"530":["広島北部",34.666,132.704],"535":["広島南部",34.341,132.907],"540":["山口北部",34.408,131.399],"545":["山口中・東部",34.05,131.804],"541":["山口西部",33.957,130.941],"550":["徳島北部",34.025,134.259],"555":["徳島南部",33.734,134.535],"560":["香川",34.342,134.046],"570":["愛媛東予",33.919,133.181],"575":["愛媛中予",33.839,132.765],"576":["愛媛南予",33.362,132.51],"580":["高知東部",33.424,134.02],"581":["高知中部",33.559,133.529],"582":["高知西部",32.991,132.933],"600":["福岡福岡",33.59,130.401],"601":["福岡北九州",33.883,130.875],"602":["福岡筑豊",33.646,130.691],"605":["福岡筑後",33.319,130.508],"610":["佐賀北部",33.45,129.968],"615":["佐賀南部",33.181,130.143],"620":["長崎北部",33.179,129.715],"625":["長崎南部",32.843,130.053],"630":["長崎壱岐・対馬",34.202,129.287],"635":["長崎五島",32.695,128.84],"640":["熊本阿蘇",32.951,131.12],"641":["熊本熊本",32.803,130.707],"645":["熊本球磨",32.24,130.897],"646":["熊本天草・芦北",32.233,130.439],"650":["大分北部",33.531,131.349],"651":["大分中部",33.239,131.609],"655":["大分西部",33.228,131.188],"656":["大分南部",32.959,131.9],"660":["宮崎北部平野部",32.422,131.624],"661":["宮崎北部山沿い",32.467,131.158],"665":["宮崎南部平野部",31.601,131.378],"666":["宮崎南部山沿い",31.928,131.007],"670":["鹿児島薩摩",31.813,130.304],"675":["鹿児島大隅",31.378,130.852],"680":["種子島・屋久島",30.732,130.996],"685":["鹿児島奄美",28.377,129.493],"700":["沖縄本島北部",26.591,127.977],"701":["沖縄本島中南部",26.281,127.778],"702":["沖縄久米島",26.349,126.747],"705":["沖縄八重山",24.286,123.881],"706":["沖縄宮古島",24.805,125.281],"710":["沖縄大東島",25.828,131.232]};
+const UQ_KEEP_MS = 3 * 60e3, UQ_MIN_CONF = .3;
+const uqLayer = L.layerGroup().addTo(map);
+let uq = null;
+function onUserQuake(m){
+  const ac = m.area_confidences || m.areaConfidences || {};
+  const areas = Object.entries(ac).map(([code, v]) => {
+    const a = P2P_AREA[+code]; if (!a || !v) return null;
+    const conf = +(v.confidence ?? v.Confidence ?? 0), count = +(v.count ?? v.Count ?? 0);
+    return {code:+code, name:a[0], lat:a[1], lng:a[2], conf, count};
+  }).filter(x => x && x.conf >= UQ_MIN_CONF).sort((a, b) => b.conf - a.conf || b.count - a.count);
+  const t = Date.parse(String(m.updated_at || m.time || '').replace(/\//g, '-').replace(' ', 'T') + '+09:00');
+  uq = {areas, conf: +(m.confidence ?? 0), count: +(m.count ?? 0), at: Date.now(), t: isFinite(t) ? t : Date.now(),
+    start: Math.min(Date.now(), Date.parse(String(m.started_at || '').replace(/\//g, '-').replace(' ', 'T') + '+09:00') || Date.now())};
+  renderUQ();
+  if (areas.length) flashTitle('【揺れた報告】' + areas.slice(0, 3).map(a => a.name).join('・'));
+}
+function renderUQ(){
+  uqLayer.clearLayers();
+  const box = $('uqBox');
+  if (!uq || Date.now() - uq.at > UQ_KEEP_MS || !uq.areas.length){ uq = null; box.hidden = true; box.innerHTML = ''; return; }
+  for (const a of uq.areas){
+    const r = Math.round(14 + Math.min(26, Math.sqrt(a.count) * 6));
+    L.marker([a.lat, a.lng], {icon: L.divIcon({className:'', html:'<div class="uqm" style="width:' + r + 'px;height:' + r + 'px;opacity:' + (.45 + a.conf * .55).toFixed(2) + '"></div>', iconSize:[r, r], iconAnchor:[r/2, r/2]}), zIndexOffset:2000})
+      .bindTooltip(esc(a.name) + '：揺れた報告 ' + a.count + '件（信頼度 ' + Math.round(a.conf * 100) + '%）').addTo(uqLayer);
+  }
+  box.hidden = false;
+  box.innerHTML = '<div class="uq-h"><i></i>揺れた報告があります<small>' + sinceTag(uq.start) + '前から</small></div><div class="uq-l">' +
+    uq.areas.slice(0, 6).map(a => '<div class="uq-r"><span>' + esc(a.name) + '</span><span class="uq-bar" style="width:70px"><i style="width:' + Math.round(a.conf * 100) + '%"></i></span><b>' + a.count + '件</b></div>').join('') +
+    '</div><div class="uq-n">利用者の報告です。震度は気象庁の発表を待ってください。</div>';
+}
+setInterval(() => { if (uq && Date.now() - uq.at > UQ_KEEP_MS) renderUQ(); }, 5000);
+
 </script>
 </body>
 </html>
