@@ -1532,7 +1532,7 @@ function renderDetail(){
     '<div style="flex:1"><div class="name">'+esc(displayName(r))+'</div><div class="meta">'+esc(ITYPE[r.type]||'')+'・'+ago(r.time)+'</div></div></div>'+
     '<div class="sel-actions"><button data-act="clear" title="選択をやめて、期間内のすべての地震を表示します（Escキーでも戻れます）">← すべての地震を表示</button>'+
     (r.lat != null ? '<button data-act="replay" title="観測された震度を、S波の広がりに合わせて順に表示します">震度の広がりを再生</button>'+
-      '<select id="replaySpeed" title="再生の速さ"><option value="1">等速</option><option value="3" selected>3倍速</option><option value="10">10倍速</option></select>' : '') + '</div>'+
+      '<select id="replaySpeed" title="再生の速さ"><option value="1" selected>等速</option><option value="3">3倍速</option><option value="10">10倍速</option></select>' : '') + '</div>'+
     (distNote ? '<div class="muted" style="margin-top:6px">' + distNote + '</div>' : '') + eimHTML +
     '<dl class="kv"><dt>発生時刻</dt><dd>'+fmtFull(r.time)+'</dd>'+
     '<dt>規模</dt><dd>'+magLabel(r.mag)+'（気象庁マグニチュード）</dd><dt>深さ</dt><dd>'+depthLabel(r.depth)+'</dd>'+
@@ -1556,7 +1556,7 @@ $('detail').addEventListener('click', e => {
   const r = quakes.get(selectedKey); if (!r) return;
   if (b.dataset.act === 'photos'){ findPhotos(r); return; }
   if (b.dataset.act === 'usgs'){ ensureUSGS(r, true); renderDetail(); }
-  if (b.dataset.act === 'replay') startReplay(r, +$('replaySpeed').value || 3);
+  if (b.dataset.act === 'replay') startReplay(r, +$('replaySpeed').value || 1);
   if (b.dataset.act === 'clear') clearSelection();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pinMode && selectedKey) clearSelection(); });
@@ -1999,8 +1999,8 @@ function onLive551(res){
     switchTab('live');
     if (!map.hasLayer(pointLayer)) pointLayer.addTo(map);
     renderAll(true);
-    // 震源が決まったら、観測された震度がS波とともに広がる様子を自動で再生（3倍速）
-    if (r.lat != null && r.time && Date.now() - r.time.getTime() < 30*60e3) startReplay(r, 3);
+    // 震源が決まったら、観測された震度がS波とともに広がる様子を自動で再生（等速）
+    if (r.lat != null && r.time && Date.now() - r.time.getTime() < 30*60e3) startReplay(r, 1);
     if (res.isNew) flashTitle('【地震】震度' + scaleLabel(r.maxScale) + ' ' + displayName(r));
   } else if (r.key === selectedKey) renderAll(false);
   else { renderMarkers(); renderList(); renderStats(); }
