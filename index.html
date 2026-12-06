@@ -306,22 +306,196 @@ details.other > summary:hover{color:var(--text)}
   header,#banners{flex:none}
   main{flex:1;height:auto;min-height:0;grid-template-rows:minmax(0,1fr)}
 }
+
+/* ============ デザイン（夜の観測室：深い紺の盤面に、揺れの赤と計器の青） ============ */
+:root{
+  --bg:#0a1119; --panel:#0f1923; --panel2:#16222e; --raise:#1b2936; --line:#223140; --grid:#1d2b38;
+  --text:#e9eff5; --muted:#8a9bab; --accent:#5bb4ff; --quake:#ff4d55; --ok:#2fcf86; --warn:#ffb020; --bad:#ff4d55;
+  --r:12px;
+}
+html,body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{border-radius:9px;transition:background .15s,border-color .15s,color .15s,transform .1s}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{width:18px;height:18px;flex:none;display:block}
+/* 上のバー */
+header{height:56px;gap:14px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--quake);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,77,85,.18)}
+.logo svg{width:19px;height:19px}
+header h1{font-size:17px;letter-spacing:.02em}
+.conn{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
+.conn .status{font-size:11px;gap:5px;padding:0 3px}
+.dot{width:8px;height:8px}
+.clock{font-size:13px;gap:6px}
+.clock .cd{color:var(--muted)}
+.clock b{color:var(--text);font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#lastUpdate{font-size:11px}
+.hbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;font-size:13px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.hbtn.icon{width:38px;padding:0;justify-content:center}
+.hbtn.off{color:var(--muted)}
+#sndBtn.warn{background:#3a2a06;border-color:var(--warn);color:#ffe2a6}
+.menuwrap{position:relative}
+.menupop{position:absolute;right:0;top:calc(100% + 8px);z-index:3500;min-width:190px;background:var(--raise);border:1px solid var(--line);border-radius:var(--r);padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.menupop[hidden]{display:none}
+.menupop button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font-size:14px;border-radius:8px}
+.menupop button:hover{background:var(--panel2)}
+/* 地図の上のボタン */
+.map-actions{gap:8px}
+.leaflet-top.leaflet-right .map-actions{flex-direction:column;align-items:flex-end}
+.map-act{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px 0 12px;font-size:14px;font-weight:700;border-radius:999px;background:rgba(255,255,255,.96);color:#14202c;border:0;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.map-act:hover{background:#fff;border:0;box-shadow:0 0 0 2px var(--accent),0 6px 16px rgba(10,17,25,.25)}
+.map-act .ic{width:19px;height:19px}
+.map-act[hidden],.hbtn[hidden]{display:none}
+.map-act,.hbtn{white-space:nowrap}
+.map-act.pin{background:#1769e0;color:#fff}
+#pinBtn.on{background:#ffb020;color:#1a1000;border:0;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 6px rgba(255,176,32,.35),0 6px 16px rgba(10,17,25,.25)}}
+.map-act.del{color:#c8102e}
+.map-act.loc .ic{color:#6b7a89}
+.map-act.loc.on{background:#fff;color:#0d6b40}
+.map-act.loc.on .ic{color:#1e88ff}
+.map-act.loc.bad{color:#a35d00}
+.map-act.back{padding:0 14px 0 9px}
+.map-act:disabled{opacity:1;background:rgba(255,255,255,.7);color:#a3adb7;box-shadow:0 1px 3px rgba(10,17,25,.2)}
+.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:0;border-radius:12px;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22);overflow:hidden}
+.leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px;color:#14202c}
+.leaflet-control-layers-expanded{padding:10px 12px;border-radius:12px}
+.leaflet-control-layers label{padding:3px 0}
+.eim-ctl{height:38px;border:0;border-radius:999px;padding:0 14px;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22)}
+.size-legend{border-radius:12px !important;padding:8px 10px !important}
+.leaflet-control-attribution{border-radius:8px 0 0 0}
+/* 津波浸水想定の凡例 */
+.inun-legend{background:rgba(255,255,255,.96);color:#14202c;border-radius:12px;padding:10px 12px;width:206px;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22);font-size:11px;line-height:1.4}
+.inun-legend .il-h{font-weight:800;font-size:13px}
+.inun-legend .il-s{margin:3px 0 7px;color:#4a5a69}
+.inun-legend .il-s b{color:#7a1fa2}
+.inun-legend .il-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.inun-legend .il-bar i{flex:1}
+.inun-legend .il-tk{display:flex;margin-top:3px;font-size:9.5px;color:#4a5a69;font-variant-numeric:tabular-nums}
+.inun-legend .il-tk span{flex:1;text-align:center}
+.inun-legend .il-u{text-align:right;font-size:10px;color:#6b7a89;margin-top:1px}
+.inun-on .size-legend{display:none}
+.scen{font-size:11px;color:#c9a8ff;margin-top:3px}
+/* 右の窓 */
+aside{background:var(--panel)}
+.tabs{gap:4px;padding:8px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tabs button{border-radius:9px;padding:9px 4px;font-size:13px;font-weight:600;border:0;color:var(--muted)}
+.tabs button:hover{background:var(--panel2);color:var(--text)}
+.tabs button.act{background:var(--raise);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.section{padding:14px 16px}
+.section h2{font-size:13px;color:var(--text);letter-spacing:0;font-weight:700}
+.item{padding:10px 16px}
+.item.sel{background:#16283a}
+.badge{border-radius:10px}
+.big{border-radius:14px}
+select{border-radius:8px;padding:7px 10px}
+.sel-actions button,#hinanBody button,#hereBody button{border-radius:9px}
+.warnbox{background:#24190a;border-color:#5c4214;border-radius:10px}
+.alertbox,.okbox,.qbox{border-radius:10px}
+.cand{border-radius:12px;padding:11px 10px}
+/* 窓（ダイアログ） */
+.modal{background:rgba(4,8,12,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal-box{border-radius:18px;padding:18px 20px 20px;font-size:14px;line-height:1.6;box-shadow:0 24px 64px rgba(0,0,0,.55);width:min(460px,94vw)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 12px}
+.mh h2{margin:0;font-size:18px}
+.mx{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--panel2);border:1px solid var(--line);float:none}
+.mx .ic{width:16px;height:16px}
+#creditBox .x{float:right}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer;position:relative}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .swt{flex:1;display:flex;flex-direction:column}
+.sw .swt small{color:var(--muted);font-size:12px}
+.sw i{flex:none;width:46px;height:28px;border-radius:14px;background:#2b3a49;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.sw input:checked + .swt + i{background:var(--ok)}
+.sw input:checked + .swt + i::after{transform:translateX(18px)}
+.sw input:focus-visible + .swt + i{outline:2px solid var(--accent);outline-offset:2px}
+.opts{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer}
+.opt span{flex:1}
+.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.opt:has(input:checked){border-color:var(--accent);background:#132638}
+.opt:has(input:disabled){opacity:.5}
+button.sm{padding:5px 10px;font-size:12px}
+.mstat{margin:4px 0;font-size:13px}
+.fine{color:var(--muted);font-size:12px;margin:12px 0 0}
+.grp{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin-top:10px}
+.grp .sw{border-bottom:1px solid var(--line)}
+.grp .sw:last-child{border-bottom:0}
+.grp .gh{font-size:12px;color:var(--muted);padding:10px 0 6px}
+.grp .row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.grp .row input{flex:1;accent-color:var(--accent)}
+.tf{display:block;font-size:13px;color:var(--muted);padding:8px 0}
+.tf select,.tf input{display:block;width:100%;margin-top:4px;padding:9px 10px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;font-size:16px}
+#aBox{transition:opacity .2s}
+#aPerm{font-size:12px;padding:0 0 8px}
+#aMsg{margin-top:8px}
+.chipbtns{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 10px}
+.chipbtns button{border-radius:999px;padding:8px 13px;font-size:13px}
+#testModal .chipbtns{padding:8px 0}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.mfoot button{height:44px;padding:0 18px;font-size:14px;font-weight:700}
+button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
+#permBody .btns .main{background:#1769e0;border-color:#1769e0}
+#permBody .btns button{height:42px;padding:0 14px}
+@media (max-width:860px){
+  .conn .status{font-size:0;gap:0}
+  .conn{padding:5px 7px;gap:6px}
+}
+@media (max-width:600px){
+  header{height:auto;min-height:52px;flex-wrap:nowrap;gap:8px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}
+  header h1{font-size:15px}
+  .logo{width:26px;height:26px;border-radius:8px}
+  .clock .cd{display:none}
+  .clock b{font-size:14px}
+  .hbtn{height:38px;padding:0 10px}
+  #sndBtn span{display:none}
+  #sndBtn.warn{animation:nudge 1.4s ease-in-out 3}
+  .size-legend{transform:scale(.62)}
+  .map-act{height:40px;font-size:13px;padding:0 13px 0 10px}
+  .map-act.back span{display:none}
+  .map-act.back{width:40px;padding:0;justify-content:center}
+  .tabs{position:sticky;top:0;z-index:5}
+  .tabs button{padding:11px 2px;font-size:14px}
+  .inun-legend{width:180px;padding:8px 10px}
+  .modal{align-items:flex-end}
+  .modal-box{width:100%;max-width:none;border-radius:20px 20px 0 0;max-height:90vh;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.6 2H4.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-belloff" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l1.6 2H4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4M4 3l16 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 13 3-16 3 14 2-5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <header>
-  <h1>日本地震ライブ</h1>
-  <div class="status" title="地震情報（P2P地震情報）"><span id="dotQ" class="dot"></span>地震情報</div>
-  <div class="status" title="緊急地震速報（Wolfx）"><span id="dotE" class="dot"></span>緊急地震速報</div>
-  <div class="status" id="nowClock" title="現在の日時（日本時間・このパソコンの時計）"></div>
-  <div class="status" id="lastUpdate" title="地震情報・緊急地震速報の配信元から、最後に何かを受け取った時刻。ふだんは1分に1回ほど更新されます。90秒を超えると黄色、150秒を超えると赤になり、自動で接続し直します"></div>
+  <div class="brand"><span class="logo"><svg><use href="#i-wave"/></svg></span><h1>地震ライブ</h1></div>
+  <div class="conn">
+    <div class="status"><span id="dotQ" class="dot"></span>地震情報</div>
+    <div class="status"><span id="dotE" class="dot"></span>速報</div>
+  </div>
+  <div class="status clock" id="nowClock"></div>
+  <div class="status" id="lastUpdate"></div>
   <div class="spacer"></div>
-  <button id="pinBtn" class="map-act pin" title="地図をクリックして、津波のときの避難先を調べる場所にピンを立てます">📍 ピンを立てる</button>
-  <button id="pinDelBtn" class="map-act del" hidden title="立てたピンと、調べた避難先・経路を消します">✕ ピンを消す</button>
-  <button id="locBtn" class="map-act loc" title="現在位置を使うかどうかと、その取り方を設定します（この端末だけの設定）">🧭 現在位置：オフ</button>
-  <button id="backBtn" class="map-act" disabled title="前の画面に戻る（Alt＋←キーでも戻れます）">← 戻る</button>
-  <button id="sndBtn" title="地震・緊急地震速報・津波のときに、音を鳴らして通知を出します（アプリを開いている間だけ）">🔔 音・通知</button>
-  <button id="testBtn" title="架空の地震（震源だけの情報）で、表示を試します">テスト</button>
+  <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>避難先を調べる</span></button>
+  <button id="pinDelBtn" class="map-act del" hidden aria-label="ピンを消す"><svg class="ic"><use href="#i-x"/></svg><span>ピンを消す</span></button>
+  <button id="locBtn" class="map-act loc"><svg class="ic"><use href="#i-loc"/></svg><span>現在地</span></button>
+  <button id="backBtn" class="map-act back" disabled aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg><span>戻る</span></button>
+  <button id="sndBtn" class="hbtn"><svg class="ic"><use href="#i-bell"/></svg><span>通知</span></button>
+  <div class="menuwrap">
+    <button id="menuBtn" class="hbtn icon" aria-label="メニュー" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
+    <div id="menuPop" class="menupop" hidden>
+      <button id="testBtn" type="button">地震のテスト</button>
+      <button id="creditBtn" type="button">出典・ライセンス</button>
+    </div>
+  </div>
 </header>
 <div id="banners"></div>
 <main>
@@ -349,42 +523,6 @@ details.other > summary:hover{color:var(--text)}
         <div class="chips" id="stats"></div>
       </div>
       <div id="list"></div>
-      <details class="other"><summary>その他</summary><div class="note"><b>出典</b><br>
-        ・地震情報・津波予報：出典：気象庁ホームページ（<a href="https://www.jma.go.jp/" target="_blank" style="color:var(--accent)">https://www.jma.go.jp/</a>）、<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" style="color:var(--accent)">PDL1.0</a>。P2P地震情報 API が配信する情報を、このアプリの作成者が加工して表示しています。<br>
-        ・緊急地震速報：気象庁の発表を Wolfx API 経由で受信し、このアプリの作成者が加工して表示しています。<br>
-        ・メカニズム解・解析用カタログ：Source of earthquake data and moment tensors: U.S. Geological Survey。<br>
-        ・観測点ごとの震度分布：出典：気象庁ホームページ（<a href="https://www.jma.go.jp/bosai/quake/data/list.json" target="_blank" style="color:var(--accent)">https://www.jma.go.jp/bosai/quake/data/list.json</a> と各地震の個別データ）、PDL1.0。このアプリの作成者が加工して表示しています。<br>
-        ・推計震度分布図：出典：気象庁ホームページ（<a href="https://www.jma.go.jp/bosai/estimated_intensity_map/data/list.json" target="_blank" style="color:var(--accent)">https://www.jma.go.jp/bosai/estimated_intensity_map/data/list.json</a> と各地震の画像）、PDL1.0。このアプリの作成者が地図に重ねて表示しています。<br>
-        ・地質図：産総研地質調査総合センター，20万分の1日本シームレス地質図V2（<a href="https://gbank.gsj.jp/seamless/" target="_blank" style="color:var(--accent)">https://gbank.gsj.jp/seamless/</a>）。<br>
-        ・地図（淡色地図・赤色立体地図）：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" style="color:var(--accent)">地理院タイル（国土地理院）</a>、PDL1.0。<br>
-        このアプリの表示は、国（気象庁・国土地理院）が作成したものではありません。<br><br>
-        P波・S波の円は、震源の位置と発生時刻から一定の速さで広がると仮定した模式的な表示です。実際の揺れの観測や、各地に揺れが届く時刻の予想ではありません。<br>
-        震度分布は、気象庁の観測点ごとの震度を表示します。観測点のデータが取れない地震（およそ1か月より前の地震など）では、都道府県ごとの最大震度を県庁所在地の位置に置いた目安を表示します。<br>
-        「震度の広がり」は、すでに観測された震度を、S波の円の広がりに合わせて順に表示する再現です。予想ではありません。<br>
-        このアプリは公式の緊急地震速報（テレビ・ラジオ・携帯電話）の代わりにはなりません。<br><br>
-        <b>専門的な値の見方</b><br>
-        ・エネルギー：log E = 4.8 + 1.5M（グーテンベルク・リヒター）。断層の長さ・すべり量：松田式（陸の浅い地震の経験式なので、海の地震や深い地震では目安にとどまります）。<br>
-        ・メカニズム解の図は下半球投影で、赤＝押し（震源から押し出される向きに動いた領域）、白＝引きです。2つの節面のどちらかが実際の断層面です。<br>
-        ・P波・S波の円：青い点線＝P波、赤＝S波（大きな揺れ）の広がりのイメージです。速さを一定とした模式的な表示で、各地に揺れが届く時刻の予想ではありません。再生中の震度のマークは、すでに観測された震度です。<br><br>
-        <b>被害の写真</b><br>
-        「被害の写真を探す」を押したときだけ、その地震の日時・場所を Wikidata（CC0）に送って地震の項目を探し、その項目に登録された Wikimedia Commons の分類から写真を探します。アプリ内の判定エンジンで、次のすべてを満たす写真だけを表示します：①ライセンスがパブリックドメイン・CC0・CC BY・CC BY-SA のどれかで（非営利のみ・改変禁止などの条件付きは不可）、作者が分かる。②肖像権などの追加の制限が付いていない。③題名・説明・分類に、死傷・遺体・人物などを表す言葉が1つもない。動画は表示しません。写真は最初は強くぼかして表示し、押したときだけはっきり見せます。写真の中身そのものは判定できないため、つらい内容の写真を完全に除けるとは限りません。各写真の作者・ライセンス・元のページは写真の下に表示しています。写真は一般の人が投稿したもので、内容の正確さは保証されません。<br><br>
-        <b>推計震度分布（メッシュ）</b><br>
-        観測された震度と地盤の揺れやすさから、気象庁が約1km四方のマスごとに推計した震度4以上の範囲です。観測点のない場所は推計値なので、誤差があります。このアプリでは気象庁の画像からマスの震度を読み取り、描き直しています（加工）。線は震度が変わる境目です。地図の文字や道路が透けて見えるように重ねています。地質図を重ねると、塗りが薄くなり境目の線が太くなります。<br><br>
-        <b>最終受信</b><br>
-        地震情報・緊急地震速報の配信元から、最後に何かを受け取った時刻です。ふだんは1分に1回ほど更新されます。90秒を超えると黄色、150秒を超えると赤になります。届かない状態が続くと自動で接続し直します（緊急地震速報は150秒、地震情報は10分）。<br><br>
-        <b>S波が通った所の推定震度</b><br>
-        緊急地震速報や地震情報が届いてP波・S波の円が広がるとき、S波の赤い円の内側（すでに揺れが通り過ぎた所）に、推定震度（震度1以上）を順に塗ります。震度の式は計測震度4以上が対象なので、震度3以下は参考として薄く塗ります。円の外（これから揺れる所）は塗りません。震源・規模・深さから、気象庁が緊急地震速報で使っている方法と同じ式（Mw＝Mj−0.171、断層の長さの半分を半径とする球からの距離・最小3km、司・翠川1999、翠川ほか1999）でこのアプリが計算した値で、気象庁の発表ではありません。地盤による増幅は、現在位置がオンのとき、現在地のまわり（約28km四方）だけ、J-SHIS の250mメッシュの地盤増幅率を使います。地震のときに間に合うよう先に読み、この端末に保存します（現在地を約5km単位に丸めて決めた、半径10kmの円7つの中心の座標を J-SHIS に送ります）。ほかの所は硬めの地盤の上の値で、軟らかい地盤では実際より低く出ます。海は国土地理院の標高タイルで見分けて塗りません。深さ150kmより深い地震は描きません。P波・S波の円は一定の速さで広がると仮定したイメージなので、塗る順番も目安です。地図左下の地震の窓の「S波が通った所に推定震度を描く」で、オン・オフできます。気象業務法との関係を気象庁に確認するまでは、ほかの人に見せる形で公開するときはオフにしてください。<br><br>
-        <b>📍現在地では</b><br>
-        現在位置がオンのとき、選んだ地震（新しい地震は自動で選ばれます）について、いちばん上に現在地の情報を出します：現在地の市区町村の観測点で発表された震度、都道府県の最大震度、気象庁の推計震度分布がある地震では現在地のマスの推計震度、震源からの距離、津波。緊急地震速報では、対象地域に現在地の都道府県名で始まる区域が入っているかを出します（北海道の「○○地方」のように、都道府県名で始まらない区域は判定できません）。揺れが届くまでの時間は出しません。<br><br>
-        <b>現在位置のお知らせ</b><br>
-        地図右上の「🧭 現在位置」でオンにすると、次のときに地震一覧の上に知らせます。設定はこの端末の中だけに保存します。<br>
-        ・地震：24時間以内の地震で、現在位置の市区町村にある震度観測点（気象庁の発表）のどれかが震度5弱以上のとき。家を出るときにすることと、避難所への持ち物を、チェックできる形で出します。観測点の名前の先頭が市区町村名と同じかどうかで照らし合わせています。観測点がない市区町村や、名前の付け方が違う場合は、出ないことがあります。<br>
-        ・津波：現在位置の都道府県が含まれる津波予報区に、津波警報・注意報が出ているとき（気象庁「津波予報区について」の表を、都道府県ごとにまとめて使っています。同じ都道府県の別の予報区でも知らせます）。大津波警報・津波警報で、現在位置が浸水想定区域の中か、標高が目標より低いときは、高台への徒歩経路を自動で計算します。<br>
-        ・市区町村は、国土地理院の住所検索（逆ジオコーダー）で調べます。このとき現在位置の座標を国土地理院に送ります。<br>
-        ・ここに出る内容は、首相官邸・内閣府・消防庁・東京消防庁・東京都の資料を元にこのアプリの作成者がまとめた参考情報です。実際の行動は、自治体の避難情報に従ってください。<br><br>
-        <b>使っているソフトウェア</b><br>
-        ・Leaflet 1.9.4（BSD 2-Clause License、© Volodymyr Agafonkin, CloudMade）。ライセンス文書はアプリの lib/leaflet/LICENSE にあります。<br>
-        ・パソコン用アプリ版：Electron（MIT License）。ライセンス文書はアプリのフォルダの LICENSE と LICENSES.chromium.html にあります。</div></details>
     </div>
     <div class="pane" id="paneAna" hidden>
       <div class="section">
@@ -396,80 +534,21 @@ details.other > summary:hover{color:var(--text)}
         <div class="legend" style="margin-top:8px" id="anaLegend"></div>
       </div>
       <div id="anaBody"><div class="empty">「解析」タブを開くとデータを取得します</div></div>
-      <details class="other"><summary>その他</summary><div class="note">
-        <b>グーテンベルク・リヒター則とb値</b><br>
-        縦軸は「そのM以上の地震の回数」（対数目盛り）です。点線の傾きがb値で、ふつうは1前後です。b値が小さいほど、大きな地震の割合が高いことを表します。Mc（完全に観測できている下限の規模）は最大曲率法、b値は最尤法（宇津・Aki）で求めています。「気象庁・有感地震」のデータは震度1以上の地震だけなので、小さい地震や遠い海の地震は抜けやすく、b値は参考値です。<br><br>
-        <b>出典</b><br>
-        ・気象庁・有感地震：出典：気象庁ホームページ（https://www.jma.go.jp/）、PDL1.0。P2P地震情報 API が配信する情報を、このアプリの作成者が集計して表示しています。<br>
-        ・USGS・日本周辺：Source: U.S. Geological Survey。このアプリの作成者が集計して表示しています。<br>
-        ・メカニズム解：Source of earthquake data and moment tensors: U.S. Geological Survey。期間内の日本周辺（北緯20〜50°、東経120〜155°）の地震のうち、USGS がモーメントテンソル解を公表しているものを、規模の大きい順に最大40件集めています（USGS はおおむね M4.5〜5 以上で公表します）。断層のタイプは P軸・T軸の傾きから分けています。P軸の向きの集計は、傾きが45°未満の P軸の向きの平均（向きの軸としての平均）です。<br><br>
-        <b>ビーチボール図の見方</b><br>
-        下半球投影で、赤＝押し（震源から押し出される向きに動いた領域）、白＝引きです。2つの節面のどちらかが実際の断層面です。</div></details>
     </div>
     <div class="pane" id="paneHere" hidden>
       <div id="hereBody"><div class="empty">「現在地」タブを開くと、現在位置の情報を調べます。</div></div>
-      <details class="other"><summary>その他</summary><div class="note">
-        <b>この画面について</b><br>
-        現在位置（地図右上の「🧭 現在位置」で設定）について、国や研究機関が公表しているデータをまとめて表示します。このアプリが地震や津波を予想するものではありません。<br><br>
-        <b>予想されている揺れ（30年以内の確率）</b><br>
-        防災科学技術研究所 J-SHIS の「確率論的地震動予測地図」（政府の地震調査研究推進本部の全国地震動予測地図・2024年版、平均ケース、すべての地震）の、約250m四方のマスの値です。「今後30年以内に、この場所がその震度以上の揺れに見舞われる確率」で、地震の発生を予知するものではありません。確率が低くても、強い揺れが起きないわけではありません。<br><br>
-        <b>ここを強く揺らすおそれのある地震</b><br>
-        J-SHIS の「メッシュ別被害地震検索」（2024年版・平均ケース・30年）で、この場所に震度6弱以上の揺れをもたらす影響の大きい順（発生確率と揺れの強さを合わせた評価）に並べたものです。「30年発生確率」はその地震が30年以内に起きる確率、「起きたときの予想震度」はその地震が起きたときのこの場所の計測震度の期待値を震度階級に直したもの、「震度6弱以上になる確率」は、その地震が起きたときにこの場所が震度6弱以上になる確率です。規模の「Mw」はモーメントマグニチュード、「M」は気象庁マグニチュードです。<br><br>
-        <b>地盤の揺れやすさ</b><br>
-        J-SHIS の表層地盤データ（V4：2020年の全国地震動予測地図で使った250mメッシュ）。「地盤増幅率」は、工学的基盤（S波の速さ400m/秒の層）から地表までに、揺れ（最大速度）が何倍になるかの目安で、大きいほど揺れが強くなりやすい地盤です。「表層30mの平均S波速度」は、小さいほど軟らかい地盤です。250m四方の代表値なので、実際の地盤とは違うことがあります。<br><br>
-        <b>津波の浸水の深さ</b><br>
-        ハザードマップポータルサイトの津波浸水想定（都道府県が作成）の色から、凡例の深さの区分を読み取っています。色が付いていない場所でも安全とは限らず、データのない地域もあります。<br><br>
-        <b>避難場所</b><br>
-        国土地理院の「指定緊急避難場所」（地震・津波）と「指定避難所」です。市町村が災害対策基本法にもとづいて指定し、登録したデータで、最新でない場合や載っていない場所があります。最新の状況は市町村に確認してください。指定緊急避難場所は、災害の危険から命を守るために緊急に逃げる場所で、災害の種類ごとに指定されています。指定避難所は、家に戻れなくなった人が一定期間生活する施設です。距離は直線距離です。<br><br>
-        <b>活断層が動いたときのシミュレーション</b><br>
-        「ここを強く揺らすおそれのある地震」の活断層（主要活断層・その他の活断層）で「▶ シミュレーション」を押すと、その断層面の位置と形を J-SHIS（2024年版・平均ケース）から読み込み（送るのは断層の番号だけです）、震度の分布をこのアプリの中で計算します。式は、国の全国地震動予測地図の「簡便法」と同じものです（防災科研 J-MAP の解説で確認）：司・翠川（1999）の最大速度の距離減衰式（断層最短距離・地殻内地震）、工学的基盤への変換（1.31倍）、武村（1990）にもとづくマグニチュードの変換（Mw＝0.78Mj＋1.08）、翠川ほか（1999）の計測震度の式（I＝2.68＋1.72 log PGV、計測震度4〜7で使える式）。震源の深さは、資料に決め方の記載がないため、断層面の中央の深さを使っています。式のばらつきは大きく、断層の壊れ方（どこから壊れ始めるかなど）は考えていません。仮のシミュレーションで、地震の予報ではありません。円は揺れが広がるイメージで、実際の速さや時刻ではありません。<br>
-        ・精度：「高（しっかり）」は250m四方ごと（J-SHIS の地盤データと同じ細かさ）、「中」は500m、「低」は1kmごとに計算します。計算の前に、それぞれの通信量と時間の見込みを表示します。地図はマスの形のまま（ぼかさずに）表示し、震度が変わる境目に濃い線を引いています。<br>
-        ・地盤：強く揺れる範囲（硬めの地盤で計測震度4.3以上の所）について、J-SHIS のメッシュ検索で250m四方ごとの地盤増幅率（工学的基盤から地表まで）を読み、地表の震度にしています（半径10kmの円ごと。「高」はすべて（最大150範囲）、「中」は揺れの強い順に30範囲まで、「低」は現在地の周りだけ）。このとき、範囲の中心の座標を J-SHIS に送ります。読んでいない範囲は、薄い色で硬めの地盤の上の値を表示します。<br>
-        ・海岸線：地盤データの範囲では J-SHIS の250mメッシュがある所だけを、その外では国土地理院の標高タイル（標高データのない所＝海）で陸と判定した所だけを塗っています。標高タイルの細かさは「高」約250m、「中」約500m、「低」約1kmです。<br>
-        ・学習エンジン：気象庁の地震情報（直近約1か月・最大震度3以上・深さ50kmまで）の観測点ごとの震度と、式で計算した震度との差を集め、地震ごとの差と観測点ごとの差を交互に求めて分け、観測点ごとの「揺れやすさのくせ」を学習します（気象庁も緊急地震速報で、観測値から求めた観測点補正係数を使っています）。過去の地震の計算は、気象庁の技術資料の方法（Mw＝Mj−0.171、断層の長さの半分を半径とする球からの距離・最小3km）に合わせています。シミュレーションでは、近くに学習した観測点がある所ほど学習の補正を、遠い所ほど J-SHIS の地盤増幅率を使います（3kmの距離で重みづけ、10kmまで）。検証は「1回ずつ地震を隠して学習し、隠した地震の観測震度とのずれ（地震ごとの差は除く）」を、補正なしと比べています。震度は階級（例：震度4）でしか発表されないため、階級の真ん中の値（震度4＝4.0、5弱＝4.75 など）として扱っています。震度の換算式は本来震度4以上が対象なので、震度3の観測を使う分は目安です。深い地盤の構造（堆積層の厚さなど）は、震度への換算方法を確かめられる資料がないため直接は使わず、観測点ごとの学習で間接的に反映させています。<br><br>
-        <b>出典</b><br>
-        ・地震動予測地図・地震の一覧：J-SHIS 地震ハザードステーション（防災科学技術研究所）の Web API で取得した「確率論的地震動予測地図」（地震調査研究推進本部）のデータを、このアプリの作成者が加工して表示しています。<br>
-        ・表層地盤：J-SHIS 地震ハザードステーション（防災科学技術研究所）の表層地盤データ（V4）。J-SHIS の説明による参考文献：若松・松岡（2020）、Senna et al.（2013・2019）。<br>
-        ・津波浸水想定：ハザードマップポータルサイト。避難場所：国土地理院。市区町村：国土地理院の住所検索。
-      </div></details>
     </div>
     <div class="pane" id="paneHinan" hidden>
-      <div class="section"><div class="warnbox">⚠ 参考情報です。実際の避難は、自治体の避難指示とハザードマップに従ってください。</div></div>
+      <div class="section"><div class="warnbox">参考情報です。避難は自治体の指示に従ってください。</div></div>
       <div class="section" id="hinanCtx" hidden></div>
-      <div id="hinanBody"><div class="empty">上の「📍 ピンを立てる」を押してから地図をクリックすると、<br>その場所からの避難先と経路を調べます。</div></div>
-      <details class="other"><summary>その他</summary><div class="note">
-        <b>おすすめの決め方（アプリ内の判定エンジン）</b><br>
-        おすすめは、このアプリの中の計算で決めています（外部のAIには送っていません）。点数＝到着までの時間（分）＋浸水想定区域の中を進む時間（もう1回分）＋道のない区間の時間の半分。市町村指定の避難場所は1点、目標の標高を超える余裕は10mごとに1点（最大2点）引きます。浸水想定区域の中にある避難場所は5点、目標の標高より低い避難場所は3点足します。点数が小さい順に並べています。重みは仮の値です。<br><br>
-        <b>用語</b><br>
-        ・高台：標高が目標以上で、浸水想定の色が付いていない場所です。避難場所ではありません。崖・私有地・立ち入れない場所の可能性があるので、ふだんから現地で確かめておいてください。<br>
-        ・津波の避難場所：国土地理院の「指定緊急避難場所」のうち、市町村が津波に対応すると指定した場所（データの「津波」の指定があるもの）だけを使っています。津波の指定がない避難場所は、避難先にしません。浸水想定区域の中にある津波の避難場所（建物の上の階や屋上に逃げる場所）は、高台や区域の外の避難場所がないときだけ「最後の手段」としておすすめに出します（一覧には常に表示します）。何階なら安全かはデータにありません。命を守るために緊急に逃げる場所で、避難生活を送る「指定避難所」とは別のものです。最新でない場合や載っていない場所があります。最新の状況は市町村に確認してください。データは随時更新されます。<br>
-        ・浸水想定：都道府県が作成した津波浸水想定です。これを超える津波もありえます。色が付いていない場所でも安全とは限らず、データが配信されていない地域もあります。<br>
-        ・到着予想時刻：今の時刻に、移動にかかる時間の目安を足したものです。揺れによる道路の被害、人の混雑、渋滞は含みません。津波が来る時刻の予想ではありません。このアプリは津波が届く時刻や高さを予想しません。<br><br>
-        <b>徒歩の経路の計算</b><br>
-        ・このアプリの中で計算しています（5mごとの格子、最大で半径1.2km）。外部のルート計算サーバーには送りません。<br>
-        ・道（道路中心線）を通るほか、道のない所も、傾斜が「登れる斜面」の上限より緩ければ通れるとしています。上限以上の所は崖として通りません。「30度未満」は、急傾斜地法が「急傾斜地」を傾斜度30度以上の土地としていることに合わせています。<br>
-        ・建物・水面・川・海岸線・鉄道は通れないとしています。道路の橋は通れます。トンネルと自動車専用道路は使いません。標高データは5mごとなので、細かい段差・擁壁・フェンスは表れないことがあります。<br>
-        ・崖・岩（地図の岩・崖の記号と等高線の崖部）、湿地、池・湖の岸、ダム・せき・水門も通れないとしています。<br>
-        ・田・畑・林などは、地理院地図Vector の地図記号（点）から、記号から100m以内をその土地利用とみなしています（範囲は推定で、正確な境界ではありません）。あぜ道のデータはないため、田は「あぜ道やぬかるみを通る通りにくい所」として扱います。道のない所を歩く速さ（平地の何倍か）：記号のない所0.6、畑・果樹園・砂礫地0.5、林0.45、茶畑・荒地0.4、田・笹地0.3、竹林0.25、ハイマツ地0.15。0.6 は Tobler の道外係数、ほかは仮の値です。季節（田の水、草の茂り方）で実際の歩きやすさは大きく変わります。<br>
-        ・歩く速さは、Tobler の歩行関数（v＝6・exp(−3.5・|勾配＋0.05|) km/時）を、平地で「ふつう：秒速1.0m／ゆっくり：秒速0.5m」になるようにしたものです。道のない所は0.6倍の速さとしています。どれも仮定です。<br>
-        ・地図の青い線は道、オレンジの点線は道のない斜面などを通る区間です。<br><br>
-        <b>自転車・車</b><br>
-        ・経路と時間は、ルート計算サーバー（OSRM）の標準の速さによる目安です。渋滞は含みません。ボタンを押したときだけ、ピンと候補地点の緯度・経度が、ドイツの FOSSGIS が運営するサーバーに送られ、サーバーの記録に保存されます。<br>
-        ・津波のときは、原則として徒歩で避難するとされています。車は渋滞で動けなくなるおそれがあります。車が必要な人（高齢の方など）がいる場合は、地域のルールを確認してください。<br><br>
-        <b>出典</b><br>
-        ・指定緊急避難場所：出典：国土地理院ウェブサイト（<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" style="color:var(--accent)">https://www.gsi.go.jp/bousaichiri/hinanbasho.html</a>）。このアプリの作成者が距離・経路などを計算して表示しています。<br>
-        ・津波浸水想定：出典：「ハザードマップポータルサイト」（<a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html" target="_blank" style="color:var(--accent)">https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html</a>）、PDL1.0。このアプリの作成者が地図に重ね、区域の内か外かを判定しています。<br>
-        ・標高：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" style="color:var(--accent)">地理院タイル（標高タイル・国土地理院）</a>を加工して作成。<br>
-        ・道路・建物・水面・鉄道：<a href="https://github.com/gsi-cyberjapan/gsimaps-vector-experiment" target="_blank" style="color:var(--accent)">国土地理院ベクトルタイル提供実験</a>（地理院地図Vector）を加工して作成。<br>
-        ・自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" style="color:var(--accent)">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" style="color:var(--accent)">OpenStreetMap</a>（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" style="color:var(--accent)">fix the map</a>）。<br>
-        このアプリの表示は、国（国土地理院）や市町村が作成したものではありません。</div></details>
+      <div id="hinanBody"><div class="empty"><b>避難先を調べる</b>を押して、地図をタップ</div></div>
     </div>
   </aside>
 </main>
 <div id="tip"></div>
 <!-- 出典・ライセンスの一覧（地図左下の「ⓘ 出典・ライセンス」で開く） -->
 <div id="creditModal" hidden><div id="creditBox" role="dialog" aria-label="出典・ライセンス">
-  <button class="x" id="creditClose">閉じる</button>
+  <button class="x mx" id="creditClose" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button>
   <h2>出典・ライセンス</h2>
   <h3>データの出典</h3>
   <ul>
@@ -491,7 +570,7 @@ details.other > summary:hover{color:var(--text)}
     <li>現在地の避難場所・避難所：国土地理院「<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">指定緊急避難場所・指定避難所データ</a>」（地震・津波の指定緊急避難場所、指定避難所）。</li>
     <li>被害の写真：地震の項目の検索に <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>（CC0）、写真は <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。各写真の作者・ライセンス・元のページは、写真の下に表示しています。</li>
   </ul>
-  <p class="muted">このアプリの表示は、国（気象庁・国土地理院）や市町村、各データの提供元が作成したものではありません。</p>
+  <p class="muted">このアプリの表示は、国（気象庁・国土地理院）や市町村、各データの提供元が作成したものではありません。公式の緊急地震速報（テレビ・ラジオ・携帯電話）の代わりにはなりません。</p>
   <h3>使っているソフトウェア</h3>
   <p><b>Leaflet 1.9.4</b>（地図の表示）— BSD 2-Clause License</p>
 <pre>BSD 2-Clause License
@@ -523,72 +602,62 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   <p><b>Electron</b>（パソコン用アプリ版のみ）— MIT License。ライセンス文書は、パソコン用アプリのフォルダの LICENSE と LICENSES.chromium.html（Chromium などのライセンス）にあります。</p>
 </div></div>
 <!-- 現在位置の設定（地図右上の「🧭 現在位置」で開く。設定はこの端末の中だけに保存） -->
-<div id="locModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="現在位置の設定">
-  <button id="locClose" style="float:right">閉じる</button>
-  <h2>現在位置の設定（この端末だけ）</h2>
-  <label class="locopt"><input type="checkbox" id="locOn"><span><b>現在位置を使う</b><br><span class="muted">現在位置の市区町村で震度5弱以上が観測されたときや、現在位置の都道府県の津波予報区に津波警報・注意報が出たときに、地震一覧の上に知らせます。</span></span></label>
-  <div id="locSrcBox" style="margin:6px 0 0 22px">
-    <label class="locopt"><input type="radio" name="locSrc" value="device"><span>端末の位置情報（GPS・Wi-Fi など）</span></label>
-    <label class="locopt"><input type="radio" name="locSrc" value="manual"><span>地図で決めた場所　<button id="locPick" type="button">地図で選ぶ</button></span></label>
+<div id="locModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="現在地の設定">
+  <div class="mh"><h2>現在地</h2><button id="locClose" class="mx" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <label class="sw"><input type="checkbox" id="locOn"><span class="swt"><b>現在地を使う</b><small>近くの揺れ・津波を知らせます</small></span><i></i></label>
+  <div id="locSrcBox" class="opts">
+    <label class="opt"><input type="radio" name="locSrc" value="device"><span>端末の位置情報</span></label>
+    <label class="opt"><input type="radio" name="locSrc" value="manual"><span>地図で決めた場所</span><button id="locPick" type="button" class="sm">地図で選ぶ</button></label>
   </div>
-  <div id="locStatus" style="margin:8px 0"></div>
-  <div class="note muted" style="font-size:12px;line-height:1.7">
-    ・この設定は、この端末（このアプリ・このブラウザ）の中だけに保存します。「地図で決めた場所」は、その座標も端末の中に保存します。端末の位置情報の座標そのものは保存しませんが、推定震度に使う地盤データと、約5km単位に丸めた座標を端末の中に保存します。<br>
-    ・推定震度に使う地盤を読むため、約5km単位に丸めた現在位置から決めた円の中心の座標を、防災科研 J-SHIS に送ります（「S波が通った所に推定震度を描く」がオンのとき）。<br>
-    ・市区町村を調べるために、現在位置の座標を国土地理院の住所検索（逆ジオコーダー）に送ります。<br>
-    ・津波警報・注意報が出て経路を調べるときは、周りの地図タイル（標高・浸水想定・道路など）を国土地理院とハザードマップポータルサイトから読み込みます。<br>
-    ・この知らせの判定に使うのは、気象庁が発表した震度と津波警報・注意報だけです。このアプリの計算値（推定震度・シミュレーション）は使いません。
-  </div>
+  <div id="locStatus" class="mstat"></div>
+  <p class="fine">設定と位置はこの端末の中だけに保存します。</p>
 </div></div>
 <!-- 音と通知の設定 -->
-<div id="sndModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="音と通知の設定">
-  <button id="sndClose" style="float:right">閉じる</button>
-  <h2>🔔 音と通知（この端末だけ）</h2>
-  <label class="locopt"><input type="checkbox" id="aOn"><span><b>音と通知を使う</b></span></label>
-  <div id="aBox" style="margin-left:22px">
-    <label class="locopt"><input type="checkbox" id="aSound"><span>音を鳴らす　音量 <input type="range" id="aVol" min="0.1" max="1" step="0.1" style="vertical-align:middle;width:110px"></span></label>
-    <label class="locopt"><input type="checkbox" id="aNotify"><span>通知を出す（別の画面を見ているときや、ほかのアプリを使っているとき）</span></label>
-    <div id="aPerm" style="margin:4px 0 8px"></div>
-    <label class="tf">緊急地震速報<select id="aEew">
-      <option value="all">すべて（予報も）</option>
-      <option value="warn4">警報・予想最大震度4以上・現在地の都道府県が対象のとき</option>
-      <option value="warn">警報のときだけ</option>
-      <option value="off">知らせない</option>
-    </select></label>
-    <label class="tf">地震情報（全国）<select id="aQuake">
-      <option value="10">最大震度1以上</option><option value="30">最大震度3以上</option><option value="40">最大震度4以上</option><option value="45">最大震度5弱以上</option><option value="0">知らせない</option>
-    </select></label>
-    <label class="locopt"><input type="checkbox" id="aHere"><span>現在地の市区町村で震度が観測されたら、震度に関係なく知らせる（現在位置がオンのとき）</span></label>
-    <label class="locopt"><input type="checkbox" id="aTsu"><span>津波警報・注意報を知らせる</span></label>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-      <button type="button" data-try="eewWarn">▶ 緊急地震速報（現在地が対象）の音</button><button type="button" data-try="eew">▶ 緊急地震速報（ほかの地域）の音</button>
-      <button type="button" data-try="quake">▶ 地震情報の音</button><button type="button" data-try="tsunami">▶ 津波警報（現在地）の音</button><button type="button" data-try="tsuMild">▶ 津波（ほかの地域）の音</button>
-      <button type="button" id="aTryN">▶ 通知を試す（5秒後）</button>
+<div id="sndModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="音と通知">
+  <div class="mh"><h2>音と通知</h2><button id="sndClose" class="mx" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <label class="sw"><input type="checkbox" id="aOn"><span class="swt"><b>音と通知を使う</b><small>アプリを開いている間だけ</small></span><i></i></label>
+  <div id="aBox">
+    <div class="grp">
+      <label class="sw"><input type="checkbox" id="aSound"><span class="swt">音を鳴らす</span><i></i></label>
+      <label class="row">音量<input type="range" id="aVol" min="0.1" max="1" step="0.1"></label>
+      <label class="sw"><input type="checkbox" id="aNotify"><span class="swt">通知を出す</span><i></i></label>
+      <div id="aPerm"></div>
     </div>
-    <div id="aMsg" class="muted" style="font-size:12px;margin-top:6px"></div>
+    <div class="grp">
+      <label class="tf">緊急地震速報<select id="aEew">
+        <option value="all">すべて</option>
+        <option value="warn4">警報・震度4以上・現在地が対象</option>
+        <option value="warn">警報だけ</option>
+        <option value="off">知らせない</option>
+      </select></label>
+      <label class="tf">地震情報<select id="aQuake">
+        <option value="10">震度1以上</option><option value="30">震度3以上</option><option value="40">震度4以上</option><option value="45">震度5弱以上</option><option value="0">知らせない</option>
+      </select></label>
+      <label class="sw"><input type="checkbox" id="aHere"><span class="swt">現在地で揺れたら必ず知らせる</span><i></i></label>
+      <label class="sw"><input type="checkbox" id="aTsu"><span class="swt">津波警報・注意報</span><i></i></label>
+    </div>
+    <div class="grp"><div class="gh">音を試す</div>
+      <div class="chipbtns">
+        <button type="button" data-try="eewWarn">速報（現在地）</button><button type="button" data-try="eew">速報（ほか）</button>
+        <button type="button" data-try="quake">地震情報</button><button type="button" data-try="tsunami">津波（現在地）</button><button type="button" data-try="tsuMild">津波（ほか）</button>
+        <button type="button" id="aTryN">通知（5秒後）</button>
+      </div>
+    </div>
+    <div id="aMsg" class="muted"></div>
   </div>
-  <div class="note muted" style="font-size:12px;line-height:1.7;margin-top:10px">
-    ・<b>アプリ（このページ）を開いている間だけ</b>鳴ります。アプリを閉じているときは知らせません。スマホでは、画面を消したときやほかのアプリに切り替えたときも、届かないことがあります。<br>
-    ・音はこのアプリの中で作った音で、気象庁やテレビの報知音とは違います。音は、一度画面をタップ（クリック）すると鳴らせるようになります（ブラウザの決まりのため）。<br>
-    ・通知は、この端末の通知の仕組みを使います。外部の通知サービスは使わず、知らせる内容を外に送りません。<br>
-    ・iPhone・iPad で通知を出すには、Safari の「共有」→「ホーム画面に追加」から開く必要があります（iOS 16.4 以降）。<br>
-    ・強い警報音・津波のサイレンは、現在地がしっかり分かっているときに、①現在地の都道府県の区域が対象の緊急地震速報（警報）、②現在地の都道府県の津波予報区に津波警報・大津波警報が出たとき、だけ鳴らします。それ以外はやさしい音です。緊急地震速報の対象かどうかは、都道府県の単位でしか判定できません（北海道の「○○地方」など、都道府県名で始まらない区域は判定できません）。<br>
-    ・テスト（架空の地震）のときも、【テスト】と付けて知らせます。
-  </div>
+  <p class="fine">iPhone で通知を使うには、Safari の「ホーム画面に追加」から開いてください。</p>
 </div></div>
 <!-- テスト（架空の地震） -->
 <div id="testModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="地震のテスト">
-  <button id="testClose" style="float:right">閉じる</button>
-  <h2>地震のテスト（架空の地震）</h2>
-  <div class="muted" style="font-size:12px;line-height:1.6">使うのは震源の場所・深さ・規模だけです。予想最大震度・対象地域・観測された震度は「まだ分からない」状態で試します。</div>
+  <div class="mh"><h2>地震のテスト</h2><button id="testClose" class="mx" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <label class="tf">地震<select id="tPre"></select></label>
   <div class="tg">
     <label class="tf">北緯<input id="tLat" type="number" step="0.1" min="20" max="50"></label>
     <label class="tf">東経<input id="tLng" type="number" step="0.1" min="120" max="155"></label>
-    <label class="tf">深さ km（空欄＝不明）<input id="tDep" type="number" step="5" min="0" max="700"></label>
-    <label class="tf">規模 M（空欄＝不明）<input id="tMag" type="number" step="0.1" min="1" max="9.5"></label>
+    <label class="tf">深さ km<input id="tDep" type="number" step="5" min="0" max="700"></label>
+    <label class="tf">規模 M<input id="tMag" type="number" step="0.1" min="1" max="9.5"></label>
   </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><button id="tPick" type="button">地図で震源を選ぶ</button><button id="tHere" type="button">現在地の真下にする</button></div>
+  <div class="chipbtns"><button id="tPick" type="button">地図で選ぶ</button><button id="tHere" type="button">現在地の真下</button></div>
   <label class="tf">届く情報<select id="tKind">
     <option value="one">緊急地震速報（1回だけ）</option>
     <option value="upd">緊急地震速報（続報で震源・規模が変わる）</option>
@@ -600,12 +669,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <option value="tsuHere">津波警報（現在地の都道府県の予報区）</option>
   </select></label>
   <div id="tErr" style="color:#ff8a8a;font-size:12px"></div>
-  <div style="display:flex;gap:6px;margin-top:10px"><button id="tGo" type="button" style="font-weight:700">▶ テスト開始</button><button id="tStop" type="button">■ テストを終わる</button></div>
-  <div class="muted" style="font-size:12px;line-height:1.6;margin-top:8px">・テストの内容は、この端末の中だけで作ります（地図や標高のタイルは、ふだんどおり読み込みます）。<br>・続報の値の変わり方は、テスト用の仮のものです。<br>・本物の緊急地震速報や新しい地震情報が届くと、テストは自動で止まります。</div>
+  <div class="mfoot"><button id="tStop" type="button">終わる</button><button id="tGo" type="button" class="primary">テスト開始</button></div>
 </div></div>
 <!-- 位置情報を許可してください（許可がないとき・取れないときに出す） -->
 <div id="permModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="位置情報の許可">
-  <h2>📍 位置情報を許可してください</h2>
+  <h2>位置情報を許可してください</h2>
   <div id="permBody"></div>
 </div></div>
 
@@ -737,14 +805,13 @@ const GEO_CREDIT = '産総研地質調査総合センター，<a href="https://g
 const geoLayer = L.tileLayer(GSJ + 'tiles/{z}/{y}/{x}.png', {maxNativeZoom:13, maxZoom:18, opacity:.65, attribution:GEO_CREDIT});
 // スマホなど画面が狭いときは、地図の切り替えをたたんでおく（押すと開く）
 const layerCtl = L.control.layers(BASES, {'地質図（クリックで岩石の説明）': geoLayer}, {position:'topright', collapsed: window.innerWidth < 700}).addTo(map);
-// 出典・ライセンスの一覧を開くボタン（地図の左下）
-const CreditCtl = L.Control.extend({options:{position:'bottomleft'}, onAdd(){
-  const b = L.DomUtil.create('button', 'map-act credit-btn'); b.textContent = 'ⓘ 出典・ライセンス';
-  L.DomEvent.disableClickPropagation(b);
-  b.onclick = () => { $('creditModal').hidden = false; };
-  return b;
-}});
-new CreditCtl().addTo(map);
+// 右上の「…」メニュー（テスト・出典）
+const menuOpen = on => { $('menuPop').hidden = !on; $('menuBtn').setAttribute('aria-expanded', on); };
+$('menuBtn').onclick = e => { e.stopPropagation(); menuOpen($('menuPop').hidden); };
+document.addEventListener('click', e => { if (!$('menuPop').hidden && !e.target.closest('.menuwrap')) menuOpen(false); });
+$('menuPop').addEventListener('click', e => { if (e.target.closest('button')) menuOpen(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menuOpen(false); });
+$('creditBtn').onclick = () => { $('creditModal').hidden = false; };
 $('creditClose').onclick = () => { $('creditModal').hidden = true; };
 $('creditModal').addEventListener('click', e => { if (e.target.id === 'creditModal') $('creditModal').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('creditModal').hidden = true; });
@@ -2188,7 +2255,22 @@ const INUN_Z = 15, SEARCH_KM = 10, CELL = 5, GRID_MAX_KM = 1.2;
 const MODES = {foot:{label:'徒歩', icon:'🚶'}, bike:{label:'自転車', icon:'🚲'}, car:{label:'車', icon:'🚗'}};
 const inunLayer = L.tileLayer(HZ.inun + '{z}/{x}/{y}.png', {maxNativeZoom:17, maxZoom:18, opacity:.6, updateWhenZooming:false, keepBuffer:1,
   attribution:'津波浸水想定：<a href="https://disaportal.gsi.go.jp/" target="_blank">ハザードマップポータルサイト</a>'});
-layerCtl.addOverlay(inunLayer, '津波浸水想定');
+layerCtl.addOverlay(inunLayer, '津波浸水想定（最大クラス）');
+// 浸水想定を表示しているあいだ、想定の規模と深さの色を地図の右下に出す
+const INUN_SCENARIO = '最大クラスの津波を想定';
+const INUN_FREQ = '数百〜千年に一度ほどの規模';
+const InunLegend = L.Control.extend({options:{position:'bottomright'}, onAdd(){
+  const d = L.DomUtil.create('div', 'inun-legend');
+  const leg = [['ffffb3', '0.3'], ['f7f5a9', '0.5'], ['f8e1a6', '1'], ['ffd8c0', '3'], ['ffb7b7', '5'], ['ff9191', '10'], ['f285c9', '20'], ['dc7adc', '20〜']];
+  d.innerHTML = '<div class="il-h">津波浸水想定</div><div class="il-s"><b>' + INUN_SCENARIO + '</b><br>' + INUN_FREQ + '</div>' +
+    '<div class="il-bar">' + leg.map(([c]) => '<i style="background:#' + c + '"></i>').join('') + '</div>' +
+    '<div class="il-tk">' + leg.map(([, t]) => '<span>' + t + '</span>').join('') + '</div><div class="il-u">浸水の深さ（m）</div>';
+  L.DomEvent.disableClickPropagation(d);
+  return d;
+}});
+const inunLegend = new InunLegend();
+const syncInunLegend = () => { const on = map.hasLayer(inunLayer); if (on) inunLegend.addTo(map); else inunLegend.remove(); map.getContainer().classList.toggle('inun-on', on); };
+inunLayer.on('add remove', () => setTimeout(syncInunLegend, 0));
 const hinanLayer = L.layerGroup().addTo(map);
 const routeLayer = L.layerGroup().addTo(map);
 let pinMarker = null, hinan = null, hinanSeq = 0, osrmLast = 0;
@@ -2199,7 +2281,7 @@ const OSM_CREDIT = 'ルート：<a href="https://routing.openstreetmap.de/about.
 function setPinMode(on){
   pinMode = on;
   $('pinBtn').classList.toggle('on', on);
-  $('pinBtn').textContent = on ? '📍 地図をクリック（Escで中止）' : '📍 ピンを立てる';
+  $('pinBtn').lastElementChild.textContent = on ? '地図をタップ' : '避難先を調べる';
   map.getContainer().classList.toggle('pinmode', on);
 }
 $('pinBtn').addEventListener('click', () => setPinMode(!pinMode));
@@ -2225,7 +2307,7 @@ function removePin(){
   $('pinDelBtn').hidden = true;
   if (pinMarker){ map.removeLayer(pinMarker); pinMarker = null; }
   hinanLayer.clearLayers(); clearRoute();
-  $('hinanBody').innerHTML = '<div class="empty">上の「📍 ピンを立てる」を押してから地図をクリックすると、<br>その場所からの避難先と経路を調べます。</div>';
+  $('hinanBody').innerHTML = '<div class="empty"><b>避難先を調べる</b>を押して、地図をタップ</div>';
   renderHinanCtx();
 }
 
@@ -3016,9 +3098,9 @@ function showRoute(k){
 function renderHinan(){
   const h = hinan, body = $('hinanBody'); if (!h) return;
   let html = '<div class="section"><h2>' + (h.pin.src === 'mypos' ? '現在位置（ピン）' : 'ピンの場所') + '</h2><dl class="kv">' +
-    '<dt>標高</dt><dd>' + fmtElev(h.elev) + '</dd><dt>浸水想定</dt><dd>' + inunTag(h.inun) + '</dd></dl>';
+    '<dt>標高</dt><dd>' + fmtElev(h.elev) + '</dd><dt>浸水想定</dt><dd>' + inunTag(h.inun) + '<div class="scen">' + INUN_SCENARIO + '（' + INUN_FREQ + '）</div></dd></dl>';
   if (h.inun === true) html += '<div class="alertbox" style="margin-top:8px;font-weight:600">浸水想定区域の中です。津波のおそれがあるときは、すぐ高い場所へ。</div>';
-  html += '<div class="sel-actions"><button id="pinMove">📍 立て直す</button><button id="pinDel">ピンを消す</button></div></div>';
+  html += '<div class="sel-actions"><button id="pinMove">立て直す</button><button id="pinDel">ピンを消す</button></div></div>';
 
   html += '<div class="section"><h2>移動手段と条件</h2><div class="seg" id="modeSeg">' +
     Object.entries(MODES).map(([k, m]) => '<button data-mode="' + k + '"' + (hset.mode === k ? ' class="on"' : '') + '>' + m.icon + ' ' + m.label + '</button>').join('') + '</div>' +
@@ -3394,17 +3476,15 @@ const PERM_STEPS = {
 function showPerm(kind){
   let html;
   if (kind === 'prompt'){
-    html = '<p>現在位置を使うには、この端末の位置情報の使用を許可してください。下のボタンを押すと、端末の確認が出るので「許可」を選んでください。</p>' +
-      '<p class="muted" style="font-size:12px">位置情報は、市区町村を調べるとき（国土地理院の住所検索）、津波の経路、現在地タブ、推定震度に使う地盤を調べるときに使います。端末の位置の座標そのものは保存しません（約5km単位に丸めた座標は端末の中に保存します）。</p>' +
-      '<div class="btns"><button class="main" id="permAsk">📍 位置情報を許可する</button><button id="permManual">地図で場所を決める</button><button id="permLater">今はしない</button></div>';
+    html = '<p>ボタンを押して、出てきた確認で「許可」を選んでください。</p>' +
+      '<div class="btns"><button class="main" id="permAsk">位置情報を許可する</button><button id="permManual">地図で決める</button><button id="permLater">今はしない</button></div>';
   } else {
     html = '<div class="why">' + esc(loc.err || '位置情報を取得できませんでした') + '</div>' +
       (kind === 'insecure' ? '<p>位置情報は、https で始まるページでだけ使えます。</p>' :
-        '<p>次の手順で、位置情報をオンにして、このアプリ（ブラウザ）に許可してください。</p><ol>' + PERM_STEPS[PLATFORM].map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
-        '<p class="muted" style="font-size:12px">機種や OS の版によって、項目の名前や場所が少し違うことがあります。</p>') +
-      (loc.fallback ? '<p class="muted" style="font-size:12px">それまでのあいだは、「地図で決めた場所」を現在位置の代わりに使います。</p>' : '') +
+        '<ol>' + PERM_STEPS[PLATFORM].map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>') +
+      (loc.fallback ? '<p class="muted" style="font-size:12px">それまでは「地図で決めた場所」を使います。</p>' : '') +
       '<div class="btns">' + (PLATFORM === 'windows' && kind !== 'insecure' ? '<button class="main" id="permOpenWin">⚙ Windows の位置情報の設定を開く</button>' : '') +
-      '<button' + (PLATFORM === 'windows' ? '' : ' class="main"') + ' id="permRetry">もう一度試す</button><button id="permManual">地図で場所を決める</button><button id="permLater">閉じる</button></div>';
+      '<button' + (PLATFORM === 'windows' ? '' : ' class="main"') + ' id="permRetry">もう一度試す</button><button id="permManual">地図で決める</button><button id="permLater">閉じる</button></div>';
   }
   $('permBody').innerHTML = html;
   $('permModal').hidden = false;
@@ -3417,7 +3497,8 @@ function showPerm(kind){
 function renderLocUI(){
   const b = $('locBtn');
   b.classList.toggle('on', loc.on);
-  b.textContent = '🧭 現在位置：' + (!loc.on ? 'オフ' : loc.area ? loc.area.name : loc.err || loc.areaErr ? '取得できず' : '取得中…');
+  b.lastElementChild.textContent = !loc.on ? '現在地' : loc.area ? loc.area.name : loc.err || loc.areaErr ? '取得できず' : '取得中…';
+  b.classList.toggle('bad', loc.on && !loc.area && !!(loc.err || loc.areaErr));
   $('locOn').checked = loc.on;
   document.querySelectorAll('input[name=locSrc]').forEach(r => { r.checked = r.value === loc.src; r.disabled = !loc.on; });
   $('locPick').disabled = !loc.on || loc.src !== 'manual';
@@ -3460,7 +3541,7 @@ applyLoc();
 // 座標を J-SHIS に送るのは、このタブを開いたときだけ。
 const JSHIS = 'https://www.j-shis.bosai.go.jp/map/api/';
 // 津波浸水想定の凡例の色（ハザードマップポータル shinsui_legend3.png から読み取ったもの）
-const INUN_COLORS = [['dc7adc', '20m以上'], ['f285c9', '10〜20m'], ['ff9191', '5〜10m'], ['ffb7b7', '3〜5m'], ['ffd8c0', '0.5〜3m'], ['f8e1a6', '0.5〜1m'], ['f7f5a9', '0.5m未満'], ['ffffb3', '0.3m未満']];
+const INUN_COLORS = [['dc7adc', '20m以上'], ['f285c9', '10〜20m'], ['ff9191', '5〜10m'], ['ffb7b7', '3〜5m'], ['ffd8c0', '1〜3m'], ['f8e1a6', '0.5〜1m'], ['f7f5a9', '0.3〜0.5m'], ['ffffb3', '0.3m未満']];
 const EQGROUP = {A: '主要活断層', B: 'その他の活断層', C: '海溝型地震'};
 const hereLayer = L.layerGroup();
 let here = null, hereSeq = 0;
@@ -3560,11 +3641,11 @@ function drawHere(){
 function renderHere(){
   const el = $('hereBody'); if (!el) return;
   if (!loc.on){
-    el.innerHTML = '<div class="empty">現在位置がオフになっています。<br>地図右上の「🧭 現在位置」でオンにすると、<br>今いる場所の地震・津波の情報と逃げる先を調べます。<br><br><button id="hereSet">🧭 現在位置を設定する</button></div>';
+    el.innerHTML = '<div class="empty">現在地がオフです<br><br><button id="hereSet" class="primary">現在地をオンにする</button></div>';
     $('hereSet').onclick = () => { renderLocUI(); $('locModal').hidden = false; }; return;
   }
   if (!loc.pos){
-    el.innerHTML = '<div class="empty">' + (loc.err ? esc(loc.err) + '<br><br>' + (loc.devFail ? '<button id="hereHelp">許可の方法を見る</button> ' : '') + '<button id="hereSet">🧭 現在位置の設定</button>' : '<span class="spin sm"></span> 現在位置を取得しています…') + '</div>';
+    el.innerHTML = '<div class="empty">' + (loc.err ? esc(loc.err) + '<br><br>' + (loc.devFail ? '<button id="hereHelp">許可の方法を見る</button> ' : '') + '<button id="hereSet">現在地の設定</button>' : '<span class="spin sm"></span> 現在位置を取得しています…') + '</div>';
     if ($('hereSet')) $('hereSet').onclick = () => { renderLocUI(); $('locModal').hidden = false; };
     if ($('hereHelp')) $('hereHelp').onclick = () => showPerm(loc.devFail);
     return;
@@ -3604,10 +3685,10 @@ function renderHere(){
   const tsuAreas = loc.area ? Object.keys(TSU_AREA).filter(n => TSU_AREA[n].includes(loc.area.pref)) : [];
   const t = myTsunami();
   html += '<div class="section"><h2>津波</h2>' + (t ? '<div class="alertbox">🌊 ' + esc(t.areas.map(a => a.name + '：' + TSU_GRADE[a.grade]).join('、')) + ' が出ています</div>' : '') +
-    '<dl class="kv"><dt>浸水想定の深さ</dt><dd>' + part('inun', v => v.state === 'in' ? '<b style="color:#ff9191">' + esc(v.label) + '</b>' + (v.sure ? '' : '<span class="muted">（色の読み取りが不確か）</span>') : v.state === 'none' ? '浸水想定の色なし' : '取得できず') + '</dd>' +
+    '<dl class="kv"><dt>浸水想定の深さ</dt><dd>' + part('inun', v => v.state === 'in' ? '<b style="color:#ff9191">' + esc(v.label) + '</b>' + (v.sure ? '' : '<span class="muted">（目安）</span>') : v.state === 'none' ? '浸水想定の色なし' : '取得できず') + '</dd>' +
+    '<dt>想定の規模</dt><dd>' + INUN_SCENARIO + '<div class="scen">' + INUN_FREQ + '</div></dd>' +
     '<dt>津波予報区</dt><dd>' + (tsuAreas.length ? esc(tsuAreas.join('、')) : loc.area ? 'なし（海に面していない都道府県）' : '—') + '</dd>' +
-    '<dt>今の警報・注意報</dt><dd>' + (t ? esc(TSU_GRADE[t.grade]) : 'なし（この都道府県）') + '</dd></dl>' +
-    '<div class="muted" style="font-size:11px;margin-top:6px">浸水想定は都道府県が作成したもので、これを超える津波もありえます。色がない場所でも安全とは限りません。</div></div>';
+    '<dt>今の警報・注意報</dt><dd>' + (t ? esc(TSU_GRADE[t.grade]) : 'なし（この都道府県）') + '</dd></dl></div>';
   // ⑤ 逃げるとしたら
   const fac = (k, list) => {
     const [col, ch] = HERE_FAC[k];
@@ -4154,7 +4235,7 @@ function setDot(id, s){ $(id).className = 'dot ' + s; $(id).parentElement.title 
 const CLOCK_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', month:'numeric', day:'numeric', weekday:'short', hour:'numeric', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
 function tickClock(){
   const p = {}; for (const x of CLOCK_FMT.formatToParts(new Date())) p[x.type] = x.value;
-  $('nowClock').innerHTML = '現在 <b style="color:var(--text);font-variant-numeric:tabular-nums">' + p.month + '/' + p.day + '（' + p.weekday + '） ' + p.hour + ':' + p.minute + ':' + p.second + '</b>';
+  $('nowClock').innerHTML = '<span class="cd">' + p.month + '/' + p.day + '（' + p.weekday + '）</span><b>' + p.hour + ':' + p.minute + ':' + p.second + '</b>';
 }
 // 最終受信：時刻と「何秒前か」を1秒ごとに表示。90秒を超えたら黄、150秒を超えたら赤
 let lastRecv = 0;
@@ -4163,8 +4244,7 @@ function renderLastUpdate(){
   if (!lastRecv){ $('lastUpdate').textContent = ''; return; }
   const s = Math.max(0, Math.floor((Date.now() - lastRecv) / 1000));
   const col = s > 150 ? 'var(--bad)' : s > 90 ? 'var(--warn)' : 'var(--muted)';
-  $('lastUpdate').innerHTML = '<span style="color:' + col + ';font-variant-numeric:tabular-nums">最終受信 ' + new Date(lastRecv).toLocaleTimeString('ja-JP', JST) +
-    '（' + (s < 60 ? s + '秒前' : Math.floor(s / 60) + '分' + (s % 60) + '秒前') + '）</span>';
+  $('lastUpdate').innerHTML = '<span style="color:' + col + ';font-variant-numeric:tabular-nums">受信 ' + (s < 60 ? s + '秒前' : Math.floor(s / 60) + '分前') + '</span>';
 }
 tickClock(); setInterval(() => { tickClock(); renderLastUpdate(); }, 1000);
 // 常時接続。staleMs のあいだ何も届かなければ、切れているとみなして接続し直す
@@ -4328,7 +4408,11 @@ function alertTsunami(m){
 }
 function renderSndBtn(){
   const b = $('sndBtn'); if (!b) return;
-  b.textContent = !alertCfg.on ? '🔕 音・通知：オフ' : alertCfg.sound && !soundReady() ? '🔔 音を鳴らすには画面をタップ' : '🔔 音・通知';
+  const need = alertCfg.on && alertCfg.sound && !soundReady();
+  // 中身を作り直すと、押している最中のタップが消えるので、文字とアイコンだけを変える
+  b.querySelector('use').setAttribute('href', '#i-' + (alertCfg.on ? 'bell' : 'belloff'));
+  b.lastElementChild.textContent = !alertCfg.on ? '通知オフ' : need ? 'タップで音オン' : '通知';
+  b.classList.toggle('off', !alertCfg.on);
   b.classList.toggle('warn', alertCfg.on && alertCfg.sound && !soundReady());
 }
 function renderSndUI(){
