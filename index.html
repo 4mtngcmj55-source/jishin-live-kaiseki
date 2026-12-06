@@ -308,6 +308,31 @@ details.other > summary:hover{color:var(--text)}
 }
 
 /* ============ デザイン（夜の観測室：深い紺の盤面に、揺れの赤と計器の青） ============ */
+/* 今の揺れ（強震モニタ） */
+.km-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.km-h h2{margin:0 !important}
+.km-live{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.km-live.on{background:var(--quake);animation:kmb 1s ease-out infinite}
+@keyframes kmb{0%{box-shadow:0 0 0 0 rgba(255,77,85,.7)}100%{box-shadow:0 0 0 8px rgba(255,77,85,0)}}
+.km-t{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.km-map{position:relative;aspect-ratio:352/400;max-width:352px;margin:0 auto;border-radius:12px;overflow:hidden;background:#dfe6ec}
+.km-map img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;-webkit-user-select:none;user-select:none}
+.km-map img:not([src]){visibility:hidden}
+.km-msg{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#3a4a5a}
+.km-msg:empty{display:none}
+.km-scale{display:flex;height:8px;border-radius:4px;overflow:hidden;max-width:352px;margin:10px auto 3px}
+.km-scale i{flex:1}
+.km-scl{display:flex;justify-content:space-between;max-width:352px;margin:0 auto;font-size:10px;color:var(--muted)}
+.km-jma{margin-top:10px}
+.km-jma:empty{display:none}
+.km-jma button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:10px;background:var(--panel2)}
+.km-jma .lb{font-size:11px;color:var(--muted)}
+.km-jma .nm{font-weight:700}
+.km-alert{background:#4a0d14;border:1px solid var(--quake);border-radius:10px;padding:8px 10px;font-weight:700;margin-top:10px}
+.km-src{font-size:10px;color:var(--muted);text-align:center;margin-top:8px}
+.km-src a{color:var(--muted)}
+.km.closed #kmBody{display:none}
+.km.closed .km-h{margin-bottom:0}
 :root{
   --bg:#0a1119; --panel:#0f1923; --panel2:#16222e; --raise:#1b2936; --line:#223140; --grid:#1d2b38;
   --text:#e9eff5; --muted:#8a9bab; --accent:#5bb4ff; --quake:#ff4d55; --ok:#2fcf86; --warn:#ffb020; --bad:#ff4d55;
@@ -512,6 +537,26 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <aside>
     <div class="tabs"><button data-tab="live" class="act">ライブ</button><button data-tab="ana">解析</button><button data-tab="hinan">津波避難</button><button data-tab="here">現在地</button></div>
     <div class="pane" id="paneLive">
+      <div class="section km" id="kmoni">
+        <div class="km-h">
+          <span class="km-live" id="kmDot"></span><h2>今の揺れ</h2><span class="km-t" id="kmTime">—</span>
+          <div class="spacer"></div>
+          <button id="kmToggle" class="sm" type="button">隠す</button>
+        </div>
+        <div id="kmBody">
+          <div class="km-map">
+            <img id="kmBase" alt="" draggable="false">
+            <img id="kmRt" alt="" draggable="false">
+            <img id="kmPs" alt="" draggable="false">
+            <img id="kmEst" alt="" draggable="false">
+            <div class="km-msg" id="kmMsg">読み込み中…</div>
+          </div>
+          <div class="km-scale"><i style="background:#0000cd"></i><i style="background:#00a0ff"></i><i style="background:#00e0a0"></i><i style="background:#60f000"></i><i style="background:#f0f000"></i><i style="background:#ff9000"></i><i style="background:#ff2000"></i><i style="background:#c00000"></i></div>
+          <div class="km-scl"><span>揺れなし</span><span>震度1</span><span>3</span><span>5</span><span>7</span></div>
+          <div class="km-jma" id="kmJma"></div>
+          <div class="km-src">強震モニタ（<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">防災科研</a>）・震度は気象庁の発表</div>
+        </div>
+      </div>
       <div class="section" id="hereNow" hidden></div>
       <div class="section" id="detail"><div class="empty">データを読み込んでいます…</div></div>
       <div class="section" id="myAlert" hidden></div>
@@ -566,6 +611,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>道路・建物・水面・鉄道・崖・田畑などの記号：<a href="https://github.com/gsi-cyberjapan/gsimaps-vector-experiment" target="_blank" rel="noopener">国土地理院ベクトルタイル提供実験</a>（地理院地図Vector）を加工して作成。</li>
     <li>指定緊急避難場所（津波）：出典：国土地理院ウェブサイト（<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">https://www.gsi.go.jp/bousaichiri/hinanbasho.html</a>）。</li>
     <li>津波浸水想定：出典：「ハザードマップポータルサイト」（<a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html" target="_blank" rel="noopener">オープンデータ</a>）、PDL1.0。このアプリの作成者が地図に重ね、区域の内か外かを判定しています。</li>
+    <li>今の揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタ</a>（防災科学技術研究所）の画像を、見ている人のブラウザが防災科研から直接読み込んで表示しています（このアプリでは保存・配信していません）。</li>
     <li>地質図：産総研地質調査総合センター，<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">20万分の1日本シームレス地質図V2</a>。</li>
     <li>自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>）。</li>
     <li>現在位置の市区町村：国土地理院の住所検索（逆ジオコーダー <code>mreversegeocoder.gsi.go.jp</code>）と、地理院地図の市区町村コード一覧（<code>maps.gsi.go.jp/js/muni.js</code>）を使っています。</li>
@@ -4543,6 +4589,88 @@ setInterval(pollQuake, 60e3);
 // 緊急地震速報は WebSocket だけで受信する（Wolfx の案内に合わせ、短い間隔での繰り返し取得はしない）
 setInterval(() => { if (tab === 'live'){ renderList(); renderStats(); } }, 30e3);
 setInterval(renderMarkers, 10 * 60e3);
+
+/* ================= 今の揺れ（防災科研 強震モニタ） ================= */
+// 強震モニタの画像（1秒ごと）を、見ている人のブラウザが防災科研から直接読む。
+// 正確な震度・震源は、あとから届く気象庁の地震情報を使う（この窓の下に出す）。
+const KM = 'https://www.kmoni.bosai.go.jp/data/map_img/';
+const km = {on:true, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
+try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; } catch (_) {}
+const KM_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
+function kmStamp(d){
+  const p = {}; for (const x of KM_FMT.formatToParts(d)) p[x.type] = x.value;
+  return {day: p.year + p.month + p.day, full: p.year + p.month + p.day + p.hour + p.minute + p.second, hms: p.hour + ':' + p.minute + ':' + p.second};
+}
+const kmLoad = (img, url, cors) => new Promise((ok, ng) => {
+  const n = new Image(); if (cors) n.crossOrigin = 'anonymous';
+  n.onload = () => ok(n); n.onerror = () => ng(new Error('load')); n.src = url;
+});
+// 画像の色が読める（防災科研が許可している）ときだけ、強く揺れている点の数を数える
+const kmCanvas = document.createElement('canvas');
+function kmCount(n){
+  try {
+    kmCanvas.width = n.naturalWidth; kmCanvas.height = n.naturalHeight;
+    const c = kmCanvas.getContext('2d', {willReadFrequently:true}); c.clearRect(0, 0, kmCanvas.width, kmCanvas.height); c.drawImage(n, 0, 0);
+    const d = c.getImageData(0, 0, kmCanvas.width, kmCanvas.height).data; let k = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i+3] > 0 && d[i] > 200 && d[i+2] < 80 && d[i+1] < 230) k++; // 黄〜赤（震度2〜3相当以上の目安）
+    km.canRead = true; return k;
+  } catch (_) { km.canRead = false; return null; }
+}
+async function kmTick(){
+  if (!km.on || km.busy || document.hidden || tab !== 'live') return;
+  km.busy = true;
+  const t = kmStamp(new Date(Date.now() - km.delay * 1000));
+  const rt = KM + 'RealTimeImg/jma_s/' + t.day + '/' + t.full + '.jma_s.gif';
+  try {
+    let n;
+    if (km.canRead !== false){ try { n = await kmLoad(rt, rt, true); } catch (_) { km.canRead = false; } }
+    if (!n) n = await kmLoad(rt, rt, false);
+    $('kmRt').src = n.src;
+    $('kmTime').textContent = t.hms;
+    $('kmMsg').textContent = '';
+    $('kmDot').classList.add('on');
+    km.ok++; km.fail = 0;
+    if (km.canRead) { const k = kmCount(n); if (k != null){ km.strong = k; if (k >= 3) km.strongAt = Date.now(); } }
+    // 緊急地震速報が出ているときは、P波・S波の円と予想震度の画像も重ねる（なければ消える）
+    const ps = KM + 'PSWaveImg/eew/' + t.day + '/' + t.full + '.eew.gif', es = KM + 'EstShindoImg/eew/' + t.day + '/' + t.full + '.eew.gif';
+    kmLoad(ps, ps).then(x => { $('kmPs').src = x.src; }, () => $('kmPs').removeAttribute('src'));
+    kmLoad(es, es).then(x => { $('kmEst').src = x.src; }, () => $('kmEst').removeAttribute('src'));
+  } catch (_) {
+    km.fail++;
+    if (km.delay < 8) km.delay++; // まだ画像ができていない：少し前の時刻にする
+    if (km.fail >= 5){ $('kmDot').classList.remove('on'); $('kmMsg').textContent = '強震モニタに接続できません'; }
+  }
+  // うまく読めているあいだは、少しずつ新しい時刻に寄せる
+  if (km.ok && km.ok % 30 === 0 && km.delay > 2) km.delay--;
+  km.busy = false;
+  kmJma();
+}
+// 強震モニタで揺れが見えたら、気象庁の発表を待つ表示。発表が来たら、その地震を出す
+function kmJma(){
+  const latest = [...quakes.values()].filter(r => !r.test && r.time).sort((a, b) => b.time - a.time)[0];
+  const fresh = latest && Date.now() - latest.time.getTime() < 30 * 60e3;
+  let html = '';
+  if (Date.now() - km.strongAt < 60e3 && !(fresh && Date.now() - latest.time.getTime() < 90e3))
+    html += '<div class="km-alert">揺れを検知しました。震度は気象庁の発表を待っています…</div>';
+  if (latest){
+    const [bg, fg] = scaleColor(latest.maxScale);
+    html += '<button type="button" data-km-sel="' + esc(latest.key) + '"><span class="badge" style="background:' + bg + ';color:' + fg + '">' + esc(scaleLabel(latest.maxScale).replace('以上', '')) + '</span>' +
+      '<span><span class="lb">' + (fresh ? '気象庁の発表（最新）' : '直近の地震（気象庁）') + '</span><br><span class="nm">' + esc(displayName(latest)) + '</span> <span class="lb">' + esc(ago(latest.time)) + '</span></span></button>';
+  }
+  if ($('kmJma').innerHTML !== html) $('kmJma').innerHTML = html;
+}
+$('kmJma').addEventListener('click', e => { const b = e.target.closest('[data-km-sel]'); if (b) select(b.dataset.kmSel, true); });
+function kmApply(){
+  $('kmoni').classList.toggle('closed', !km.on);
+  $('kmToggle').textContent = km.on ? '隠す' : '表示';
+  if (km.on && !$('kmBase').getAttribute('src')) $('kmBase').src = KM + 'CommonImg/base_map_w.gif';
+  if (!km.on) $('kmDot').classList.remove('on');
+}
+$('kmToggle').onclick = () => { km.on = !km.on; try { localStorage.setItem('jishinLive.kmoni', km.on ? '1' : '0'); } catch (_) {} kmApply(); kmTick(); };
+$('kmBase').onerror = () => { $('kmBase').style.visibility = 'hidden'; };
+$('kmBase').onload = () => { $('kmBase').style.visibility = ''; };
+kmApply();
+setInterval(kmTick, 1000);
 </script>
 </body>
 </html>
