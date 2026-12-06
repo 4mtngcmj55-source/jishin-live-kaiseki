@@ -376,6 +376,19 @@ details.other > summary:hover{color:var(--text)}
 .km-jma .lb{font-size:11px;color:var(--muted)}
 .km-jma .nm{font-weight:700}
 .km-alert{background:#4a0d14;border:1px solid var(--quake);border-radius:10px;padding:8px 10px;font-weight:700;margin-top:10px}
+.sns{margin-top:10px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px}
+.sns-h{display:flex;align-items:center;gap:8px;font-weight:800}
+.sns-h small{margin-left:auto;font-weight:400;color:var(--muted);font-size:11px}
+.sns-ai{margin-top:8px;display:grid;gap:8px}
+.sns-ai .lb{font-size:11px;color:var(--muted)}
+.sns-it p{margin:0;font-size:13px;line-height:1.5}
+.sns-src{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px;font-size:11px;color:var(--muted)}
+.sns-src a{color:#7db4ff}
+.sns-pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sns-pl a{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13px}
+.sns-pl b{font-variant-numeric:tabular-nums;color:#7db4ff}
+.sns-go{display:block;margin-top:10px;text-align:center;padding:8px;border-radius:10px;background:#1185fe;color:#fff;font-weight:700;text-decoration:none;font-size:13px}
+.sns-n{font-size:11px;color:var(--muted);margin-top:6px}
 .km-src{font-size:10px;color:var(--muted);text-align:center;margin-top:8px}
 .km-src a{color:var(--muted)}
 .km.closed #kmBody{display:none}
@@ -593,13 +606,14 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
         <div id="kmBody">
           <div class="km-calm" id="kmCalm">いま揺れた報告はありません</div>
           <div class="uq" id="uqBox" hidden></div>
+          <div class="sns" id="snsBox" hidden></div>
           <div class="km-jma" id="kmJma"></div>
           <div class="km-links">
             <a href="https://typhoon.yahoo.co.jp/weather/jp/earthquake/" target="_blank" rel="noopener"><b>リアルタイム震度</b><small>Yahoo!天気・災害</small></a>
             <a href="https://apps.apple.com/jp/app/id1472338480" target="_blank" rel="noopener"><b>NERV防災</b><small>アプリ</small></a>
             <a href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener"><b>強震モニタ</b><small>防災科研</small></a>
           </div>
-          <div class="km-src">揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・震度は気象庁の発表</div>
+          <div class="km-src">揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・SNS（<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a>）・震度は気象庁の発表</div>
         </div>
       </div>
       <div class="section" id="hereNow" hidden></div>
@@ -666,6 +680,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>現在地の「予想されている揺れ」「ここを強く揺らすおそれのある地震」：<a href="https://www.j-shis.bosai.go.jp/" target="_blank" rel="noopener">J-SHIS 地震ハザードステーション</a>（防災科学技術研究所）の Web API で取得した「確率論的地震動予測地図」（地震調査研究推進本部、2024年版）のデータを、このアプリの作成者が加工して表示しています。</li>
     <li>現在地の「地盤の揺れやすさ」：J-SHIS 地震ハザードステーション（防災科学技術研究所）の表層地盤データ（V4）。J-SHIS の説明による参考文献：若松・松岡（2020）、Senna et al.（2013・2019）。</li>
     <li>現在地の避難場所・避難所：国土地理院「<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">指定緊急避難場所・指定避難所データ</a>」（地震・津波の指定緊急避難場所、指定避難所）。</li>
+    <li>SNSの話題：<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a> の公開投稿を、このアプリの中継サーバーが検索し、都道府県ごとの人数と、AI（Anthropic の Claude）による要約を出しています。要約は、3人以上が別々に書いている内容だけです。投稿は保存せず、元の投稿へのリンクを付けています。</li>
     <li>被害の写真：地震の項目の検索に <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>（CC0）、写真は <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。各写真の作者・ライセンス・元のページは、写真の下に表示しています。</li>
   </ul>
   <p class="muted">このアプリの表示は、国（気象庁・国土地理院）や市町村、各データの提供元が作成したものではありません。公式の緊急地震速報（テレビ・ラジオ・携帯電話）の代わりにはなりません。</p>
@@ -764,6 +779,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <option value="assume">緊急地震速報（仮定震源 → 震源が決まる）</option>
     <option value="cancel">緊急地震速報（15秒後に取り消し）</option>
     <option value="uq">揺れた報告だけ（選んだ場所のあたりで揺れた）</option>
+    <option value="sns">SNSの話題（見本のデータ）</option>
     <option value="warnHere">緊急地震速報（警報・現在地の都道府県が対象）</option>
     <option value="tsuHere">津波警報（現在地の都道府県の予報区）</option>
   </select></label>
@@ -4617,6 +4633,7 @@ $('tGo').onclick = () => {
   else if (kind === 'tsuHere'){ test.tsu = true; const it = new Date(now + 9 * 3600e3).toISOString().slice(0, 19).replace('T', ' ').replace(/-/g, '/');
     handle({code: 552, _test: true, id: 'test-t-' + now, issue: {time: it}, cancelled: false, areas: [{grade: 'Warning', name: tsuName}]}, true); }
   else if (kind === 'cancel'){ eew({}); at(15, () => eew({cancel: true})); }
+  else if (kind === 'sns') testSNS();
   else if (kind === 'uq'){ testUQ(lat, lng, mag, 0.5); at(8, () => testUQ(lat, lng, mag, 1)); }
   else if (kind === 'hypo') testHypo(real, origin);
   else if (kind === 'assume'){ eew({assumption: true, depth: 10, mag: 1}); at(8, () => eew({})); at(20, () => eew({final: true})); }
@@ -4637,6 +4654,7 @@ function stopTests(){
   test.timers.forEach(clearTimeout); test.timers = [];
   if (!test.active) return; test.active = false;
   if (uq && uq.test){ uq = null; renderUQ(); }
+  if (sns.test){ sns.test = false; sns.data = null; renderSNS(); }
   if (test.tsu){ test.tsu = false; if (tsunamiNow && tsunamiNow._test) handleTsunami({cancelled: true}); }
   for (const [k, o] of [...eewState]) if (o.test) eewState.delete(k);
   for (const [k, w] of [...waves]) if (w.test) stopWave(k);
@@ -4727,6 +4745,47 @@ function renderUQ(){
 }
 setInterval(() => { if (uq && Date.now() - uq.at > UQ_KEEP_MS) renderUQ(); }, 5000);
 
+/* ================= SNSの話題（Bluesky を中継サーバーで検索） ================= */
+// 中継サーバー（relay/sns-worker.js）のアドレス。空のあいだは使わない。
+const SNS_URL = '';
+const sns = {data: null, busy: false, test: false};
+const SNS_SEARCH = 'https://bsky.app/search?q=' + encodeURIComponent('地震');
+// 地震が起きた直後（30分以内の地震情報・緊急地震速報・揺れた報告）だけ、AIの要約を頼む
+const snsRecent = () => [...quakes.values()].some(r => !r.test && r.time && Date.now() - r.time.getTime() < 30 * 60e3) ||
+  [...eewState.values()].some(o => !o.test) || !!(uq && !uq.test);
+async function snsTick(){
+  if (!SNS_URL || sns.busy || sns.test || document.hidden || tab !== 'live') return;
+  sns.busy = true;
+  try {
+    const r = await fetch(SNS_URL.replace(/\/$/, '') + '/sns' + (snsRecent() ? '?ai=1' : ''), {cache: 'no-store'});
+    if (r.ok){ const d = await r.json(); if (!d.error){ sns.data = d; renderSNS(); } }
+  } catch (_) {}
+  sns.busy = false;
+}
+function renderSNS(){
+  const box = $('snsBox'), d = sns.data;
+  const items = d && d.summary && d.summary.items || [], places = d && d.places || [];
+  if (!d || (!items.length && !places.length)){ box.hidden = true; box.innerHTML = ''; return; }
+  const link = (u, i) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">投稿' + (i + 1) + '</a>';
+  let html = '<div class="sns-h">' + (sns.test ? '【テスト】' : '') + 'SNSの話題<small>Bluesky・直近' + (d.minutes || 10) + '分・' + sinceTag(d.at) + '前</small></div>';
+  if (items.length) html += '<div class="sns-ai"><div class="lb">AIのまとめ（3人以上が書いていることだけ）</div>' + items.map(it =>
+    '<div class="sns-it"><p>' + esc(it.text) + '</p><div class="sns-src">' + (it.place ? '<span>' + esc(it.place) + '</span>' : '') + '<span>' + it.people + '人</span>' + it.urls.map(link).join('') + '</div></div>').join('') + '</div>';
+  if (places.length) html += '<div class="sns-pl">' + places.map(p =>
+    '<a href="https://bsky.app/search?q=' + encodeURIComponent('地震 ' + p.name) + '" target="_blank" rel="noopener">' + esc(p.name) + '<b>' + p.people + '人</b></a>').join('') + '</div>';
+  html += '<div class="sns-n">投稿に出てくる地名と、書いた人の数です。事実かどうかは確かめられていません。</div>' +
+    '<a class="sns-go" href="' + SNS_SEARCH + '" target="_blank" rel="noopener">Bluesky で「地震」の投稿を見る</a>';
+  box.innerHTML = html; box.hidden = false;
+}
+function testSNS(){
+  sns.test = true;
+  sns.data = {at: Date.now(), minutes: 10, total: 64,
+    places: [{name: '千葉', people: 21, urls: []}, {name: '東京', people: 14, urls: []}, {name: '茨城', people: 9, urls: []}, {name: '神奈川', people: 5, urls: []}],
+    summary: {at: Date.now(), items: [
+      {text: '千葉県北部で強い揺れを感じたという投稿が複数あります', place: '千葉', people: 12, urls: [SNS_SEARCH, SNS_SEARCH, SNS_SEARCH]},
+      {text: '棚から物が落ちたという投稿が複数あります', place: '千葉', people: 4, urls: [SNS_SEARCH, SNS_SEARCH, SNS_SEARCH]}]}};
+  renderSNS();
+}
+if (SNS_URL){ snsTick(); setInterval(snsTick, 60e3); }
 </script>
 </body>
 </html>
