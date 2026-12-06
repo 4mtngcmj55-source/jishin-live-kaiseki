@@ -320,6 +320,10 @@ details.other > summary:hover{color:var(--text)}
 .km-map img:not([src]){visibility:hidden}
 .km-msg{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#3a4a5a}
 .km-msg:empty{display:none}
+.km-seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px}
+.km-seg button{border:0;background:none;padding:5px 10px;font-size:12px;border-radius:7px;color:var(--muted)}
+.km-seg button.on{background:var(--raise);color:var(--text);font-weight:700}
+.km.closed .km-seg{display:none}
 .km-scale{display:flex;height:8px;border-radius:4px;overflow:hidden;max-width:352px;margin:10px auto 3px}
 .km-scale i{flex:1}
 .km-scl{display:flex;justify-content:space-between;max-width:352px;margin:0 auto;font-size:10px;color:var(--muted)}
@@ -541,6 +545,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
         <div class="km-h">
           <span class="km-live" id="kmDot"></span><h2>今の揺れ</h2><span class="km-t" id="kmTime">—</span>
           <div class="spacer"></div>
+          <div class="km-seg" id="kmMode"><button type="button" data-km="jma" class="on">震度</button><button type="button" data-km="pga">加速度</button></div>
           <button id="kmToggle" class="sm" type="button">隠す</button>
         </div>
         <div id="kmBody">
@@ -552,7 +557,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
             <div class="km-msg" id="kmMsg">読み込み中…</div>
           </div>
           <div class="km-scale"><i style="background:#0000cd"></i><i style="background:#00a0ff"></i><i style="background:#00e0a0"></i><i style="background:#60f000"></i><i style="background:#f0f000"></i><i style="background:#ff9000"></i><i style="background:#ff2000"></i><i style="background:#c00000"></i></div>
-          <div class="km-scl"><span>揺れなし</span><span>震度1</span><span>3</span><span>5</span><span>7</span></div>
+          <div class="km-scl" id="kmScl"></div>
           <div class="km-jma" id="kmJma"></div>
           <div class="km-src">強震モニタ（<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">防災科研</a>）・震度は気象庁の発表</div>
         </div>
@@ -4594,8 +4599,12 @@ setInterval(renderMarkers, 10 * 60e3);
 // 強震モニタの画像（1秒ごと）を、見ている人のブラウザが防災科研から直接読む。
 // 正確な震度・震源は、あとから届く気象庁の地震情報を使う（この窓の下に出す）。
 const KM = 'https://www.kmoni.bosai.go.jp/data/map_img/';
-const km = {on:true, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
-try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; } catch (_) {}
+const KM_MODE = {
+  jma: {path: 'jma_s', scl: ['揺れなし', '震度1', '3', '5', '7']},
+  pga: {path: 'acmap_s', scl: ['0.01', '0.1', '1', '10', '100', '1000 gal']}
+};
+const km = {mode:'jma', on:true, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
+try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; if (localStorage.getItem('jishinLive.kmMode') === 'pga') km.mode = 'pga'; } catch (_) {}
 const KM_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
 function kmStamp(d){
   const p = {}; for (const x of KM_FMT.formatToParts(d)) p[x.type] = x.value;
@@ -4620,17 +4629,19 @@ async function kmTick(){
   if (!km.on || km.busy || document.hidden || tab !== 'live') return;
   km.busy = true;
   const t = kmStamp(new Date(Date.now() - km.delay * 1000));
-  const rt = KM + 'RealTimeImg/jma_s/' + t.day + '/' + t.full + '.jma_s.gif';
+  const mode = km.mode, mp = KM_MODE[mode].path;
+  const rt = KM + 'RealTimeImg/' + mp + '/' + t.day + '/' + t.full + '.' + mp + '.gif';
   try {
     let n;
-    if (km.canRead !== false){ try { n = await kmLoad(rt, rt, true); } catch (_) { km.canRead = false; } }
+    if (km.canRead !== false && mode === 'jma'){ try { n = await kmLoad(rt, rt, true); } catch (_) { km.canRead = false; } }
     if (!n) n = await kmLoad(rt, rt, false);
+    if (mode !== km.mode){ km.busy = false; return; } // 読んでいる間に切り替えた
     $('kmRt').src = n.src;
     $('kmTime').textContent = t.hms;
     $('kmMsg').textContent = '';
     $('kmDot').classList.add('on');
     km.ok++; km.fail = 0;
-    if (km.canRead) { const k = kmCount(n); if (k != null){ km.strong = k; if (k >= 3) km.strongAt = Date.now(); } }
+    if (km.canRead && mode === 'jma') { const k = kmCount(n); if (k != null){ km.strong = k; if (k >= 3) km.strongAt = Date.now(); } }
     // 緊急地震速報が出ているときは、P波・S波の円と予想震度の画像も重ねる（なければ消える）
     const ps = KM + 'PSWaveImg/eew/' + t.day + '/' + t.full + '.eew.gif', es = KM + 'EstShindoImg/eew/' + t.day + '/' + t.full + '.eew.gif';
     kmLoad(ps, ps).then(x => { $('kmPs').src = x.src; }, () => $('kmPs').removeAttribute('src'));
@@ -4660,7 +4671,14 @@ function kmJma(){
   if ($('kmJma').innerHTML !== html) $('kmJma').innerHTML = html;
 }
 $('kmJma').addEventListener('click', e => { const b = e.target.closest('[data-km-sel]'); if (b) select(b.dataset.kmSel, true); });
+$('kmMode').addEventListener('click', e => {
+  const b = e.target.closest('[data-km]'); if (!b || b.dataset.km === km.mode) return;
+  km.mode = b.dataset.km; try { localStorage.setItem('jishinLive.kmMode', km.mode); } catch (_) {}
+  $('kmRt').removeAttribute('src'); kmApply(); kmTick();
+});
 function kmApply(){
+  document.querySelectorAll('#kmMode [data-km]').forEach(b => b.classList.toggle('on', b.dataset.km === km.mode));
+  $('kmScl').innerHTML = KM_MODE[km.mode].scl.map(t => '<span>' + t + '</span>').join('');
   $('kmoni').classList.toggle('closed', !km.on);
   $('kmToggle').textContent = km.on ? '隠す' : '表示';
   if (km.on && !$('kmBase').getAttribute('src')) $('kmBase').src = KM + 'CommonImg/base_map_w.gif';
