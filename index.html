@@ -370,7 +370,7 @@ details.other > summary:hover{color:var(--text)}
 .uq-n{font-size:11px;color:var(--muted);margin-top:6px}
 .feltm{width:7px;height:7px;border-radius:50%;background:#22c55e;border:1px solid #fff;box-shadow:0 0 0 2px rgba(34,197,94,.3);animation:feltin .5s ease-out}
 @keyframes feltin{0%{transform:scale(3);opacity:0}100%{transform:scale(1);opacity:1}}
-.snsm{border-radius:50%;background:rgba(17,133,254,.18);border:2px solid #1185fe;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.snsm{width:7px;height:7px;border-radius:50%;background:#1185fe;border:1px solid #fff;box-shadow:0 0 0 2px rgba(17,133,254,.3)}
 .uqm{border-radius:50%;background:rgba(255,77,85,.35);border:2px solid #ff4d55;box-shadow:0 0 0 4px rgba(255,77,85,.15);animation:uqp 1.6s ease-out infinite}
 @keyframes uqp{0%{box-shadow:0 0 0 0 rgba(255,77,85,.5)}100%{box-shadow:0 0 0 14px rgba(255,77,85,0)}}
 .km-jma{margin-top:10px}
@@ -4886,9 +4886,15 @@ function renderSNS(){
   snsLayer.clearLayers();
   for (const p of places){
     const ll = PREF_LL[p.name]; if (!ll) continue;
-    const r = Math.round(22 + Math.min(30, Math.sqrt(p.people) * 6));
-    L.marker(ll, {icon: L.divIcon({className: '', html: '<div class="snsm" style="width:' + r + 'px;height:' + r + 'px">' + p.people + '</div>', iconSize: [r, r], iconAnchor: [r / 2, r / 2]}), zIndexOffset: 1000})
-      .bindTooltip('SNS：' + esc(p.name) + 'で地震について書いた人 ' + p.people + '人').addTo(snsLayer);
+    // 書いた人1人につき青い小さな点を1つ。都道府県庁のまわりに散らす（場所は都道府県名から決めた目安。毎回同じ位置になるようにする）
+    let seed = 0; for (const ch of p.name) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let i = 0; i < Math.min(p.people, 60); i++){
+      const r = Math.sqrt(rnd()) * .15, th = rnd() * 2 * Math.PI;
+      L.marker([ll[0] + r * Math.sin(th), ll[1] + r * Math.cos(th) / Math.cos(ll[0] * Math.PI / 180)],
+        {icon: L.divIcon({className: '', html: '<div class="snsm"></div>', iconSize: [9, 9], iconAnchor: [4.5, 4.5]}), zIndexOffset: 1000})
+        .bindTooltip('SNS：' + esc(p.name) + 'の地名と地震について書いた人（' + p.people + '人のうちの1人・位置はおおよそ）').addTo(snsLayer);
+    }
   }
   if (!d || (!items.length && !places.length)){ box.hidden = true; box.innerHTML = ''; return; }
   const link = (u, i) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">投稿' + (i + 1) + '</a>';
@@ -4897,7 +4903,7 @@ function renderSNS(){
     '<div class="sns-it"><p>' + esc(it.text) + '</p><div class="sns-src">' + (it.place ? '<span>' + esc(it.place) + '</span>' : '') + '<span>' + (+it.people || 0) + '人</span>' + (it.urls || []).map(link).join('') + '</div></div>').join('') + '</div>';
   if (places.length) html += '<div class="sns-pl">' + places.map(p =>
     '<a href="https://bsky.app/search?q=' + encodeURIComponent('地震 ' + p.name) + '" target="_blank" rel="noopener">' + esc(p.name) + '<b>' + p.people + '人</b></a>').join('') + '</div>';
-  html += '<div class="sns-n">投稿に出てくる地名と、書いた人の数です（地図の青い丸）。事実かどうかは確かめられていません。</div>' +
+  html += '<div class="sns-n">投稿に出てくる地名と、書いた人の数です（地図の青い点が1人。位置は都道府県のおおよその場所）。事実かどうかは確かめられていません。</div>' +
     '<a class="sns-go" href="' + SNS_SEARCH + '" target="_blank" rel="noopener">Bluesky で「地震」の投稿を見る</a>';
   box.innerHTML = html; box.hidden = false;
 }
