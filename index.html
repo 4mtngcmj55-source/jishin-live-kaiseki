@@ -7,6 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
+<meta name="app-ver" content="2026-12-06-1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -106,8 +107,6 @@ svg.ch .lbl{fill:var(--text);font-size:11px;font-weight:700}
 details summary{cursor:pointer;color:var(--accent);font-size:12px}
 #tip{position:fixed;pointer-events:none;background:#0b1118;border:1px solid var(--line);color:var(--text);font-size:12px;padding:6px 8px;border-radius:6px;white-space:pre-line;z-index:3000;display:none;max-width:240px}
 /* 地図上の表示 */
-.pulse{width:44px;height:44px;border-radius:50%;border:3px solid #ff2d2d;animation:pulse 1.6s ease-out infinite}
-@keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
 .epi{color:#e00000;font-size:26px;font-weight:900;line-height:26px;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .pt{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;border:1.5px solid rgba(0,0,0,.45);box-shadow:0 1px 3px rgba(0,0,0,.4)}
 #wavePanel{position:absolute;left:10px;bottom:24px;z-index:900;background:rgba(15,23,32,.93);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:314px;display:none;font-size:12px}
@@ -127,6 +126,13 @@ details summary{cursor:pointer;color:var(--accent);font-size:12px}
 #wavePanel td{padding:2px 0;border-bottom:1px solid var(--grid)}
 #wavePanel td:last-child{text-align:right;font-weight:700}
 #wavePanel .x{position:absolute;right:8px;top:8px;padding:2px 8px}
+#wavePanel.mini{width:auto;max-width:calc(100% - 20px);right:auto;padding:6px 8px 6px 10px}
+#wavePanel.mini .x{position:static;padding:1px 7px}
+#wavePanel .mh{display:flex;align-items:center;gap:6px}
+#wavePanel .mh .wt{font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wavePanel .mh .more{padding:1px 7px;font-size:11px;white-space:nowrap}
+#wavePanel .ms{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#wavePanel .ms b{color:var(--text);font-variant-numeric:tabular-nums}
 .eim-img{image-rendering:pixelated;image-rendering:crisp-edges}
 .qhit{display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
 .qdot{box-sizing:border-box;border-radius:50%;background:#e5484d;border:1.2px solid #fff;transition:transform .12s ease,box-shadow .12s ease;pointer-events:none}
@@ -592,6 +598,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   </div>
 </header>
 <div id="banners"></div>
+<button id="newVer" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;background:#1e6fff;color:#fff;border:0;border-radius:20px;padding:9px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4)">新しい版があります・タップで更新</button>
 <main>
   <div class="mapwrap">
     <div id="map"></div>
@@ -1373,7 +1380,6 @@ function renderSelection(fly){
   }
   if (r.lat != null){
     const ll = [r.lat, r.lng];
-    L.marker(ll, {icon:L.divIcon({className:'', html:'<div class="pulse"></div>', iconSize:[44,44], iconAnchor:[22,22]}), interactive:false}).addTo(fxLayer);
     L.marker(ll, {icon:L.divIcon({className:'', html:'<div class="epi">×</div>', iconSize:[26,26], iconAnchor:[13,13]}), zIndexOffset:1000, interactive:false}).addTo(fxLayer);
     bounds.push(ll);
   }
@@ -1845,18 +1851,29 @@ function tickWaves(){
 }
 // 地図上の円だけを表示する（各地の到達時刻や秒数は表示しない）
 let panelShown = null;
+let waveOpen = false;
+try { waveOpen = localStorage.getItem('jishinLive.waveOpen') === '1'; } catch (_) {}
 function renderWavePanel(force){
   const el = $('wavePanel'), w = waves.get(primaryWave);
+  // 再生・速報の見出しが出ているあいだは、右下の「円の大きさ」の説明を隠して重ならないようにする
+  const lg = document.querySelector('.size-legend'); if (lg) lg.style.display = w ? 'none' : '';
   if (!w){ el.style.display = 'none'; panelShown = null; return; }
   if (!force && panelShown === w.id) return;
   panelShown = w.id;
   el.style.display = 'block';
-  el.innerHTML = '<button class="x" id="waveClose">×</button><div class="wt">' + esc(w.title) + '</div><div class="ws">' + esc(w.sub || '') + '</div>' +
+  el.classList.toggle('mini', !waveOpen);
+  if (!waveOpen){
+    // 小さい見出し（地図がよく見えるように2行だけ）。「詳しく」で全部出す
+    el.innerHTML = '<div class="mh"><div class="wt">' + esc(w.title.includes('：') ? w.title.slice(w.title.indexOf('：') + 1) : w.title) + '</div><button class="more" id="waveMore">詳しく ▾</button><button class="x" id="waveClose">×</button></div>' +
+      '<div class="ms">' + esc(w.sub || '') + '</div><div class="ms">' + (w.kind === 'replay' ? '再現の時刻 ' : '') + '<b id="waveClock">--時--分--秒</b></div>';
+  } else
+  el.innerHTML = '<div class="mh" style="margin-right:30px;justify-content:flex-end"><button class="more" id="waveMore">小さく ▴</button></div><button class="x" id="waveClose">×</button><div class="wt">' + esc(w.title) + '</div><div class="ws">' + esc(w.sub || '') + '</div>' +
     (estOn && !estBanned(w) ? '<div id="estNote" class="' + (estWhyNot(w) ? 'no' : 'muted') + '">' + esc(estNoteText(w)) + '</div>' + (estWhyNot(w) ? '' : estLegend(w)) : '') +
     '<div class="wclock">' + (w.kind === 'replay' ? '円が表している時刻（再現）' : '現在の時刻') + '<b id="waveClock">--時--分--秒</b>' + (w.timeNote ? esc(w.timeNote) : '') + '</div>' +
     '<div class="muted">青い点線＝P波、赤＝S波（イメージ）</div>' +
     (estBanned(w) ? '' : '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" id="estOnBox"' + (estOn ? ' checked' : '') + '> S波が通った所に推定震度を描く</label>');
   $('waveClose').onclick = () => { for (const id of [...waves.keys()]) stopWave(id); };
+  $('waveMore').onclick = () => { waveOpen = !waveOpen; try { localStorage.setItem('jishinLive.waveOpen', waveOpen ? '1' : '0'); } catch (_) {} renderWavePanel(true); };
   if ($('estOnBox')) $('estOnBox').onchange = e => {
     estOn = e.target.checked; try { localStorage.setItem('jishinLive.estOn', estOn ? '1' : '0'); } catch (_) {}
     for (const x of waves.values()){ if (estOn) ensureEst(x); else dropEst(x); }
@@ -4920,6 +4937,20 @@ if (SNS_CONTACT){
   $('snsContact').innerHTML = '表示に問題があるとき・自分の投稿を使ってほしくないとき：<a href="mailto:' + esc(SNS_CONTACT) + '">' + esc(SNS_CONTACT) + '</a> または <a href="' + SNS_REPORT + '" target="_blank" rel="noopener">GitHub</a> に連絡してください。';
   snsTick(); setInterval(snsTick, 60e3);
 }
+
+/* ---------- 新しい版の確認 ---------- */
+// スマホが古いページを覚えていて更新が反映されないことがあるので、ときどき最新の版を確かめて、あればボタンを出す
+const APP_VER = (document.querySelector('meta[name=app-ver]') || {}).content || '';
+async function checkVer(){
+  if (!/^https?:$/.test(location.protocol) || !APP_VER) return;
+  try {
+    const r = await fetch(location.pathname + '?vc=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return;
+    const m = (await r.text()).match(/name="app-ver" content="([^"]+)"/);
+    if (m && m[1] !== APP_VER){ const b = $('newVer'); b.hidden = false; b.onclick = () => { location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); }; }
+  } catch (_) {}
+}
+setTimeout(checkVer, 3000); setInterval(checkVer, 10 * 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVer(); });
 </script>
 </body>
 </html>
