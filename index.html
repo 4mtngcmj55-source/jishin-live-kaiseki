@@ -321,6 +321,8 @@ details.other > summary:hover{color:var(--text)}
 .km-msg{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#3a4a5a}
 .km-msg:empty{display:none}
 .since{font-variant-numeric:tabular-nums}
+.km-msg a{pointer-events:auto}
+.km-open{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:#1769e0;color:#fff;font-weight:700;text-decoration:none}
 .km-seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px}
 .km-seg button{border:0;background:none;padding:5px 10px;font-size:12px;border-radius:7px;color:var(--muted)}
 .km-seg button.on{background:var(--raise);color:var(--text);font-weight:700}
@@ -4633,7 +4635,12 @@ setInterval(renderMarkers, 10 * 60e3);
 /* ================= 今の揺れ（防災科研 強震モニタ） ================= */
 // 強震モニタの画像（1秒ごと）を、見ている人のブラウザが防災科研から直接読む。
 // 正確な震度・震源は、あとから届く気象庁の地震情報を使う（この窓の下に出す）。
-const KM = 'https://www.kmoni.bosai.go.jp/data/map_img/';
+// 画像の置き場所。強震モニタ（kmoni）は http だけで、https のこのページからは読めないため、
+// まず https の「長周期地震動モニタ」（同じ防災科研）の同じ形式の画像を試し、だめなら次を試す。
+const KM_SRCS = ['https://www.lmoni.bosai.go.jp/monitor/data/data/map_img/', 'https://www.kmoni.bosai.go.jp/data/map_img/'];
+let kmSrc = 0;
+try { const i = +localStorage.getItem('jishinLive.kmSrc'); if (i >= 0 && i < KM_SRCS.length) kmSrc = i; } catch (_) {}
+const kmUrl = () => KM_SRCS[kmSrc];
 const KM_MODE = {
   jma: {path: 'jma_s', scl: ['揺れなし', '震度1', '3', '5', '7']},
   pga: {path: 'acmap_s', scl: ['0.01', '0.1', '1', '10', '100', '1000 gal']}
@@ -4644,7 +4651,7 @@ const KM_MODE = {
 // その枠だけを切り出して本当の位置に戻す（那覇・石垣・宮古・奄美で確かめた）。
 const KM_BOUNDS0 = {n:45.704, s:30.319, w:128.6, e:145.9};
 const KM_INSET = {dlng:-6.123, dmerc:-0.2936};
-const km = {t0:Date.now(), lastOk:0, mode:'jma', on:true, onMap:false, b:{...KM_BOUNDS0}, layer:null, inset:null, cal:null, badge:null, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
+const km = {t0:Date.now(), lastOk:0, srcOk:false, tried:0, mode:'jma', on:true, onMap:false, b:{...KM_BOUNDS0}, layer:null, inset:null, cal:null, badge:null, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
 try { km.onMap = localStorage.getItem('jishinLive.kmMap') === '1'; const b = JSON.parse(localStorage.getItem('jishinLive.kmBounds2') || 'null'); if (b && ['n','s','w','e'].every(k => isFinite(b[k]))) km.b = b; } catch (_) {}
 try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; if (localStorage.getItem('jishinLive.kmMode') === 'pga') km.mode = 'pga'; } catch (_) {}
 const KM_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
@@ -4674,7 +4681,7 @@ async function kmTick(){
   km.busy = true;
   const t = kmStamp(new Date(Date.now() - km.delay * 1000));
   const mode = km.mode, mp = KM_MODE[mode].path;
-  const rt = KM + 'RealTimeImg/' + mp + '/' + t.day + '/' + t.full + '.' + mp + '.gif';
+  const rt = kmUrl() + 'RealTimeImg/' + mp + '/' + t.day + '/' + t.full + '.' + mp + '.gif';
   try {
     let n;
     if (km.canRead !== false && mode === 'jma'){ try { n = await kmLoad(rt, rt, true); } catch (_) { km.canRead = false; } }
@@ -4685,19 +4692,25 @@ async function kmTick(){
     if (km.inset) km.inset.setUrl(n.src);
     if (km.badge) km.badge.getContainer().innerHTML = '<i></i>' + (mode === 'pga' ? '加速度 ' : '震度 ') + t.hms;
     $('kmTime').textContent = t.hms;
-    $('kmMsg').textContent = ''; km.lastOk = Date.now();
+    $('kmMsg').textContent = ''; km.lastOk = Date.now(); km.srcOk = true;
+    try { localStorage.setItem('jishinLive.kmSrc', kmSrc); } catch (_) {}
     $('kmDot').classList.add('on');
     km.ok++; km.fail = 0;
     if (km.canRead && mode === 'jma') { const k = kmCount(n); if (k != null){ km.strong = k; if (k >= 3) km.strongAt = Date.now(); } }
     // 緊急地震速報が出ているときは、P波・S波の円と予想震度の画像も重ねる（なければ消える）
-    const ps = KM + 'PSWaveImg/eew/' + t.day + '/' + t.full + '.eew.gif', es = KM + 'EstShindoImg/eew/' + t.day + '/' + t.full + '.eew.gif';
+    const ps = kmUrl() + 'PSWaveImg/eew/' + t.day + '/' + t.full + '.eew.gif', es = kmUrl() + 'EstShindoImg/eew/' + t.day + '/' + t.full + '.eew.gif';
     kmLoad(ps, ps).then(x => { $('kmPs').src = x.src; }, () => $('kmPs').removeAttribute('src'));
     kmLoad(es, es).then(x => { $('kmEst').src = x.src; }, () => $('kmEst').removeAttribute('src'));
   } catch (_) {
     km.fail++;
     if (km.delay < 8) km.delay++; // まだ画像ができていない：少し前の時刻にする
     const from = km.lastOk || km.t0;
-    if (km.fail >= 3){ $('kmDot').classList.remove('on'); $('kmMsg').innerHTML = '強震モニタに接続できません（' + sinceTag(from) + '）'; }
+    // 一度も読めていない置き場所なら、次の置き場所を試す
+    if (km.fail >= 3 && !km.srcOk && km.tried < KM_SRCS.length - 1){
+      km.tried++; kmSrc = (kmSrc + 1) % KM_SRCS.length; km.fail = 0; km.delay = 3;
+      $('kmBase').removeAttribute('src'); $('kmBase').src = kmUrl() + 'CommonImg/base_map_w.gif';
+    } else if (km.fail >= 3){ $('kmDot').classList.remove('on');
+      $('kmMsg').innerHTML = '強震モニタに接続できません（' + sinceTag(from) + '）<br><a class="km-open" href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタを開く</a>'; }
     else if (!km.lastOk) $('kmMsg').innerHTML = '読み込み中… ' + sinceTag(from);
   }
   // うまく読めているあいだは、少しずつ新しい時刻に寄せる
@@ -4751,7 +4764,7 @@ const KM_CREDIT = '揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_bl
 // 位置合わせ：開いている間だけ、強震モニタの海岸線（白地図）を赤く重ねる
 function kmCalApply(){
   const open = $('kmCal').open && km.onMap;
-  if (open && !km.cal) km.cal = L.imageOverlay(KM + 'CommonImg/base_map_w.gif', kmLL(), {pane:'kmCalPane', opacity:.55, interactive:false, className:'km-cal-img km-main'}).addTo(map);
+  if (open && !km.cal) km.cal = L.imageOverlay(kmUrl() + 'CommonImg/base_map_w.gif', kmLL(), {pane:'kmCalPane', opacity:.55, interactive:false, className:'km-cal-img km-main'}).addTo(map);
   if (!open && km.cal){ map.removeLayer(km.cal); km.cal = null; }
   if (km.layer) km.layer.setBounds(L.latLngBounds(kmLL()));
   if (km.inset) km.inset.setBounds(L.latLngBounds(kmInsetLL()));
@@ -4774,7 +4787,7 @@ function kmApply(){
   $('kmScl').innerHTML = KM_MODE[km.mode].scl.map(t => '<span>' + t + '</span>').join('');
   $('kmoni').classList.toggle('closed', !km.on);
   $('kmToggle').textContent = km.on ? '隠す' : '表示';
-  if (km.on && !$('kmBase').getAttribute('src')) $('kmBase').src = KM + 'CommonImg/base_map_w.gif';
+  if (km.on && !$('kmBase').getAttribute('src')) $('kmBase').src = kmUrl() + 'CommonImg/base_map_w.gif';
   if (!km.on) $('kmDot').classList.remove('on');
 }
 $('kmToggle').onclick = () => { km.on = !km.on; try { localStorage.setItem('jishinLive.kmoni', km.on ? '1' : '0'); } catch (_) {} kmApply(); kmTick(); };
