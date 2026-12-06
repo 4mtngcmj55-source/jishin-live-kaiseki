@@ -4652,9 +4652,11 @@ function kmStamp(d){
   const p = {}; for (const x of KM_FMT.formatToParts(d)) p[x.type] = x.value;
   return {day: p.year + p.month + p.day, full: p.year + p.month + p.day + p.hour + p.minute + p.second, hms: p.hour + ':' + p.minute + ':' + p.second};
 }
+// 返事が来ないまま止まらないよう、5秒で打ち切る
 const kmLoad = (img, url, cors) => new Promise((ok, ng) => {
   const n = new Image(); if (cors) n.crossOrigin = 'anonymous';
-  n.onload = () => ok(n); n.onerror = () => ng(new Error('load')); n.src = url;
+  const to = setTimeout(() => { n.onload = n.onerror = null; n.src = ''; ng(new Error('timeout')); }, 5000);
+  n.onload = () => { clearTimeout(to); ok(n); }; n.onerror = () => { clearTimeout(to); ng(new Error('load')); }; n.src = url;
 });
 // 画像の色が読める（防災科研が許可している）ときだけ、強く揺れている点の数を数える
 const kmCanvas = document.createElement('canvas');
@@ -4695,7 +4697,7 @@ async function kmTick(){
     km.fail++;
     if (km.delay < 8) km.delay++; // まだ画像ができていない：少し前の時刻にする
     const from = km.lastOk || km.t0;
-    if (km.fail >= 5){ $('kmDot').classList.remove('on'); $('kmMsg').innerHTML = '強震モニタに接続できません（' + sinceTag(from) + '）'; }
+    if (km.fail >= 3){ $('kmDot').classList.remove('on'); $('kmMsg').innerHTML = '強震モニタに接続できません（' + sinceTag(from) + '）'; }
     else if (!km.lastOk) $('kmMsg').innerHTML = '読み込み中… ' + sinceTag(from);
   }
   // うまく読めているあいだは、少しずつ新しい時刻に寄せる
