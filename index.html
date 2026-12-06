@@ -7,7 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<meta name="app-ver" content="2026-12-06-1">
+<meta name="app-ver" content="2026-12-06-2">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -126,6 +126,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:12px}
 #wavePanel td{padding:2px 0;border-bottom:1px solid var(--grid)}
 #wavePanel td:last-child{text-align:right;font-weight:700}
 #wavePanel .x{position:absolute;right:8px;top:8px;padding:2px 8px}
+#wavePanel:not(.mini){max-height:calc(100% - 290px)}
 #wavePanel.mini{width:auto;max-width:calc(100% - 20px);right:auto;padding:6px 8px 6px 10px}
 #wavePanel.mini .x{position:static;padding:1px 7px}
 #wavePanel .mh{display:flex;align-items:center;gap:6px}
@@ -1867,7 +1868,7 @@ function renderWavePanel(force){
     el.innerHTML = '<div class="mh"><div class="wt">' + esc(w.title.includes('：') ? w.title.slice(w.title.indexOf('：') + 1) : w.title) + '</div><button class="more" id="waveMore">詳しく ▾</button><button class="x" id="waveClose">×</button></div>' +
       '<div class="ms">' + esc(w.sub || '') + '</div><div class="ms">' + (w.kind === 'replay' ? '再現の時刻 ' : '') + '<b id="waveClock">--時--分--秒</b></div>';
   } else
-  el.innerHTML = '<div class="mh" style="margin-right:30px;justify-content:flex-end"><button class="more" id="waveMore">小さく ▴</button></div><button class="x" id="waveClose">×</button><div class="wt">' + esc(w.title) + '</div><div class="ws">' + esc(w.sub || '') + '</div>' +
+  el.innerHTML = '<div class="mh" style="align-items:flex-start"><div class="wt" style="white-space:normal">' + esc(w.title) + '</div><button class="more" id="waveMore">小さく ▴</button><button class="x" id="waveClose" style="position:static;padding:1px 7px">×</button></div><div class="ws">' + esc(w.sub || '') + '</div>' +
     (estOn && !estBanned(w) ? '<div id="estNote" class="' + (estWhyNot(w) ? 'no' : 'muted') + '">' + esc(estNoteText(w)) + '</div>' + (estWhyNot(w) ? '' : estLegend(w)) : '') +
     '<div class="wclock">' + (w.kind === 'replay' ? '円が表している時刻（再現）' : '現在の時刻') + '<b id="waveClock">--時--分--秒</b>' + (w.timeNote ? esc(w.timeNote) : '') + '</div>' +
     '<div class="muted">青い点線＝P波、赤＝S波（イメージ）</div>' +
