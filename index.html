@@ -324,6 +324,10 @@ details.other > summary:hover{color:var(--text)}
 .km-msg a{pointer-events:auto}
 .km-calm{padding:14px 10px;border-radius:12px;background:var(--panel2);color:var(--muted);text-align:center;font-size:13px}
 .km-calm[hidden]{display:none}
+.km-links{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.km-links a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;background:#1769e0;color:#fff;text-decoration:none;font-size:13px}
+.km-links a+a{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.km-links small{font-size:10px;opacity:.8}
 .km-open{display:block;text-align:center;margin-top:10px;padding:8px 14px;border-radius:999px;background:#1769e0;color:#fff;font-weight:700;text-decoration:none}
 .km-seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px}
 .km-seg button{border:0;background:none;padding:5px 10px;font-size:12px;border-radius:7px;color:var(--muted)}
@@ -589,7 +593,11 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
           <div class="km-calm" id="kmCalm">いま揺れた報告はありません</div>
           <div class="uq" id="uqBox" hidden></div>
           <div class="km-jma" id="kmJma"></div>
-          <a class="km-open" href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタ（防災科研）を開く</a>
+          <div class="km-links">
+            <a href="https://typhoon.yahoo.co.jp/weather/jp/earthquake/" target="_blank" rel="noopener"><b>リアルタイム震度</b><small>Yahoo!天気・災害</small></a>
+            <a href="https://apps.apple.com/jp/app/id1472338480" target="_blank" rel="noopener"><b>NERV防災</b><small>アプリ</small></a>
+            <a href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener"><b>強震モニタ</b><small>防災科研</small></a>
+          </div>
           <div class="km-src">揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・震度は気象庁の発表</div>
         </div>
       </div>
