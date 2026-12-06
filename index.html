@@ -322,7 +322,9 @@ details.other > summary:hover{color:var(--text)}
 .km-msg:empty{display:none}
 .since{font-variant-numeric:tabular-nums}
 .km-msg a{pointer-events:auto}
-.km-open{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:#1769e0;color:#fff;font-weight:700;text-decoration:none}
+.km-calm{padding:14px 10px;border-radius:12px;background:var(--panel2);color:var(--muted);text-align:center;font-size:13px}
+.km-calm[hidden]{display:none}
+.km-open{display:block;text-align:center;margin-top:10px;padding:8px 14px;border-radius:999px;background:#1769e0;color:#fff;font-weight:700;text-decoration:none}
 .km-seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px}
 .km-seg button{border:0;background:none;padding:5px 10px;font-size:12px;border-radius:7px;color:var(--muted)}
 .km-seg button.on{background:var(--raise);color:var(--text);font-weight:700}
@@ -581,34 +583,14 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
         <div class="km-h">
           <span class="km-live" id="kmDot"></span><h2>今の揺れ</h2><span class="km-t" id="kmTime">—</span>
           <div class="spacer"></div>
-          <div class="km-seg" id="kmMode"><button type="button" data-km="jma" class="on">震度</button><button type="button" data-km="pga">加速度</button></div>
-          <button id="kmToggle" class="sm" type="button">隠す</button>
+<button id="kmToggle" class="sm" type="button">隠す</button>
         </div>
         <div id="kmBody">
-          <div class="km-map">
-            <img id="kmBase" alt="" draggable="false">
-            <img id="kmRt" alt="" draggable="false">
-            <img id="kmPs" alt="" draggable="false">
-            <img id="kmEst" alt="" draggable="false">
-            <div class="km-msg" id="kmMsg">読み込み中… <span class="since" id="kmSince">0秒</span></div>
-          </div>
-          <div class="km-scale"><i style="background:#0000cd"></i><i style="background:#00a0ff"></i><i style="background:#00e0a0"></i><i style="background:#60f000"></i><i style="background:#f0f000"></i><i style="background:#ff9000"></i><i style="background:#ff2000"></i><i style="background:#c00000"></i></div>
-          <div class="km-scl" id="kmScl"></div>
-          <label class="sw km-sw"><input type="checkbox" id="kmOnMap"><span class="swt">地図に重ねる</span><i></i></label>
-          <details class="km-cal" id="kmCal"><summary>位置の微調整</summary>
-            <div class="muted">強震モニタの海岸線（赤い線）を地図に合わせてください。</div>
-            <div class="km-calg">
-              <span>上下</span><button type="button" data-cal="n,1,s,1">↑</button><button type="button" data-cal="n,-1,s,-1">↓</button>
-              <span>左右</span><button type="button" data-cal="w,-1,e,-1">←</button><button type="button" data-cal="w,1,e,1">→</button>
-              <span>縦の大きさ</span><button type="button" data-cal="n,1,s,-1">＋</button><button type="button" data-cal="n,-1,s,1">－</button>
-              <span>横の大きさ</span><button type="button" data-cal="w,-1,e,1">＋</button><button type="button" data-cal="w,1,e,-1">－</button>
-            </div>
-            <div class="km-calf"><label>動かす量 <select id="kmStep"><option value="0.5">大</option><option value="0.1" selected>中</option><option value="0.02">小</option></select></label><button type="button" id="kmCalReset" class="sm">元に戻す</button></div>
-            <div class="km-calv" id="kmCalV"></div>
-          </details>
+          <div class="km-calm" id="kmCalm">いま揺れた報告はありません</div>
           <div class="uq" id="uqBox" hidden></div>
           <div class="km-jma" id="kmJma"></div>
-          <div class="km-src">強震モニタ（<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">防災科研</a>）・揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・震度は気象庁の発表</div>
+          <a class="km-open" href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタ（防災科研）を開く</a>
+          <div class="km-src">揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・震度は気象庁の発表</div>
         </div>
       </div>
       <div class="section" id="hereNow" hidden></div>
@@ -666,7 +648,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>指定緊急避難場所（津波）：出典：国土地理院ウェブサイト（<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">https://www.gsi.go.jp/bousaichiri/hinanbasho.html</a>）。</li>
     <li>津波浸水想定：出典：「ハザードマップポータルサイト」（<a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html" target="_blank" rel="noopener">オープンデータ</a>）、PDL1.0。このアプリの作成者が地図に重ね、区域の内か外かを判定しています。</li>
     <li>揺れた報告：<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a> の地震感知情報（利用者の報告をまとめたもの）。地域の位置は P2P地震情報の地域コード表（epsp-specifications、MIT License、© 2018 takuya (P2PQuake)）を使っています。</li>
-    <li>今の揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタ</a>（防災科学技術研究所）の画像を、見ている人のブラウザが防災科研から直接読み込んで表示しています（このアプリでは保存・配信していません）。</li>
+    <li>強震モニタ（防災科学技術研究所）は、利用条件に従い、公式サイトへのリンクだけにしています。</li>
     <li>地質図：産総研地質調査総合センター，<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">20万分の1日本シームレス地質図V2</a>。</li>
     <li>自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>）。</li>
     <li>現在位置の市区町村：国土地理院の住所検索（逆ジオコーダー <code>mreversegeocoder.gsi.go.jp</code>）と、地理院地図の市区町村コード一覧（<code>maps.gsi.go.jp/js/muni.js</code>）を使っています。</li>
@@ -4651,169 +4633,34 @@ setInterval(pollQuake, 60e3);
 setInterval(() => { if (tab === 'live'){ renderList(); renderStats(); } }, 30e3);
 setInterval(renderMarkers, 10 * 60e3);
 
-/* ================= 今の揺れ（防災科研 強震モニタ） ================= */
-// 強震モニタの画像（1秒ごと）を、見ている人のブラウザが防災科研から直接読む。
-// 正確な震度・震源は、あとから届く気象庁の地震情報を使う（この窓の下に出す）。
-// 画像の置き場所。強震モニタ（kmoni）は http だけで、https のこのページからは読めないため、
-// まず https の「長周期地震動モニタ」（同じ防災科研）の同じ形式の画像を試し、だめなら次を試す。
-const KM_SRCS = ['https://www.lmoni.bosai.go.jp/monitor/data/data/map_img/', 'https://www.kmoni.bosai.go.jp/data/map_img/'];
-let kmSrc = 0;
-try { const i = +localStorage.getItem('jishinLive.kmSrc'); if (i >= 0 && i < KM_SRCS.length) kmSrc = i; } catch (_) {}
-const kmUrl = () => KM_SRCS[kmSrc];
-const KM_MODE = {
-  jma: {path: 'jma_s', scl: ['揺れなし', '震度1', '3', '5', '7']},
-  pga: {path: 'acmap_s', scl: ['0.01', '0.1', '1', '10', '100', '1000 gal']}
-};
-// 地図に重ねる位置：強震モニタの画像の四隅の緯度・経度。
-// 画像はメルカトル図法で、利尻・根室・隠岐・能登・対馬などの位置から求めた。
-// 左上の枠の中の南西諸島は、本当の位置から（経度−6.12°、メルカトルで−0.2936）ずらして描かれているので、
-// その枠だけを切り出して本当の位置に戻す（那覇・石垣・宮古・奄美で確かめた）。
-const KM_BOUNDS0 = {n:45.704, s:30.319, w:128.6, e:145.9};
-const KM_INSET = {dlng:-6.123, dmerc:-0.2936};
-const km = {t0:Date.now(), lastOk:0, srcOk:false, tried:0, mode:'jma', on:true, onMap:false, b:{...KM_BOUNDS0}, layer:null, inset:null, cal:null, badge:null, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
-try { km.onMap = localStorage.getItem('jishinLive.kmMap') === '1'; const b = JSON.parse(localStorage.getItem('jishinLive.kmBounds2') || 'null'); if (b && ['n','s','w','e'].every(k => isFinite(b[k]))) km.b = b; } catch (_) {}
-try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; if (localStorage.getItem('jishinLive.kmMode') === 'pga') km.mode = 'pga'; } catch (_) {}
-const KM_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
-function kmStamp(d){
-  const p = {}; for (const x of KM_FMT.formatToParts(d)) p[x.type] = x.value;
-  return {day: p.year + p.month + p.day, full: p.year + p.month + p.day + p.hour + p.minute + p.second, hms: p.hour + ':' + p.minute + ':' + p.second};
-}
-// 返事が来ないまま止まらないよう、5秒で打ち切る
-const kmLoad = (img, url, cors) => new Promise((ok, ng) => {
-  const n = new Image(); if (cors) n.crossOrigin = 'anonymous';
-  const to = setTimeout(() => { n.onload = n.onerror = null; n.src = ''; ng(new Error('timeout')); }, 5000);
-  n.onload = () => { clearTimeout(to); ok(n); }; n.onerror = () => { clearTimeout(to); ng(new Error('load')); }; n.src = url;
-});
-// 画像の色が読める（防災科研が許可している）ときだけ、強く揺れている点の数を数える
-const kmCanvas = document.createElement('canvas');
-function kmCount(n){
-  try {
-    kmCanvas.width = n.naturalWidth; kmCanvas.height = n.naturalHeight;
-    const c = kmCanvas.getContext('2d', {willReadFrequently:true}); c.clearRect(0, 0, kmCanvas.width, kmCanvas.height); c.drawImage(n, 0, 0);
-    const d = c.getImageData(0, 0, kmCanvas.width, kmCanvas.height).data; let k = 0;
-    for (let i = 0; i < d.length; i += 4) if (d[i+3] > 0 && d[i] > 200 && d[i+2] < 80 && d[i+1] < 230) k++; // 黄〜赤（震度2〜3相当以上の目安）
-    km.canRead = true; return k;
-  } catch (_) { km.canRead = false; return null; }
-}
-async function kmTick(){
-  if (km.busy || document.hidden || !((km.on && tab === 'live') || km.onMap)) return;
-  km.busy = true;
-  const t = kmStamp(new Date(Date.now() - km.delay * 1000));
-  const mode = km.mode, mp = KM_MODE[mode].path;
-  const rt = kmUrl() + 'RealTimeImg/' + mp + '/' + t.day + '/' + t.full + '.' + mp + '.gif';
-  try {
-    let n;
-    if (km.canRead !== false && mode === 'jma'){ try { n = await kmLoad(rt, rt, true); } catch (_) { km.canRead = false; } }
-    if (!n) n = await kmLoad(rt, rt, false);
-    if (mode !== km.mode){ km.busy = false; return; } // 読んでいる間に切り替えた
-    $('kmRt').src = n.src;
-    if (km.layer) km.layer.setUrl(n.src);
-    if (km.inset) km.inset.setUrl(n.src);
-    if (km.badge) km.badge.getContainer().innerHTML = '<i></i>' + (mode === 'pga' ? '加速度 ' : '震度 ') + t.hms;
-    $('kmTime').textContent = t.hms;
-    $('kmMsg').textContent = ''; km.lastOk = Date.now(); km.srcOk = true; $('kmoni').classList.remove('nomap');
-    try { localStorage.setItem('jishinLive.kmSrc', kmSrc); } catch (_) {}
-    $('kmDot').classList.add('on');
-    km.ok++; km.fail = 0;
-    if (km.canRead && mode === 'jma') { const k = kmCount(n); if (k != null){ km.strong = k; if (k >= 3) km.strongAt = Date.now(); } }
-    // 緊急地震速報が出ているときは、P波・S波の円と予想震度の画像も重ねる（なければ消える）
-    const ps = kmUrl() + 'PSWaveImg/eew/' + t.day + '/' + t.full + '.eew.gif', es = kmUrl() + 'EstShindoImg/eew/' + t.day + '/' + t.full + '.eew.gif';
-    kmLoad(ps, ps).then(x => { $('kmPs').src = x.src; }, () => $('kmPs').removeAttribute('src'));
-    kmLoad(es, es).then(x => { $('kmEst').src = x.src; }, () => $('kmEst').removeAttribute('src'));
-  } catch (_) {
-    km.fail++;
-    if (km.delay < 8) km.delay++; // まだ画像ができていない：少し前の時刻にする
-    const from = km.lastOk || km.t0;
-    // 一度も読めていない置き場所なら、次の置き場所を試す
-    if (km.fail >= 3 && !km.srcOk && km.tried < KM_SRCS.length - 1){
-      km.tried++; kmSrc = (kmSrc + 1) % KM_SRCS.length; km.fail = 0; km.delay = 3;
-      $('kmBase').removeAttribute('src'); $('kmBase').src = kmUrl() + 'CommonImg/base_map_w.gif';
-    } else if (km.fail >= 3){ $('kmDot').classList.remove('on'); if (!km.lastOk) $('kmoni').classList.add('nomap');
-      $('kmMsg').innerHTML = '強震モニタに接続できません（' + sinceTag(from) + '）<br><a class="km-open" href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">強震モニタを開く</a>'; }
-    else if (!km.lastOk) $('kmMsg').innerHTML = '読み込み中… ' + sinceTag(from);
-  }
-  // うまく読めているあいだは、少しずつ新しい時刻に寄せる
-  if (km.ok && km.ok % 30 === 0 && km.delay > 2) km.delay--;
-  km.busy = false;
-  kmJma();
-}
-// 強震モニタで揺れが見えたら、気象庁の発表を待つ表示。発表が来たら、その地震を出す
+/* ================= 今の揺れ ================= */
+// 強震モニタ（防災科研）は利用条件で、転載・送信・再配布や、色から揺れを読み取って配信することを断っているため、
+// アプリの中には取り込まず、公式サイトへのリンクだけにする。
+// ここでは「揺れた報告」（P2P地震情報）と、気象庁の発表を出す。
+const km = {on:true};
+try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; } catch (_) {}
 function kmJma(){
   const latest = [...quakes.values()].filter(r => !r.test && r.time).sort((a, b) => b.time - a.time)[0];
   const fresh = latest && Date.now() - latest.time.getTime() < 30 * 60e3;
   let html = '';
-  if (Date.now() - km.strongAt < 60e3 && !(fresh && Date.now() - latest.time.getTime() < 90e3))
-    html += '<div class="km-alert">揺れを検知しました。震度は気象庁の発表を待っています…</div>';
   if (latest){
     const [bg, fg] = scaleColor(latest.maxScale);
     html += '<button type="button" data-km-sel="' + esc(latest.key) + '"><span class="badge" style="background:' + bg + ';color:' + fg + '">' + esc(scaleLabel(latest.maxScale).replace('以上', '')) + '</span>' +
       '<span><span class="lb">' + (fresh ? '気象庁の発表（最新）' : '直近の地震（気象庁）') + '</span><br><span class="nm">' + esc(displayName(latest)) + '</span> <span class="lb">' + esc(ago(latest.time)) + '</span></span></button>';
   }
   if ($('kmJma').innerHTML !== html) $('kmJma').innerHTML = html;
+  const active = !$('uqBox').hidden;
+  $('kmCalm').hidden = active; $('kmDot').classList.toggle('on', active);
+  $('kmTime').textContent = active ? '報告あり' : '';
 }
 $('kmJma').addEventListener('click', e => { const b = e.target.closest('[data-km-sel]'); if (b) select(b.dataset.kmSel, true); });
-$('kmMode').addEventListener('click', e => {
-  const b = e.target.closest('[data-km]'); if (!b || b.dataset.km === km.mode) return;
-  km.mode = b.dataset.km; try { localStorage.setItem('jishinLive.kmMode', km.mode); } catch (_) {}
-  $('kmRt').removeAttribute('src'); km.t0 = Date.now(); km.lastOk = 0; $('kmMsg').innerHTML = '読み込み中… ' + sinceTag(km.t0); kmApply(); kmTick();
-});
-// 地図に重ねる
-map.createPane('kmPane'); map.getPane('kmPane').style.zIndex = 420;
-map.createPane('kmCalPane'); map.getPane('kmCalPane').style.zIndex = 421;
-const kmLL = () => [[km.b.s, km.b.w], [km.b.n, km.b.e]];
-const kmInsetLL = () => [[mercLat(mercY(km.b.s) + KM_INSET.dmerc), km.b.w + KM_INSET.dlng], [mercLat(mercY(km.b.n) + KM_INSET.dmerc), km.b.e + KM_INSET.dlng]];
-const KmBadge = L.Control.extend({options:{position:'bottomleft'}, onAdd(){ const d = L.DomUtil.create('div', 'km-map-badge'); d.innerHTML = '<i></i>強震モニタ'; return d; }});
-function kmMapApply(){
-  if (km.onMap){
-    const src0 = $('kmRt').getAttribute('src') || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
-    if (!km.layer) km.layer = L.imageOverlay(src0, kmLL(), {pane:'kmPane', opacity:.95, interactive:false, className:'km-main'}).addTo(map);
-    if (!km.inset) km.inset = L.imageOverlay(src0, kmInsetLL(), {pane:'kmPane', opacity:.95, interactive:false, className:'km-inset'}).addTo(map);
-    if (!km.badge) km.badge = new KmBadge().addTo(map);
-    map.attributionControl.addAttribution(KM_CREDIT);
-  } else {
-    if (km.layer){ map.removeLayer(km.layer); km.layer = null; }
-    if (km.inset){ map.removeLayer(km.inset); km.inset = null; }
-    if (km.badge){ km.badge.remove(); km.badge = null; }
-    map.attributionControl.removeAttribution(KM_CREDIT);
-  }
-  $('kmOnMap').checked = km.onMap;
-  kmCalApply();
-}
-const KM_CREDIT = '揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_blank">強震モニタ（防災科研）</a>';
-// 位置合わせ：開いている間だけ、強震モニタの海岸線（白地図）を赤く重ねる
-function kmCalApply(){
-  const open = $('kmCal').open && km.onMap;
-  if (open && !km.cal) km.cal = L.imageOverlay(kmUrl() + 'CommonImg/base_map_w.gif', kmLL(), {pane:'kmCalPane', opacity:.55, interactive:false, className:'km-cal-img km-main'}).addTo(map);
-  if (!open && km.cal){ map.removeLayer(km.cal); km.cal = null; }
-  if (km.layer) km.layer.setBounds(L.latLngBounds(kmLL()));
-  if (km.inset) km.inset.setBounds(L.latLngBounds(kmInsetLL()));
-  if (km.cal) km.cal.setBounds(L.latLngBounds(kmLL()));
-  $('kmCalV').textContent = '北' + km.b.n.toFixed(2) + ' 南' + km.b.s.toFixed(2) + ' 西' + km.b.w.toFixed(2) + ' 東' + km.b.e.toFixed(2);
-}
-$('kmOnMap').onchange = e => { km.onMap = e.target.checked; try { localStorage.setItem('jishinLive.kmMap', km.onMap ? '1' : '0'); } catch (_) {} kmMapApply(); kmTick(); };
-$('kmCal').addEventListener('toggle', () => { kmCalApply(); if ($('kmCal').open && km.onMap) map.flyTo([36, 136], 5, {duration:.6}); });
-$('kmCal').addEventListener('click', e => {
-  const b = e.target.closest('[data-cal]'); if (b){
-    const st = +$('kmStep').value, a = b.dataset.cal.split(',');
-    for (let i = 0; i < a.length; i += 2) km.b[a[i]] = +(km.b[a[i]] + st * +a[i+1]).toFixed(3);
-  } else if (e.target.id === 'kmCalReset') km.b = {...KM_BOUNDS0};
-  else return;
-  try { localStorage.setItem('jishinLive.kmBounds2', JSON.stringify(km.b)); } catch (_) {}
-  kmCalApply();
-});
 function kmApply(){
-  document.querySelectorAll('#kmMode [data-km]').forEach(b => b.classList.toggle('on', b.dataset.km === km.mode));
-  $('kmScl').innerHTML = KM_MODE[km.mode].scl.map(t => '<span>' + t + '</span>').join('');
   $('kmoni').classList.toggle('closed', !km.on);
   $('kmToggle').textContent = km.on ? '隠す' : '表示';
-  if (km.on && !$('kmBase').getAttribute('src')) $('kmBase').src = kmUrl() + 'CommonImg/base_map_w.gif';
-  if (!km.on) $('kmDot').classList.remove('on');
 }
-$('kmToggle').onclick = () => { km.on = !km.on; try { localStorage.setItem('jishinLive.kmoni', km.on ? '1' : '0'); } catch (_) {} kmApply(); kmTick(); };
-$('kmBase').onerror = () => { $('kmBase').style.visibility = 'hidden'; };
-$('kmBase').onload = () => { $('kmBase').style.visibility = ''; };
-kmApply(); kmMapApply();
-setInterval(kmTick, 1000);
+$('kmToggle').onclick = () => { km.on = !km.on; try { localStorage.setItem('jishinLive.kmoni', km.on ? '1' : '0'); } catch (_) {} kmApply(); };
+kmApply();
+setInterval(kmJma, 2000);
 
 /* ================= 揺れた報告（P2P地震情報 地震感知情報の解析結果 9611） ================= */
 // 利用者の「揺れた」という報告を、P2P地震情報が地域ごとにまとめて、地震の数秒〜十数秒後に配信する。
@@ -4838,7 +4685,7 @@ function onUserQuake(m){
 function renderUQ(){
   uqLayer.clearLayers();
   const box = $('uqBox');
-  if (!uq || Date.now() - uq.at > UQ_KEEP_MS || !uq.areas.length){ uq = null; box.hidden = true; box.innerHTML = ''; return; }
+  if (!uq || Date.now() - uq.at > UQ_KEEP_MS || !uq.areas.length){ uq = null; box.hidden = true; box.innerHTML = ''; kmJma(); return; }
   for (const a of uq.areas){
     const r = Math.round(14 + Math.min(26, Math.sqrt(a.count) * 6));
     L.marker([a.lat, a.lng], {icon: L.divIcon({className:'', html:'<div class="uqm" style="width:' + r + 'px;height:' + r + 'px;opacity:' + (.45 + a.conf * .55).toFixed(2) + '"></div>', iconSize:[r, r], iconAnchor:[r/2, r/2]}), zIndexOffset:2000})
@@ -4848,6 +4695,7 @@ function renderUQ(){
   box.innerHTML = '<div class="uq-h"><i></i>揺れた報告があります<small>' + sinceTag(uq.start) + '前から</small></div><div class="uq-l">' +
     uq.areas.slice(0, 6).map(a => '<div class="uq-r"><span>' + esc(a.name) + '</span><span class="uq-bar" style="width:70px"><i style="width:' + Math.round(a.conf * 100) + '%"></i></span><b>' + a.count + '件</b></div>').join('') +
     '</div><div class="uq-n">利用者の報告です。震度は気象庁の発表を待ってください。</div>';
+  kmJma();
 }
 setInterval(() => { if (uq && Date.now() - uq.at > UQ_KEEP_MS) renderUQ(); }, 5000);
 
