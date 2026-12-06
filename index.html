@@ -348,7 +348,11 @@ header h1{font-size:17px;letter-spacing:.02em}
 .map-act .ic{width:19px;height:19px}
 .map-act[hidden],.hbtn[hidden]{display:none}
 .map-act,.hbtn{white-space:nowrap}
-.map-act.pin{background:#1769e0;color:#fff}
+.map-act.pin{background:#fff;color:#1769e0}
+.map-act.tsu{background:#1769e0;color:#fff}
+.hstart{display:flex;flex-direction:column;gap:10px;padding:18px 16px}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;font-size:15px;font-weight:700;border-radius:12px}
+.big-btn .ic{width:20px;height:20px}
 #pinBtn.on{background:#ffb020;color:#1a1000;border:0;animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{box-shadow:0 0 0 6px rgba(255,176,32,.35),0 6px 16px rgba(10,17,25,.25)}}
 .map-act.del{color:#c8102e}
@@ -473,6 +477,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.6 2H4.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-belloff" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l1.6 2H4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4M4 3l16 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14.5" cy="4" r="2.2" fill="currentColor"/><path d="M6 21l3.5-5.5 3 2.5V22M8 11l3.5-3.5 3.5 1.5 2 3.5 3 .5M11.5 7.5l-2 6.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 13 3-16 3 14 2-5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <header>
@@ -484,7 +489,8 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <div class="status clock" id="nowClock"></div>
   <div class="status" id="lastUpdate"></div>
   <div class="spacer"></div>
-  <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>避難先を調べる</span></button>
+  <button id="myHinanBtn" class="map-act tsu"><svg class="ic"><use href="#i-run"/></svg><span>現在地から避難</span></button>
+  <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>地図で選ぶ</span></button>
   <button id="pinDelBtn" class="map-act del" hidden aria-label="ピンを消す"><svg class="ic"><use href="#i-x"/></svg><span>ピンを消す</span></button>
   <button id="locBtn" class="map-act loc"><svg class="ic"><use href="#i-loc"/></svg><span>現在地</span></button>
   <button id="backBtn" class="map-act back" disabled aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg><span>戻る</span></button>
@@ -541,7 +547,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <div class="pane" id="paneHinan" hidden>
       <div class="section"><div class="warnbox">参考情報です。避難は自治体の指示に従ってください。</div></div>
       <div class="section" id="hinanCtx" hidden></div>
-      <div id="hinanBody"><div class="empty"><b>避難先を調べる</b>を押して、地図をタップ</div></div>
+      <div id="hinanBody"><div class="hstart"><button type="button" class="primary big-btn" data-hinan-here><svg class="ic"><use href="#i-run"/></svg>現在地から避難先を調べる</button><button type="button" class="big-btn" data-hinan-pin><svg class="ic"><use href="#i-pin"/></svg>地図で場所を選ぶ</button></div></div>
     </div>
   </aside>
 </main>
@@ -823,7 +829,7 @@ const ActCtl = L.Control.extend({onAdd(){
   return d;
 }});
 // 後に入れたものほど上に来る：右上は「ピンを立てる・消す」の下に「現在位置」
-for (const [pos, btn] of [['topright', ['locBtn']], ['topright', ['pinBtn', 'pinDelBtn']], ['topleft', ['backBtn']]]){
+for (const [pos, btn] of [['topright', ['locBtn']], ['topright', ['myHinanBtn', 'pinBtn', 'pinDelBtn']], ['topleft', ['backBtn']]]){
   const c = new ActCtl({position: pos, btn}).addTo(map), corner = map._controlCorners[pos];
   corner.insertBefore(c.getContainer(), corner.firstChild);
 }
@@ -2281,7 +2287,7 @@ const OSM_CREDIT = 'ルート：<a href="https://routing.openstreetmap.de/about.
 function setPinMode(on){
   pinMode = on;
   $('pinBtn').classList.toggle('on', on);
-  $('pinBtn').lastElementChild.textContent = on ? '地図をタップ' : '避難先を調べる';
+  $('pinBtn').lastElementChild.textContent = on ? '地図をタップ' : '地図で選ぶ';
   map.getContainer().classList.toggle('pinmode', on);
 }
 $('pinBtn').addEventListener('click', () => setPinMode(!pinMode));
@@ -2307,7 +2313,7 @@ function removePin(){
   $('pinDelBtn').hidden = true;
   if (pinMarker){ map.removeLayer(pinMarker); pinMarker = null; }
   hinanLayer.clearLayers(); clearRoute();
-  $('hinanBody').innerHTML = '<div class="empty"><b>避難先を調べる</b>を押して、地図をタップ</div>';
+  $('hinanBody').innerHTML = '<div class="hstart"><button type="button" class="primary big-btn" data-hinan-here><svg class="ic"><use href="#i-run"/></svg>現在地から避難先を調べる</button><button type="button" class="big-btn" data-hinan-pin><svg class="ic"><use href="#i-pin"/></svg>地図で場所を選ぶ</button></div>';
   renderHinanCtx();
 }
 
@@ -3327,6 +3333,21 @@ async function checkMyTsunami(){
   renderMyAlert();
   if (myRisk.auto && loc.pos) startMyRoute();
 }
+// 「現在地から避難」：現在地がオフなら端末の位置情報をオンにして、取れたらすぐ調べる
+let hinanWait = false;
+const HINAN_START = '<div class="hstart"><button type="button" class="primary big-btn" data-hinan-here><svg class="ic"><use href="#i-run"/></svg>現在地から避難先を調べる</button><button type="button" class="big-btn" data-hinan-pin><svg class="ic"><use href="#i-pin"/></svg>地図で場所を選ぶ</button></div>';
+function hinanFromHere(){
+  if (loc.on && loc.pos){ hinanWait = false; startMyRoute(); return; }
+  hinanWait = true; switchTab('hinan');
+  $('hinanBody').innerHTML = '<div class="empty"><span class="spin sm"></span> 現在地を取得しています…</div>';
+  if (!loc.on){ loc.on = true; loc.src = 'device'; saveLoc(); applyLoc(); }
+  else if (loc.err) showPerm(loc.devFail || 'off');
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-hinan-here]')) hinanFromHere();
+  else if (e.target.closest('[data-hinan-pin]')) setPinMode(true);
+});
+$('myHinanBtn').addEventListener('click', hinanFromHere);
 function startMyRoute(){
   if (!loc.pos) return;
   if (hset.mode !== 'foot') hset.mode = 'foot'; // 自動では外部のルート計算サーバーに送らない
@@ -3384,6 +3405,7 @@ function updateMyMarker(){
 }
 async function setMyPos(p){
   loc.pos = p; updateMyMarker();
+  if (p && hinanWait){ hinanWait = false; startMyRoute(); } // 「現在地から避難」を押して待っていたとき
   if (!p){ loc.area = null; areaAt = null; renderLocUI(); renderMyAlert(); if (tab === 'here') loadHere(false); return; }
   // 300m 以上動いたときだけ、市区町村を調べ直す
   if (!areaAt || distKm(areaAt.lat, areaAt.lng, p.lat, p.lng) > .3){
@@ -3416,6 +3438,7 @@ async function geoState(){
 // 端末の位置情報が取れないとき：地図で決めた場所があれば代わりに使い、許可の画面を出す
 function devFail(kind){
   loc.devFail = kind;
+  if (hinanWait && !loc.manual && !pin){ hinanWait = false; $('hinanBody').innerHTML = HINAN_START; }
   loc.err = {prompt: '位置情報の使用がまだ許可されていません', denied: '位置情報の使用が許可されていません', off: '端末の位置情報がオフになっているか、位置が分かりません', insecure: 'このページ（https でないページ）では位置情報が使えません',
     none: 'この端末・ブラウザでは位置情報が使えません'}[kind] || '位置情報を取得できませんでした';
   loc.fallback = !!loc.manual;
