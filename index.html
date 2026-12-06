@@ -680,7 +680,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>現在地の「予想されている揺れ」「ここを強く揺らすおそれのある地震」：<a href="https://www.j-shis.bosai.go.jp/" target="_blank" rel="noopener">J-SHIS 地震ハザードステーション</a>（防災科学技術研究所）の Web API で取得した「確率論的地震動予測地図」（地震調査研究推進本部、2024年版）のデータを、このアプリの作成者が加工して表示しています。</li>
     <li>現在地の「地盤の揺れやすさ」：J-SHIS 地震ハザードステーション（防災科学技術研究所）の表層地盤データ（V4）。J-SHIS の説明による参考文献：若松・松岡（2020）、Senna et al.（2013・2019）。</li>
     <li>現在地の避難場所・避難所：国土地理院「<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">指定緊急避難場所・指定避難所データ</a>」（地震・津波の指定緊急避難場所、指定避難所）。</li>
-    <li>SNSの話題：<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a> の公開投稿を、このアプリの中継サーバーが検索し、都道府県ごとの人数と、AI（Anthropic の Claude）による要約を出しています。要約は、3人以上が別々に書いている内容だけです。投稿は保存せず、元の投稿へのリンクを付けています。</li>
+    <li>SNSの話題：<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a> の公開投稿を検索し、都道府県ごとの人数と、AI（Anthropic の Claude）による要約を出しています。要約は、3人以上が別々に書いている内容だけです。投稿は保存せず、元の投稿へのリンクを付けています。地震情報のボットや、ログインしていない人に見せない設定の人の投稿は使いません。<span id="snsContact"></span></li>
     <li>被害の写真：地震の項目の検索に <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>（CC0）、写真は <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。各写真の作者・ライセンス・元のページは、写真の下に表示しています。</li>
   </ul>
   <p class="muted">このアプリの表示は、国（気象庁・国土地理院）や市町村、各データの提供元が作成したものではありません。公式の緊急地震速報（テレビ・ラジオ・携帯電話）の代わりにはなりません。</p>
@@ -4648,13 +4648,13 @@ function testUQ(lat, lng, mag, grow){
     const k = 1 - d / reach;
     ac[code] = {confidence: Math.min(1, +(k * 1.2 * grow).toFixed(2)), count: Math.max(1, Math.round(k * 30 * grow))};
   }
-  onUserQuake({code: 9611, _test: true, area_confidences: ac, started_at: '', updated_at: ''});
+  onUserQuake({code: 9611, _test: true, confidence: 1, area_confidences: ac, started_at: '', updated_at: ''});
 }
 function stopTests(){
   test.timers.forEach(clearTimeout); test.timers = [];
   if (!test.active) return; test.active = false;
   if (uq && uq.test){ uq = null; renderUQ(); }
-  if (sns.test){ sns.test = false; sns.data = null; renderSNS(); }
+  if (sns.test){ sns.test = false; sns.data = null; sns.ai = null; renderSNS(); }
   if (test.tsu){ test.tsu = false; if (tsunamiNow && tsunamiNow._test) handleTsunami({cancelled: true}); }
   for (const [k, o] of [...eewState]) if (o.test) eewState.delete(k);
   for (const [k, w] of [...waves]) if (w.test) stopWave(k);
@@ -4711,7 +4711,7 @@ setInterval(kmJma, 2000);
 // 利用者の「揺れた」という報告を、P2P地震情報が地域ごとにまとめて、地震の数秒〜十数秒後に配信する。
 // 地震計のデータではないので、間違い（いたずら・勘違い）もありうる。信頼度の低い地域は出さない。
 const P2P_AREA = {"10":["北海道 石狩",43.062,141.354],"15":["北海道 渡島",41.82,140.753],"20":["北海道 檜山",41.859,140.128],"25":["北海道 後志",42.902,140.756],"30":["北海道 空知",43.198,141.767],"35":["北海道 上川",43.808,142.439],"40":["北海道 留萌",43.935,141.656],"45":["北海道 宗谷",45.398,141.7],"50":["北海道 網走",44.027,144.261],"55":["北海道 胆振",42.321,140.972],"60":["北海道 日高",42.173,142.768],"65":["北海道 十勝",42.93,143.208],"70":["北海道 釧路",42.977,144.345],"75":["北海道 根室",43.33,145.585],"100":["青森津軽",40.759,140.428],"105":["青森三八上北",40.61,141.325],"106":["青森下北",41.293,141.183],"110":["岩手沿岸北部",39.843,141.796],"111":["岩手沿岸南部",39.082,141.709],"115":["岩手内陸",39.702,141.154],"120":["宮城北部",38.54,141.128],"125":["宮城南部",38.172,140.892],"130":["秋田沿岸",39.72,140.104],"135":["秋田内陸",39.7,140.731],"140":["山形庄内",38.727,139.827],"141":["山形最上",38.765,140.302],"142":["山形村山",38.255,140.34],"143":["山形置賜",37.922,140.117],"150":["福島中通り",37.401,140.36],"151":["福島浜通り",37.449,141.013],"152":["福島会津",37.46,139.841],"200":["茨城北部",36.457,140.486],"205":["茨城南部",36.083,140.076],"210":["栃木北部",36.961,140.046],"215":["栃木南部",36.426,139.803],"220":["群馬北部",36.678,138.999],"225":["群馬南部",36.389,139.063],"230":["埼玉北部",36.147,139.388],"231":["埼玉南部",35.925,139.485],"232":["埼玉秩父",35.991,139.085],"240":["千葉北東部",35.707,140.564],"241":["千葉北西部",35.607,140.106],"242":["千葉南部",35.33,139.902],"250":["東京",35.699,139.502],"255":["伊豆諸島北部",34.377,139.257],"260":["伊豆諸島南部",34.075,139.479],"265":["小笠原",27.094,142.191],"270":["神奈川東部",35.443,139.638],"275":["神奈川西部",35.348,139.139],"300":["新潟上越",37.147,138.236],"301":["新潟中越",37.446,138.851],"302":["新潟下越",37.948,139.327],"305":["新潟佐渡",38.018,138.368],"310":["富山東部",36.827,137.409],"315":["富山西部",36.647,136.962],"320":["石川能登",37.39,136.899],"325":["石川加賀",36.561,136.656],"330":["福井嶺北",35.956,136.184],"335":["福井嶺南",35.461,135.857],"340":["山梨東部",35.551,138.905],"345":["山梨中・西部",35.608,138.464],"350":["長野北部",36.648,138.194],"351":["長野中部",36.238,137.972],"355":["長野南部",35.551,137.878],"400":["岐阜飛騨",36.146,137.252],"405":["岐阜美濃",35.544,136.907],"410":["静岡伊豆",34.976,138.946],"411":["静岡東部",35.161,138.676],"415":["静岡中部",34.867,138.257],"416":["静岡西部",34.717,137.851],"420":["愛知東部",34.898,137.497],"425":["愛知西部",35.053,137.012],"430":["三重北中部",34.881,136.584],"435":["三重南部",34.211,136.337],"440":["滋賀北部",35.38,136.278],"445":["滋賀南部",35.067,136.025],"450":["京都北部",35.474,135.385],"455":["京都南部",35.011,135.768],"460":["大阪北部",34.816,135.568],"465":["大阪南部",34.483,135.423],"470":["兵庫北部",35.544,134.82],"475":["兵庫南部",34.853,134.931],"480":["奈良",34.396,135.857],"490":["和歌山北部",34.065,135.254],"495":["和歌山南部",33.678,135.348],"500":["鳥取東部",35.501,134.235],"505":["鳥取中・西部",35.495,133.693],"510":["島根東部",35.367,132.754],"515":["島根西部",34.899,132.079],"514":["島根隠岐",36.209,133.321],"520":["岡山北部",35.069,134.004],"525":["岡山南部",34.655,133.919],"530":["広島北部",34.666,132.704],"535":["広島南部",34.341,132.907],"540":["山口北部",34.408,131.399],"545":["山口中・東部",34.05,131.804],"541":["山口西部",33.957,130.941],"550":["徳島北部",34.025,134.259],"555":["徳島南部",33.734,134.535],"560":["香川",34.342,134.046],"570":["愛媛東予",33.919,133.181],"575":["愛媛中予",33.839,132.765],"576":["愛媛南予",33.362,132.51],"580":["高知東部",33.424,134.02],"581":["高知中部",33.559,133.529],"582":["高知西部",32.991,132.933],"600":["福岡福岡",33.59,130.401],"601":["福岡北九州",33.883,130.875],"602":["福岡筑豊",33.646,130.691],"605":["福岡筑後",33.319,130.508],"610":["佐賀北部",33.45,129.968],"615":["佐賀南部",33.181,130.143],"620":["長崎北部",33.179,129.715],"625":["長崎南部",32.843,130.053],"630":["長崎壱岐・対馬",34.202,129.287],"635":["長崎五島",32.695,128.84],"640":["熊本阿蘇",32.951,131.12],"641":["熊本熊本",32.803,130.707],"645":["熊本球磨",32.24,130.897],"646":["熊本天草・芦北",32.233,130.439],"650":["大分北部",33.531,131.349],"651":["大分中部",33.239,131.609],"655":["大分西部",33.228,131.188],"656":["大分南部",32.959,131.9],"660":["宮崎北部平野部",32.422,131.624],"661":["宮崎北部山沿い",32.467,131.158],"665":["宮崎南部平野部",31.601,131.378],"666":["宮崎南部山沿い",31.928,131.007],"670":["鹿児島薩摩",31.813,130.304],"675":["鹿児島大隅",31.378,130.852],"680":["種子島・屋久島",30.732,130.996],"685":["鹿児島奄美",28.377,129.493],"700":["沖縄本島北部",26.591,127.977],"701":["沖縄本島中南部",26.281,127.778],"702":["沖縄久米島",26.349,126.747],"705":["沖縄八重山",24.286,123.881],"706":["沖縄宮古島",24.805,125.281],"710":["沖縄大東島",25.828,131.232]};
-const UQ_KEEP_MS = 3 * 60e3, UQ_MIN_CONF = .3;
+const UQ_KEEP_MS = 3 * 60e3, UQ_MIN_CONF = .3, UQ_MIN_EVENT = .5; // 地域ごとの信頼度と、報告全体の信頼度（低いものは誤報が多い）
 const uqLayer = L.layerGroup().addTo(map);
 let uq = null;
 function onUserQuake(m){
@@ -4721,7 +4721,7 @@ function onUserQuake(m){
     const a = P2P_AREA[+code]; if (!a || !v) return null;
     const conf = +(v.confidence ?? v.Confidence ?? 0), count = +(v.count ?? v.Count ?? 0);
     return {code:+code, name:a[0], lat:a[1], lng:a[2], conf, count};
-  }).filter(x => x && x.conf >= UQ_MIN_CONF).sort((a, b) => b.conf - a.conf || b.count - a.count);
+  }).filter(x => x && x.conf >= UQ_MIN_CONF && (m._test || +(m.confidence ?? 0) >= UQ_MIN_EVENT)).sort((a, b) => b.conf - a.conf || b.count - a.count);
   const t = Date.parse(String(m.updated_at || m.time || '').replace(/\//g, '-').replace(' ', 'T') + '+09:00');
   uq = {test: !!m._test, areas, conf: +(m.confidence ?? 0), count: +(m.count ?? 0), at: Date.now(), t: isFinite(t) ? t : Date.now(),
     start: Math.min(Date.now(), Date.parse(String(m.started_at || '').replace(/\//g, '-').replace(' ', 'T') + '+09:00') || Date.now())};
@@ -4745,31 +4745,92 @@ function renderUQ(){
 }
 setInterval(() => { if (uq && Date.now() - uq.at > UQ_KEEP_MS) renderUQ(); }, 5000);
 
-/* ================= SNSの話題（Bluesky を中継サーバーで検索） ================= */
-// 中継サーバー（relay/sns-worker.js）のアドレス。空のあいだは使わない。
-const SNS_URL = '';
-const sns = {data: null, busy: false, test: false};
+/* ================= SNSの話題（Bluesky の公開投稿） ================= */
+// 地名の人数は、見ている人のブラウザが Bluesky の公開の検索（api.bsky.app）で直接数える。投稿は保存しない（毎分数え直す）。
+// AIのまとめは、中継サーバー（relay/sns-worker.js）が作る。3人以上が別々に書いていることだけ。
+// Bluesky の開発者ガイドラインに従い、連絡先（メール）を公開し、問題の報告を受け付ける。連絡先が空のあいだは動かさない。
+const SNS_CONTACT = '';   // 連絡先のメールアドレス（出典・ライセンスの画面に出す）
+const SNS_AI_URL = '';    // AIのまとめの中継サーバー（例：https://sns-relay.〇〇.workers.dev）。空ならまとめは出さない
+const SNS_REPORT = 'https://github.com/4mtngcmj55-source/jishin-live-kaiseki/issues';
+const SNS_BLOCK = [];     // 報告を受けて使わないことにしたアカウント（did:plc:…）
+const SNS_MIN = 10;       // 何分前までの投稿を見るか
 const SNS_SEARCH = 'https://bsky.app/search?q=' + encodeURIComponent('地震');
-// 地震が起きた直後（30分以内の地震情報・緊急地震速報・揺れた報告）だけ、AIの要約を頼む
+// 都道府県。別の言葉と紛れやすいもの（大分＝だいぶ、三重、山口・石川＝名字）は「県・市」付きのときだけ数える
+const SNS_PREFS = [
+  ['北海道', ['北海道', '札幌', '旭川', '函館', '釧路', '帯広']], ['青森', ['青森', '八戸']], ['岩手', ['岩手', '盛岡']],
+  ['宮城', ['宮城', '仙台']], ['秋田', ['秋田']], ['山形', ['山形']], ['福島', ['福島', 'いわき', '郡山', '会津']],
+  ['茨城', ['茨城', '水戸', 'つくば']], ['栃木', ['栃木', '宇都宮']], ['群馬', ['群馬', '前橋', '高崎']],
+  ['埼玉', ['埼玉', 'さいたま', '川越']], ['千葉', ['千葉', '船橋', '柏市', '銚子']], ['東京', ['東京', '都内', '23区', '八王子']],
+  ['神奈川', ['神奈川', '横浜', '川崎', '相模原', '横須賀', '湘南']], ['新潟', ['新潟']], ['富山', ['富山']],
+  ['石川', ['石川県', '金沢', '能登', '輪島']], ['福井', ['福井']], ['山梨', ['山梨', '甲府']], ['長野', ['長野', '松本市', '諏訪']],
+  ['岐阜', ['岐阜', '飛騨']], ['静岡', ['静岡', '浜松', '沼津', '伊豆']], ['愛知', ['愛知', '名古屋', '豊橋', '豊田市']],
+  ['三重', ['三重県', '津市', '四日市', '伊勢']], ['滋賀', ['滋賀', '大津']], ['京都', ['京都']], ['大阪', ['大阪', '堺市']],
+  ['兵庫', ['兵庫', '神戸', '姫路', '淡路']], ['奈良', ['奈良']], ['和歌山', ['和歌山', '白浜']], ['鳥取', ['鳥取']],
+  ['島根', ['島根', '松江', '出雲']], ['岡山', ['岡山', '倉敷']], ['広島', ['広島', '福山']], ['山口', ['山口県', '山口市', '下関']],
+  ['徳島', ['徳島']], ['香川', ['香川', '高松']], ['愛媛', ['愛媛', '松山']], ['高知', ['高知']],
+  ['福岡', ['福岡', '北九州', '博多', '久留米']], ['佐賀', ['佐賀']], ['長崎', ['長崎', '佐世保', '対馬', '五島']],
+  ['熊本', ['熊本', '阿蘇']], ['大分', ['大分県', '大分市', '別府']], ['宮崎', ['宮崎', '日向', '都城']],
+  ['鹿児島', ['鹿児島', '奄美', '屋久島', '種子島']], ['沖縄', ['沖縄', '那覇', '石垣', '宮古島']]
+];
+function snsPrefs(text){
+  const t = text.replace(/東京都/g, '東京'), out = [];
+  for (const [name, words] of SNS_PREFS) if (words.some(w => { let i = t.indexOf(w); while (i >= 0){ if (!(w === '京都' && t[i - 1] === '東')) return true; i = t.indexOf(w, i + 1); } return false; })) out.push(name);
+  return out;
+}
+// Bluesky の公開投稿から、使ってよいものだけを取り出す
+function snsUsable(p){
+  const a = p && p.author || {};
+  if (!p || !p.uri || !p.record || !p.record.text) return false;
+  if ((a.labels || []).some(l => l.val === '!no-unauthenticated')) return false; // ログインしていない人には見せないで、という設定
+  if ((p.labels || []).length || (a.labels || []).some(l => l.val && l.val[0] !== '!')) return false; // 注意表示の付いた投稿・アカウント
+  if (snsIsBulletin(String(p.record.text))) return false;
+  return !SNS_BLOCK.includes(a.did);
+}
+// 気象庁の発表を書き写した投稿（地震情報のボットなど）は、揺れを感じた人の投稿ではないので数えない
+const SNS_BULLETIN = ['最大震度', 'マグニチュード', '震源', '深さ', '地震情報', '緊急地震速報', '津波の心配', '発生時刻'];
+const snsIsBulletin = t => SNS_BULLETIN.filter(w => t.includes(w)).length >= 2 || /[MＭ]\s?\d+(\.\d)?/.test(t) && t.includes('震度');
+const sns = {data: null, busy: false, test: false, ai: null, aiBusy: false};
 const snsRecent = () => [...quakes.values()].some(r => !r.test && r.time && Date.now() - r.time.getTime() < 30 * 60e3) ||
   [...eewState.values()].some(o => !o.test) || !!(uq && !uq.test);
 async function snsTick(){
-  if (!SNS_URL || sns.busy || sns.test || document.hidden || tab !== 'live') return;
+  if (!SNS_CONTACT || sns.busy || sns.test || document.hidden || tab !== 'live') return;
   sns.busy = true;
   try {
-    const r = await fetch(SNS_URL.replace(/\/$/, '') + '/sns' + (snsRecent() ? '?ai=1' : ''), {cache: 'no-store'});
-    if (r.ok){ const d = await r.json(); if (!d.error){ sns.data = d; renderSNS(); } }
+    const since = new Date(Date.now() - SNS_MIN * 60e3).toISOString();
+    const lists = await Promise.all(['地震', '揺れ'].map(q => fetch('https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?' +
+      new URLSearchParams({q, lang: 'ja', sort: 'latest', since, limit: '100'}), {cache: 'no-store'}).then(r => r.ok ? r.json() : {posts: []}, () => ({posts: []}))));
+    const seen = new Set(), by = new Map(); let total = 0;
+    for (const p of lists.flatMap(l => l.posts || [])){
+      if (seen.has(p.uri) || !snsUsable(p)) continue; seen.add(p.uri); total++;
+      const who = p.author.did, url = 'https://bsky.app/profile/' + (p.author.handle || who) + '/post/' + p.uri.split('/').pop();
+      for (const name of snsPrefs(String(p.record.text))){
+        const e = by.get(name) || {name, who: new Set(), urls: []};
+        if (!e.who.has(who)){ e.who.add(who); if (e.urls.length < 3) e.urls.push(url); }
+        by.set(name, e);
+      }
+    }
+    const places = [...by.values()].map(e => ({name: e.name, people: e.who.size, urls: e.urls})).filter(e => e.people >= 2).sort((a, b) => b.people - a.people).slice(0, 10);
+    sns.data = {at: Date.now(), minutes: SNS_MIN, total, places};
+    renderSNS();
   } catch (_) {}
   sns.busy = false;
+  snsAiTick();
+}
+// AIのまとめは、地震の直後だけ頼む
+async function snsAiTick(){
+  if (!SNS_AI_URL || sns.aiBusy || !snsRecent()) return;
+  sns.aiBusy = true;
+  try { const r = await fetch(SNS_AI_URL.replace(/\/$/, '') + '/sns?ai=1', {cache: 'no-store'}); if (r.ok){ const d = await r.json(); if (d && d.summary){ sns.ai = d.summary; renderSNS(); } } } catch (_) {}
+  sns.aiBusy = false;
 }
 function renderSNS(){
   const box = $('snsBox'), d = sns.data;
-  const items = d && d.summary && d.summary.items || [], places = d && d.places || [];
+  const ai = sns.ai && Date.now() - sns.ai.at < 10 * 60e3 ? sns.ai : null, items = ai ? ai.items || [] : [], places = d && d.places || [];
   if (!d || (!items.length && !places.length)){ box.hidden = true; box.innerHTML = ''; return; }
   const link = (u, i) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">投稿' + (i + 1) + '</a>';
-  let html = '<div class="sns-h">' + (sns.test ? '【テスト】' : '') + 'SNSの話題<small>Bluesky・直近' + (d.minutes || 10) + '分・' + sinceTag(d.at) + '前</small></div>';
+  let html = '<div class="sns-h">' + (sns.test ? '【テスト】' : '') + 'SNSの話題<small>Bluesky・直近' + d.minutes + '分・' + sinceTag(d.at) + '前</small></div>';
   if (items.length) html += '<div class="sns-ai"><div class="lb">AIのまとめ（3人以上が書いていることだけ）</div>' + items.map(it =>
-    '<div class="sns-it"><p>' + esc(it.text) + '</p><div class="sns-src">' + (it.place ? '<span>' + esc(it.place) + '</span>' : '') + '<span>' + it.people + '人</span>' + it.urls.map(link).join('') + '</div></div>').join('') + '</div>';
+    '<div class="sns-it"><p>' + esc(it.text) + '</p><div class="sns-src">' + (it.place ? '<span>' + esc(it.place) + '</span>' : '') + '<span>' + (+it.people || 0) + '人</span>' + (it.urls || []).map(link).join('') + '</div></div>').join('') + '</div>';
   if (places.length) html += '<div class="sns-pl">' + places.map(p =>
     '<a href="https://bsky.app/search?q=' + encodeURIComponent('地震 ' + p.name) + '" target="_blank" rel="noopener">' + esc(p.name) + '<b>' + p.people + '人</b></a>').join('') + '</div>';
   html += '<div class="sns-n">投稿に出てくる地名と、書いた人の数です。事実かどうかは確かめられていません。</div>' +
@@ -4778,14 +4839,17 @@ function renderSNS(){
 }
 function testSNS(){
   sns.test = true;
-  sns.data = {at: Date.now(), minutes: 10, total: 64,
-    places: [{name: '千葉', people: 21, urls: []}, {name: '東京', people: 14, urls: []}, {name: '茨城', people: 9, urls: []}, {name: '神奈川', people: 5, urls: []}],
-    summary: {at: Date.now(), items: [
-      {text: '千葉県北部で強い揺れを感じたという投稿が複数あります', place: '千葉', people: 12, urls: [SNS_SEARCH, SNS_SEARCH, SNS_SEARCH]},
-      {text: '棚から物が落ちたという投稿が複数あります', place: '千葉', people: 4, urls: [SNS_SEARCH, SNS_SEARCH, SNS_SEARCH]}]}};
+  sns.data = {at: Date.now(), minutes: SNS_MIN, total: 64,
+    places: [{name: '千葉', people: 21}, {name: '東京', people: 14}, {name: '茨城', people: 9}, {name: '神奈川', people: 5}]};
+  sns.ai = {at: Date.now(), items: [
+    {text: '千葉県北部で強い揺れを感じたという投稿が複数あります', place: '千葉', people: 12, urls: [SNS_SEARCH, SNS_SEARCH, SNS_SEARCH]},
+    {text: '棚から物が落ちたという投稿が複数あります', place: '千葉', people: 4, urls: [SNS_SEARCH, SNS_SEARCH, SNS_SEARCH]}]};
   renderSNS();
 }
-if (SNS_URL){ snsTick(); setInterval(snsTick, 60e3); }
+if (SNS_CONTACT){
+  $('snsContact').innerHTML = '表示に問題があるとき・自分の投稿を使ってほしくないとき：<a href="mailto:' + esc(SNS_CONTACT) + '">' + esc(SNS_CONTACT) + '</a> または <a href="' + SNS_REPORT + '" target="_blank" rel="noopener">GitHub</a> に連絡してください。';
+  snsTick(); setInterval(snsTick, 60e3);
+}
 </script>
 </body>
 </html>
