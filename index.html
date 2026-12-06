@@ -4749,7 +4749,7 @@ setInterval(() => { if (uq && Date.now() - uq.at > UQ_KEEP_MS) renderUQ(); }, 50
 // 地名の人数は、見ている人のブラウザが Bluesky の公開の検索（api.bsky.app）で直接数える。投稿は保存しない（毎分数え直す）。
 // AIのまとめは、中継サーバー（relay/sns-worker.js）が作る。3人以上が別々に書いていることだけ。
 // Bluesky の開発者ガイドラインに従い、連絡先（メール）を公開し、問題の報告を受け付ける。連絡先が空のあいだは動かさない。
-const SNS_CONTACT = '';   // 連絡先のメールアドレス（出典・ライセンスの画面に出す）
+const SNS_CONTACT = 'raibudezhen933@gmail.com';   // 連絡先のメールアドレス（出典・ライセンスの画面に出す）
 const SNS_AI_URL = '';    // AIのまとめの中継サーバー（例：https://sns-relay.〇〇.workers.dev）。空ならまとめは出さない
 const SNS_REPORT = 'https://github.com/4mtngcmj55-source/jishin-live-kaiseki/issues';
 const SNS_BLOCK = [];     // 報告を受けて使わないことにしたアカウント（did:plc:…）
