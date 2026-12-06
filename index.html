@@ -7,7 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<meta name="app-ver" content="2026-12-06-2">
+<meta name="app-ver" content="2026-12-06-3">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -127,6 +127,12 @@ details summary{cursor:pointer;color:var(--accent);font-size:12px}
 #wavePanel td:last-child{text-align:right;font-weight:700}
 #wavePanel .x{position:absolute;right:8px;top:8px;padding:2px 8px}
 #wavePanel:not(.mini){max-height:calc(100% - 290px)}
+.ana-scope{margin:8px 12px 0;padding:7px 10px;border-radius:8px;background:#13304f;border:1px solid #1e6fff;font-size:13px}
+.ana-scope span{display:block;color:var(--muted);font-size:11px}
+.mk{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px;vertical-align:-1px}
+.mk.g{background:#22c55e}.mk.b{background:#1185fe}.mk.r{background:#ff4d55}
+.mk.wp{border:2px dashed #1e6fff;width:12px;height:12px;box-sizing:border-box}.mk.ws{border:2px solid #ff2a2a;width:12px;height:12px;box-sizing:border-box}
+.km-lh{font-size:11px;color:var(--muted);margin-top:10px}
 #wavePanel.mini{width:auto;max-width:calc(100% - 20px);right:auto;padding:6px 8px 6px 10px}
 #wavePanel.mini .x{position:static;padding:1px 7px}
 #wavePanel .mh{display:flex;align-items:center;gap:6px}
@@ -332,7 +338,7 @@ details.other > summary:hover{color:var(--text)}
 .km-msg a{pointer-events:auto}
 .km-calm{padding:14px 10px;border-radius:12px;background:var(--panel2);color:var(--muted);text-align:center;font-size:13px}
 .km-calm[hidden]{display:none}
-.km-links{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.km-links{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
 .km-links a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;background:#1769e0;color:#fff;text-decoration:none;font-size:13px}
 .km-links a+a{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .km-links small{font-size:10px;opacity:.8}
@@ -585,7 +591,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <div class="status" id="lastUpdate"></div>
   <div class="spacer"></div>
   <button id="myHinanBtn" class="map-act tsu"><svg class="ic"><use href="#i-run"/></svg><span>現在地から避難</span></button>
-  <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>地図で選ぶ</span></button>
+  <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>場所を選んで避難</span></button>
   <button id="pinDelBtn" class="map-act del" hidden aria-label="ピンを消す"><svg class="ic"><use href="#i-x"/></svg><span>ピンを消す</span></button>
   <button id="locBtn" class="map-act loc"><svg class="ic"><use href="#i-loc"/></svg><span>現在地</span></button>
   <button id="backBtn" class="map-act back" disabled aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg><span>戻る</span></button>
@@ -619,12 +625,13 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
           <div class="uq" id="uqBox" hidden></div>
           <div class="sns" id="snsBox" hidden></div>
           <div class="km-jma" id="kmJma"></div>
+          <div class="km-lh">ほかのサイトで見る</div>
           <div class="km-links">
-            <a href="https://typhoon.yahoo.co.jp/weather/jp/earthquake/" target="_blank" rel="noopener"><b>リアルタイム震度</b><small>Yahoo!天気・災害</small></a>
+            <a href="https://typhoon.yahoo.co.jp/weather/jp/earthquake/" target="_blank" rel="noopener"><b>今の震度</b><small>Yahoo!</small></a>
             <a href="https://apps.apple.com/jp/app/id1472338480" target="_blank" rel="noopener"><b>NERV防災</b><small>アプリ</small></a>
             <a href="http://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener"><b>強震モニタ</b><small>防災科研</small></a>
           </div>
-          <div class="km-src">揺れた報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・SNS（<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a>）・震度は気象庁の発表</div>
+          <div class="km-src">報告（<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>）・SNS（<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a>）・震度は気象庁の発表</div>
         </div>
       </div>
       <div class="section" id="hereNow" hidden></div>
@@ -1102,8 +1109,8 @@ async function loadPeriod(){
 }
 function updatePeriodStatus(){
   const p = PERIODS[period], n = visibleQuakes().length;
-  $('periodStatus').textContent = '直近' + p.label + '・' + (effMinScale() ? '最大震度' + scaleLabel(effMinScale()) + '以上' : 'すべての有感地震') + '：' + n + '件' +
-    (p.floor ? '（' + p.label + '表示では件数が多いため、震度' + scaleLabel(p.floor) + '以上だけを表示します）' : '');
+  $('periodStatus').textContent = '直近' + p.label + '・' + (effMinScale() ? '震度' + scaleLabel(effMinScale()) + '以上' : '震度1以上') + '：' + n + '件' +
+    (p.floor ? '（多いので震度' + scaleLabel(p.floor) + '以上だけ）' : '');
 }
 $('period').addEventListener('change', e => { navPush(); period = e.target.value; clearSelection(true); loadPeriod(); });
 
@@ -1625,7 +1632,7 @@ function renderDetail(){
   renderHereNow(); // 「📍現在地では」をいちばん上に
   const el = $('detail');
   const r = quakes.get(selectedKey);
-  if (!r){ el.innerHTML = '<div class="empty">地図の円か、下の一覧から地震を選ぶと、その地震だけを表示して、詳しい震度分布や専門的な情報を出します。</div>'; return; }
+  if (!r){ el.innerHTML = '<div class="empty">地震をタップすると、ここに詳しく出ます</div>'; return; }
   const sc = stationCache.get(r.key);
   const distNote = r.test ? '' : !sc || sc.state === 'loading' ? '観測点ごとの震度を気象庁から取得しています…'
     : sc.state === 'ok' ? '地図の震度分布：気象庁の観測点 ' + sc.list.length + ' か所の震度'
@@ -1706,9 +1713,9 @@ async function startReplay(r, speed){
   const ut = u && u.state === 'ok' && u.data.time && Math.abs(u.data.time - r.time.getTime()) < 90e3 ? u.data.time : null;
   startWave({id:'replay', kind:'replay', lat:r.lat, lng:r.lng, depth:r.depth || 0, noDepth:r.depth == null, mag:r.mag, test:r.test, origin:Date.now(), speed, reveal,
     realOrigin: ut || r.time.getTime(),
-    timeNote: ut ? '（発生時刻はUSGSの値）' : '（気象庁の発生時刻は分単位のため、秒は目安です）',
+    timeNote: ut ? '（USGSの時刻）' : '（秒は目安）',
     title:(reveal.length ? '震度の広がりの再生（' : '震源情報からの再現（') + (speed === 1 ? '等速' : speed + '倍速') + '）：' + displayName(r),
-    sub:magLabel(r.mag) + '・深さ ' + depthLabel(r.depth) + '・最大震度' + scaleLabel(r.maxScale) + '（発生 ' + fmt(r.time) + '）。' + (reveal.length ? '観測された震度を、S波（赤い円）が届いた順に表示しています。' : '観測された震度は、まだ発表されていません。')});
+    sub:magLabel(r.mag) + '・深さ ' + depthLabel(r.depth) + '・最大震度' + scaleLabel(r.maxScale) + '・' + fmt(r.time) + (reveal.length ? '' : '・震度はまだ発表なし')});
   const far = reveal.length ? reveal[reveal.length-1] : null;
   if (far) map.flyToBounds([[r.lat, r.lng], ...reveal.map(p => [p.lat, p.lng])], {padding:[40,40], maxZoom:8, duration:.8});
   else map.flyTo([r.lat, r.lng], 7, {duration:.8});
@@ -1746,7 +1753,7 @@ function renderStats(){
     const s = +Object.keys(SCALE).find(k => SCALE[k] === l) || 0, [bg, fg] = scaleColor(s);
     return '<span class="chip" style="background:'+bg+';color:'+fg+'">震度'+l+'：'+cnt[l]+'件</span>';
   }).join('');
-  $('stats').innerHTML = '<span class="chip" style="background:var(--panel2)">表示中 '+all.length+'件／24時間以内 '+day+'件</span>' + chips;
+  $('stats').innerHTML = '<span class="chip" style="background:var(--panel2)">24時間 '+day+'件</span>' + chips;
 }
 function renderAll(fly){ renderMarkers(); renderSelection(fly); renderDetail(); renderList(); renderStats(); }
 /* ---------- 戻るボタン：画面の状態の履歴 ---------- */
@@ -1870,9 +1877,9 @@ function renderWavePanel(force){
   } else
   el.innerHTML = '<div class="mh" style="align-items:flex-start"><div class="wt" style="white-space:normal">' + esc(w.title) + '</div><button class="more" id="waveMore">小さく ▴</button><button class="x" id="waveClose" style="position:static;padding:1px 7px">×</button></div><div class="ws">' + esc(w.sub || '') + '</div>' +
     (estOn && !estBanned(w) ? '<div id="estNote" class="' + (estWhyNot(w) ? 'no' : 'muted') + '">' + esc(estNoteText(w)) + '</div>' + (estWhyNot(w) ? '' : estLegend(w)) : '') +
-    '<div class="wclock">' + (w.kind === 'replay' ? '円が表している時刻（再現）' : '現在の時刻') + '<b id="waveClock">--時--分--秒</b>' + (w.timeNote ? esc(w.timeNote) : '') + '</div>' +
-    '<div class="muted">青い点線＝P波、赤＝S波（イメージ）</div>' +
-    (estBanned(w) ? '' : '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" id="estOnBox"' + (estOn ? ' checked' : '') + '> S波が通った所に推定震度を描く</label>');
+    '<div class="wclock">' + (w.kind === 'replay' ? '再現の時刻' : '今の時刻') + '<b id="waveClock">--時--分--秒</b>' + (w.timeNote ? esc(w.timeNote) : '') + '</div>' +
+    '<div class="muted"><span class="mk wp"></span>P波（青い点線）　<span class="mk ws"></span>S波（赤い線）</div>' +
+    (estBanned(w) ? '' : '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer"><input type="checkbox" id="estOnBox"' + (estOn ? ' checked' : '') + '>推定震度を塗る（計算値）</label>');
   $('waveClose').onclick = () => { for (const id of [...waves.keys()]) stopWave(id); };
   $('waveMore').onclick = () => { waveOpen = !waveOpen; try { localStorage.setItem('jishinLive.waveOpen', waveOpen ? '1' : '0'); } catch (_) {} renderWavePanel(true); };
   if ($('estOnBox')) $('estOnBox').onchange = e => {
@@ -1918,9 +1925,9 @@ function estWhyNot(w){
 function estNoteText(w){
   const no = estWhyNot(w); if (no || !w) return no;
   if (!w.est) return '推定震度を計算しています…';
-  return '塗り＝推定震度（計算値。気象庁の発表ではありません）。' + (w.est.ground ? '現在地のまわりは地盤を反映、ほかは' : '') + '硬めの地盤の上の値で、軟らかい地盤では実際より低く出ます' + (w.est.learn ? '（学習補正あり）' : '') + '。薄い色（震度3以下）は参考です。';
+  return '塗り＝推定震度（計算値・目安。気象庁の発表ではありません）';
 }
-const estMaxText = w => '塗った所の最大：' + (w.est && w.est.seen ? '震度' + scaleLabel(w.est.seen) + '（計算値）' : '—');
+const estMaxText = w => '塗りの最大：' + (w.est && w.est.seen ? '震度' + scaleLabel(w.est.seen) + '（計算値）' : '—');
 function estLegend(w){
   if (!w.est || !w.est.parts) return '';
   return '<div class="muted" id="estMax" style="margin-top:3px">' + estMaxText(w) + '</div><div class="estleg">' + EST_S.map(v => { const c = scaleColor(v); return '<span style="background:' + c[0] + ';color:' + c[1] + '">' + scaleLabel(v) + '</span>'; }).join('') + '</div>';
@@ -2274,16 +2281,19 @@ function renderAnalysis(){
   const body = $('anaBody');
   if (ana.loading){ body.innerHTML = '<div class="empty">データを取得しています…'+esc(ana.progress)+'</div>'; return; }
   if (ana.error){ body.innerHTML = '<div class="empty">取得できませんでした（'+esc(ana.error)+'）<br><button id="anaRetry">もう一度</button></div>'; $('anaRetry').onclick = () => { ana.loadedKey = null; loadAnalysis(); }; return; }
-  const d = ana.data.filter(e => ana.minMag <= 0 || (e.mag != null && e.mag >= ana.minMag)).sort((a,b) => b.time - a.time);
-  renderAnaMap(d);
-  if (!d.length){ body.innerHTML = '<div class="empty">該当する地震はありません</div>'; return; }
+  const dAll = ana.data.filter(e => ana.minMag <= 0 || (e.mag != null && e.mag >= ana.minMag)).sort((a,b) => b.time - a.time);
+  renderAnaMap(dAll);
+  // 集計は、いま地図に映っている範囲の地震だけ
+  const vb = map.getBounds(), d = dAll.filter(e => vb.contains([e.lat, e.lng]));
+  const head = '<div class="ana-scope">📍 地図に映っている範囲：<b>' + d.length + '件</b><span>地図を動かすと変わります</span></div>';
+  if (!d.length){ body.innerHTML = head + '<div class="empty">この範囲に地震はありません</div>'; return; }
   const big = d.filter(e => e.mag != null).sort((a,b) => b.mag - a.mag)[0];
   const depths = d.map(e => e.depth).filter(v => v != null).sort((a,b) => a-b);
   const medDepth = depths.length ? depths[Math.floor(depths.length/2)] : null;
   const gr = gutenberg(d);
   const E = d.reduce((s, e) => s + (e.mag != null ? 10 ** (4.8 + 1.5*e.mag) : 0), 0);
-  const srcName = ana.src === 'p2p' ? '気象庁・有感地震（震度1以上）' : 'USGS・日本周辺（北緯20〜50°、東経120〜155°、M2.5以上）';
-  let h = '<div class="section"><h2>概要（' + esc(srcName) + '・直近' + ana.days + '日）</h2><div class="tiles">' +
+  const srcName = ana.src === 'p2p' ? '気象庁・震度1以上' : 'USGS・M2.5以上';
+  let h = head + '<div class="section"><h2>まとめ（' + ana.days + '日間・' + esc(srcName) + '）</h2><div class="tiles">' +
     '<div class="tile"><div class="v">' + d.length + '</div><div class="l">地震の回数</div><div class="s">1日平均 ' + (d.length/ana.days).toFixed(1) + '回</div></div>' +
     '<div class="tile"><div class="v">' + (big ? 'M' + big.mag.toFixed(1) : '—') + '</div><div class="l">最大の地震</div><div class="s" title="' + esc(big ? big.name : '') + '">' + (big ? esc(big.name) + '・' + fmt(big.time) : '') + '</div></div>' +
     '<div class="tile"><div class="v">' + (medDepth != null ? Math.round(medDepth) + 'km' : '—') + '</div><div class="l">深さの中央値</div><div class="s">浅発 ' + depths.filter(v => v < 70).length + '回</div></div>' +
@@ -2293,14 +2303,14 @@ function renderAnalysis(){
     '</div></div>';
   h += '<div class="section" id="anaMech"></div>';
   h += '<div class="section"><h2>日別の地震回数</h2>' + chartDaily(d) + '</div>';
-  h += '<div class="section"><h2>マグニチュードと回数の関係（グーテンベルク・リヒター則）</h2>' + gr.html + '</div>';
+  h += '<div class="section"><h2>規模（M）ごとの回数</h2>' + gr.html + '</div>';
   const depthRows = DEPTH_BINS.map(([a, b]) => [a + '〜' + b + 'km', depths.filter(v => v >= a && v < b).length]);
   h += '<div class="section"><h2>深さの分布</h2>' + chartHBars(depthRows, '深さの分布') + '</div>';
   const reg = {}; for (const e of d){ (reg[e.name] = reg[e.name] || {n:0, max:0}); reg[e.name].n++; if (e.mag > reg[e.name].max) reg[e.name].max = e.mag; }
   const regRows = Object.entries(reg).sort((a,b) => b[1].n - a[1].n).slice(0, 10).map(([k, v]) => [k, v.n, '最大 M' + (v.max || 0).toFixed(1)]);
-  h += '<div class="section"><h2>地震が多かった場所（上位10）</h2>' + chartHBars(regRows, '地震が多かった場所') + '</div>';
+  h += '<div class="section"><h2>多かった場所</h2>' + chartHBars(regRows, '地震が多かった場所') + '</div>';
   const top = d.filter(e => e.mag != null).sort((a,b) => b.mag - a.mag).slice(0, 30);
-  h += '<div class="section"><details><summary>規模の大きい順に表で見る（上位30件）</summary><table class="t"><tr><th>場所</th><th>日時</th><th>M</th><th>深さ</th>' + (ana.src === 'p2p' ? '<th>最大震度</th>' : '') + '</tr>' +
+  h += '<div class="section"><details><summary>大きい順の表（30件）</summary><table class="t"><tr><th>場所</th><th>日時</th><th>M</th><th>深さ</th>' + (ana.src === 'p2p' ? '<th>最大震度</th>' : '') + '</tr>' +
     top.map(e => '<tr><td>' + esc(e.name.length > 14 ? e.name.slice(0,13) + '…' : e.name) + '</td><td>' + fmt(e.time) + '</td><td>' + e.mag.toFixed(1) + '</td><td>' + depthLabel(e.depth) + '</td>' + (ana.src === 'p2p' ? '<td>' + scaleLabel(e.maxScale) + '</td>' : '') + '</tr>').join('') +
     '</table></details></div>';
   body.innerHTML = h;
@@ -2348,7 +2358,8 @@ async function loadAnaMech(){
 function bbCanvas(mt, px){ const cv = document.createElement('canvas'); cv.width = cv.height = px * 2; cv.style.width = cv.style.height = px + 'px'; drawBeachball(cv, mt, true); return cv; }
 function renderAnaMech(){
   const el = $('anaMech');
-  const list = anaMech.list.filter(e => ana.minMag <= 0 || (e.mag != null && e.mag >= ana.minMag)).sort((a, b) => b.mag - a.mag);
+  const vb = map.getBounds();
+  const list = anaMech.list.filter(e => (ana.minMag <= 0 || (e.mag != null && e.mag >= ana.minMag)) && vb.contains([e.lat, e.lng])).sort((a, b) => b.mag - a.mag);
   // 地図：震源の位置にビーチボール図（大きさ＝規模）
   anaMechLayer.clearLayers();
   for (const e of list.slice().sort((a, b) => a.mag - b.mag)){
@@ -2357,7 +2368,7 @@ function renderAnaMech(){
       .bindTooltip(esc(e.name) + '<br>' + magLabel(e.mag) + '・' + faultType(e.mt) + '<br>' + fmt(e.time)).addTo(anaMechLayer);
   }
   if (!el) return;
-  let h = '<h2>メカニズム解（USGS・期間内の大きい地震 最大40件）</h2>';
+  let h = '<h2>断層の動き方（USGS）</h2>';
   if (anaMech.state === 'loading') h += '<div class="muted">USGS から取得しています…（' + anaMech.done + '/' + (anaMech.total || '?') + '件）</div>';
   if (anaMech.state === 'error') h += '<div class="muted">取得できませんでした（' + esc(anaMech.error) + '）</div>';
   if (list.length){
@@ -2381,6 +2392,9 @@ function renderAnaMech(){
   el.querySelectorAll('.bbs').forEach(s => s.appendChild(bbCanvas(list[+s.dataset.i].mt, 30)));
   el.querySelectorAll('tr[data-i]').forEach(tr => tr.onclick = () => { const e = list[+tr.dataset.i]; map.flyTo([e.lat, e.lng], Math.max(map.getZoom(), 7), {duration: .6}); });
 }
+// 地図を動かしたら、解析を映っている範囲で数え直す
+let anaMoveT = null;
+map.on('moveend', () => { if (!map.hasLayer(anaLayer) || !ana.data || ana.loading) return; clearTimeout(anaMoveT); anaMoveT = setTimeout(renderAnalysis, 300); });
 ['anaSrc','anaDays','anaMag'].forEach(id => $(id).addEventListener('change', () => {
   ana.src = $('anaSrc').value; ana.days = +$('anaDays').value; ana.minMag = +$('anaMag').value;
   loadAnalysis();
@@ -2428,7 +2442,7 @@ const OSM_CREDIT = 'ルート：<a href="https://routing.openstreetmap.de/about.
 function setPinMode(on){
   pinMode = on;
   $('pinBtn').classList.toggle('on', on);
-  $('pinBtn').lastElementChild.textContent = on ? '地図をタップ' : '地図で選ぶ';
+  $('pinBtn').lastElementChild.textContent = on ? '地図をタップ' : '場所を選んで避難';
   map.getContainer().classList.toggle('pinmode', on);
 }
 $('pinBtn').addEventListener('click', () => setPinMode(!pinMode));
@@ -4730,7 +4744,7 @@ function kmJma(){
   if ($('kmJma').innerHTML !== html) $('kmJma').innerHTML = html;
   const fn = felt.on ? felt.list.length : 0, active = !$('uqBox').hidden || fn > 0;
   $('kmCalm').hidden = !$('uqBox').hidden; // 揺れた報告の地域が出ているときは、そちらを見せる
-  $('kmCalm').textContent = fn ? '揺れたと報告した人：' + fn + '人（直近3分・地図の緑の点）' : 'いま揺れた報告はありません';
+  $('kmCalm').innerHTML = fn ? '<span class="mk g"></span>揺れた報告 <b>' + fn + '人</b>（3分以内）' : 'いま揺れた報告はありません';
   $('kmDot').classList.toggle('on', active);
   $('kmTime').textContent = active ? (fn ? fn + '人が報告' : '報告あり') : '';
 }
@@ -4804,9 +4818,9 @@ function renderUQ(){
       .bindTooltip(esc(a.name) + '：揺れた報告 ' + a.count + '件（信頼度 ' + Math.round(a.conf * 100) + '%）').addTo(uqLayer);
   }
   box.hidden = false;
-  box.innerHTML = '<div class="uq-h"><i></i>' + (uq.test ? '【テスト】' : '') + '揺れた報告があります<small>' + sinceTag(uq.start) + '前から</small></div><div class="uq-l">' +
+  box.innerHTML = '<div class="uq-h"><i></i>' + (uq.test ? '【テスト】' : '') + '揺れた報告が多い地域<small>' + sinceTag(uq.start) + '前から</small></div><div class="uq-l">' +
     uq.areas.slice(0, 6).map(a => '<div class="uq-r"><span>' + esc(a.name) + '</span><span class="uq-bar" style="width:70px"><i style="width:' + Math.round(a.conf * 100) + '%"></i></span><b>' + a.count + '件</b></div>').join('') +
-    '</div><div class="uq-n">利用者の報告です。震度は気象庁の発表を待ってください。</div>';
+    '</div><div class="uq-n"><span class="mk r"></span>地図の赤い丸・<span class="mk g"></span>緑の点＝報告。震度ではありません</div>';
   kmJma();
 }
 setInterval(() => { if (uq && Date.now() - uq.at > UQ_KEEP_MS) renderUQ(); }, 5000);
@@ -4916,13 +4930,13 @@ function renderSNS(){
   }
   if (!d || (!items.length && !places.length)){ box.hidden = true; box.innerHTML = ''; return; }
   const link = (u, i) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">投稿' + (i + 1) + '</a>';
-  let html = '<div class="sns-h">' + (sns.test ? '【テスト】' : '') + 'SNSの話題<small>Bluesky・直近' + d.minutes + '分・' + sinceTag(d.at) + '前</small></div>';
-  if (items.length) html += '<div class="sns-ai"><div class="lb">AIのまとめ（3人以上が書いていることだけ）</div>' + items.map(it =>
+  let html = '<div class="sns-h">' + (sns.test ? '【テスト】' : '') + 'SNSの話題<small>Bluesky・' + d.minutes + '分以内・' + sinceTag(d.at) + '前</small></div>';
+  if (items.length) html += '<div class="sns-ai"><div class="lb">AIのまとめ（3人以上の投稿だけ）</div>' + items.map(it =>
     '<div class="sns-it"><p>' + esc(it.text) + '</p><div class="sns-src">' + (it.place ? '<span>' + esc(it.place) + '</span>' : '') + '<span>' + (+it.people || 0) + '人</span>' + (it.urls || []).map(link).join('') + '</div></div>').join('') + '</div>';
   if (places.length) html += '<div class="sns-pl">' + places.map(p =>
     '<a href="https://bsky.app/search?q=' + encodeURIComponent('地震 ' + p.name) + '" target="_blank" rel="noopener">' + esc(p.name) + '<b>' + p.people + '人</b></a>').join('') + '</div>';
-  html += '<div class="sns-n">投稿に出てくる地名と、書いた人の数です（地図の青い点が1人。位置は都道府県のおおよその場所）。事実かどうかは確かめられていません。</div>' +
-    '<a class="sns-go" href="' + SNS_SEARCH + '" target="_blank" rel="noopener">Bluesky で「地震」の投稿を見る</a>';
+  html += '<div class="sns-n"><span class="mk b"></span>地図の青い点＝書いた人1人（位置はおおよそ・未確認）</div>' +
+    '<a class="sns-go" href="' + SNS_SEARCH + '" target="_blank" rel="noopener">Blueskyで投稿を見る ›</a>';
   box.innerHTML = html; box.hidden = false;
 }
 function testSNS(){
