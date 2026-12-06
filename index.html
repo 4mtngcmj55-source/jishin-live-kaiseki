@@ -327,6 +327,20 @@ details.other > summary:hover{color:var(--text)}
 .km-scale{display:flex;height:8px;border-radius:4px;overflow:hidden;max-width:352px;margin:10px auto 3px}
 .km-scale i{flex:1}
 .km-scl{display:flex;justify-content:space-between;max-width:352px;margin:0 auto;font-size:10px;color:var(--muted)}
+.km-sw{margin-top:6px;border-top:1px solid var(--line)}
+.km-cal{margin-top:2px}
+.km-cal summary{padding:6px 0;color:var(--muted)}
+.km-cal .muted{margin:2px 0 8px}
+.km-calg{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;font-size:13px}
+.km-calg button{height:40px;font-size:16px}
+.km-calf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.km-calv{margin-top:8px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all}
+.leaflet-kmPane-pane{mix-blend-mode:multiply;pointer-events:none}
+.leaflet-kmPane-pane img,.leaflet-kmCalPane-pane img{image-rendering:pixelated}
+.leaflet-kmCalPane-pane{pointer-events:none}
+.km-cal-img{filter:sepia(1) saturate(8) hue-rotate(-30deg)}
+.km-map-badge{background:rgba(255,255,255,.96);color:#14202c;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;box-shadow:0 1px 2px rgba(10,17,25,.25),0 6px 16px rgba(10,17,25,.22);display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.km-map-badge i{width:8px;height:8px;border-radius:50%;background:var(--quake)}
 .km-jma{margin-top:10px}
 .km-jma:empty{display:none}
 .km-jma button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:10px;background:var(--panel2)}
@@ -558,6 +572,18 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
           </div>
           <div class="km-scale"><i style="background:#0000cd"></i><i style="background:#00a0ff"></i><i style="background:#00e0a0"></i><i style="background:#60f000"></i><i style="background:#f0f000"></i><i style="background:#ff9000"></i><i style="background:#ff2000"></i><i style="background:#c00000"></i></div>
           <div class="km-scl" id="kmScl"></div>
+          <label class="sw km-sw"><input type="checkbox" id="kmOnMap"><span class="swt">地図に重ねる<small>位置はだいたいです</small></span><i></i></label>
+          <details class="km-cal" id="kmCal"><summary>位置合わせ</summary>
+            <div class="muted">強震モニタの海岸線（赤い線）を地図に合わせてください。</div>
+            <div class="km-calg">
+              <span>上下</span><button type="button" data-cal="n,1,s,1">↑</button><button type="button" data-cal="n,-1,s,-1">↓</button>
+              <span>左右</span><button type="button" data-cal="w,-1,e,-1">←</button><button type="button" data-cal="w,1,e,1">→</button>
+              <span>縦の大きさ</span><button type="button" data-cal="n,1,s,-1">＋</button><button type="button" data-cal="n,-1,s,1">－</button>
+              <span>横の大きさ</span><button type="button" data-cal="w,-1,e,1">＋</button><button type="button" data-cal="w,1,e,-1">－</button>
+            </div>
+            <div class="km-calf"><label>動かす量 <select id="kmStep"><option value="0.5">大</option><option value="0.1" selected>中</option><option value="0.02">小</option></select></label><button type="button" id="kmCalReset" class="sm">元に戻す</button></div>
+            <div class="km-calv" id="kmCalV"></div>
+          </details>
           <div class="km-jma" id="kmJma"></div>
           <div class="km-src">強震モニタ（<a href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">防災科研</a>）・震度は気象庁の発表</div>
         </div>
@@ -4603,7 +4629,10 @@ const KM_MODE = {
   jma: {path: 'jma_s', scl: ['揺れなし', '震度1', '3', '5', '7']},
   pga: {path: 'acmap_s', scl: ['0.01', '0.1', '1', '10', '100', '1000 gal']}
 };
-const km = {mode:'jma', on:true, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
+// 地図に重ねる位置（強震モニタの画像の四隅の緯度・経度のだいたいの値。位置合わせで変えられる）
+const KM_BOUNDS0 = {n:46.3, s:23.4, w:121.6, e:148.6};
+const km = {mode:'jma', on:true, onMap:false, b:{...KM_BOUNDS0}, layer:null, cal:null, badge:null, delay:3, ok:0, fail:0, timer:null, busy:false, canRead:null, strong:0, strongAt:0};
+try { km.onMap = localStorage.getItem('jishinLive.kmMap') === '1'; const b = JSON.parse(localStorage.getItem('jishinLive.kmBounds') || 'null'); if (b && ['n','s','w','e'].every(k => isFinite(b[k]))) km.b = b; } catch (_) {}
 try { if (localStorage.getItem('jishinLive.kmoni') === '0') km.on = false; if (localStorage.getItem('jishinLive.kmMode') === 'pga') km.mode = 'pga'; } catch (_) {}
 const KM_FMT = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
 function kmStamp(d){
@@ -4626,7 +4655,7 @@ function kmCount(n){
   } catch (_) { km.canRead = false; return null; }
 }
 async function kmTick(){
-  if (!km.on || km.busy || document.hidden || tab !== 'live') return;
+  if (km.busy || document.hidden || !((km.on && tab === 'live') || km.onMap)) return;
   km.busy = true;
   const t = kmStamp(new Date(Date.now() - km.delay * 1000));
   const mode = km.mode, mp = KM_MODE[mode].path;
@@ -4637,6 +4666,8 @@ async function kmTick(){
     if (!n) n = await kmLoad(rt, rt, false);
     if (mode !== km.mode){ km.busy = false; return; } // 読んでいる間に切り替えた
     $('kmRt').src = n.src;
+    if (km.layer) km.layer.setUrl(n.src);
+    if (km.badge) km.badge.getContainer().innerHTML = '<i></i>' + (mode === 'pga' ? '加速度 ' : '震度 ') + t.hms;
     $('kmTime').textContent = t.hms;
     $('kmMsg').textContent = '';
     $('kmDot').classList.add('on');
@@ -4676,6 +4707,45 @@ $('kmMode').addEventListener('click', e => {
   km.mode = b.dataset.km; try { localStorage.setItem('jishinLive.kmMode', km.mode); } catch (_) {}
   $('kmRt').removeAttribute('src'); kmApply(); kmTick();
 });
+// 地図に重ねる
+map.createPane('kmPane'); map.getPane('kmPane').style.zIndex = 420;
+map.createPane('kmCalPane'); map.getPane('kmCalPane').style.zIndex = 421;
+const kmLL = () => [[km.b.s, km.b.w], [km.b.n, km.b.e]];
+const KmBadge = L.Control.extend({options:{position:'bottomleft'}, onAdd(){ const d = L.DomUtil.create('div', 'km-map-badge'); d.innerHTML = '<i></i>強震モニタ'; return d; }});
+function kmMapApply(){
+  if (km.onMap){
+    if (!km.layer) km.layer = L.imageOverlay($('kmRt').getAttribute('src') || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', kmLL(), {pane:'kmPane', opacity:.95, interactive:false}).addTo(map);
+    if (!km.badge) km.badge = new KmBadge().addTo(map);
+    map.attributionControl.addAttribution(KM_CREDIT);
+  } else {
+    if (km.layer){ map.removeLayer(km.layer); km.layer = null; }
+    if (km.badge){ km.badge.remove(); km.badge = null; }
+    map.attributionControl.removeAttribution(KM_CREDIT);
+  }
+  $('kmOnMap').checked = km.onMap;
+  kmCalApply();
+}
+const KM_CREDIT = '揺れ：<a href="https://www.kmoni.bosai.go.jp/" target="_blank">強震モニタ（防災科研）</a>';
+// 位置合わせ：開いている間だけ、強震モニタの海岸線（白地図）を赤く重ねる
+function kmCalApply(){
+  const open = $('kmCal').open && km.onMap;
+  if (open && !km.cal) km.cal = L.imageOverlay(KM + 'CommonImg/base_map_w.gif', kmLL(), {pane:'kmCalPane', opacity:.55, interactive:false, className:'km-cal-img'}).addTo(map);
+  if (!open && km.cal){ map.removeLayer(km.cal); km.cal = null; }
+  if (km.layer) km.layer.setBounds(L.latLngBounds(kmLL()));
+  if (km.cal) km.cal.setBounds(L.latLngBounds(kmLL()));
+  $('kmCalV').textContent = '北' + km.b.n.toFixed(2) + ' 南' + km.b.s.toFixed(2) + ' 西' + km.b.w.toFixed(2) + ' 東' + km.b.e.toFixed(2);
+}
+$('kmOnMap').onchange = e => { km.onMap = e.target.checked; try { localStorage.setItem('jishinLive.kmMap', km.onMap ? '1' : '0'); } catch (_) {} kmMapApply(); kmTick(); };
+$('kmCal').addEventListener('toggle', () => { kmCalApply(); if ($('kmCal').open && km.onMap) map.flyTo([36, 136], 5, {duration:.6}); });
+$('kmCal').addEventListener('click', e => {
+  const b = e.target.closest('[data-cal]'); if (b){
+    const st = +$('kmStep').value, a = b.dataset.cal.split(',');
+    for (let i = 0; i < a.length; i += 2) km.b[a[i]] = +(km.b[a[i]] + st * +a[i+1]).toFixed(3);
+  } else if (e.target.id === 'kmCalReset') km.b = {...KM_BOUNDS0};
+  else return;
+  try { localStorage.setItem('jishinLive.kmBounds', JSON.stringify(km.b)); } catch (_) {}
+  kmCalApply();
+});
 function kmApply(){
   document.querySelectorAll('#kmMode [data-km]').forEach(b => b.classList.toggle('on', b.dataset.km === km.mode));
   $('kmScl').innerHTML = KM_MODE[km.mode].scl.map(t => '<span>' + t + '</span>').join('');
@@ -4687,7 +4757,7 @@ function kmApply(){
 $('kmToggle').onclick = () => { km.on = !km.on; try { localStorage.setItem('jishinLive.kmoni', km.on ? '1' : '0'); } catch (_) {} kmApply(); kmTick(); };
 $('kmBase').onerror = () => { $('kmBase').style.visibility = 'hidden'; };
 $('kmBase').onload = () => { $('kmBase').style.visibility = ''; };
-kmApply();
+kmApply(); kmMapApply();
 setInterval(kmTick, 1000);
 </script>
 </body>
