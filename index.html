@@ -368,7 +368,7 @@ details.other > summary:hover{color:var(--text)}
 .uq-bar{height:6px;border-radius:3px;background:#3a1d22;overflow:hidden}
 .uq-bar i{display:block;height:100%;background:var(--quake)}
 .uq-n{font-size:11px;color:var(--muted);margin-top:6px}
-.feltm{width:12px;height:12px;border-radius:50%;background:#ffb020;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,176,32,.35);animation:feltin .5s ease-out}
+.feltm{width:7px;height:7px;border-radius:50%;background:#22c55e;border:1px solid #fff;box-shadow:0 0 0 2px rgba(34,197,94,.3);animation:feltin .5s ease-out}
 @keyframes feltin{0%{transform:scale(3);opacity:0}100%{transform:scale(1);opacity:1}}
 .snsm{border-radius:50%;background:rgba(17,133,254,.18);border:2px solid #1185fe;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .uqm{border-radius:50%;background:rgba(255,77,85,.35);border:2px solid #ff4d55;box-shadow:0 0 0 4px rgba(255,77,85,.15);animation:uqp 1.6s ease-out infinite}
@@ -4712,7 +4712,7 @@ function kmJma(){
   if ($('kmJma').innerHTML !== html) $('kmJma').innerHTML = html;
   const fn = felt.on ? felt.list.length : 0, active = !$('uqBox').hidden || fn > 0;
   $('kmCalm').hidden = !$('uqBox').hidden; // 揺れた報告の地域が出ているときは、そちらを見せる
-  $('kmCalm').textContent = fn ? '揺れたと報告した人：' + fn + '人（直近3分・地図のオレンジの点）' : 'いま揺れた報告はありません';
+  $('kmCalm').textContent = fn ? '揺れたと報告した人：' + fn + '人（直近3分・地図の緑の点）' : 'いま揺れた報告はありません';
   $('kmDot').classList.toggle('on', active);
   $('kmTime').textContent = active ? (fn ? fn + '人が報告' : '報告あり') : '';
 }
@@ -4726,13 +4726,13 @@ kmApply();
 setInterval(kmJma, 2000);
 
 /* ================= 揺れた人（P2P地震情報 地震感知情報 561：1人ずつの「揺れた！」報告） ================= */
-// 報告した人の地域の真ん中あたりに、1人1つのオレンジの点を描く（同じ地域の点は少しずらす）。3分で消える。
+// 報告した人の地域の真ん中あたりに、1人1つの緑の小さな点を描く（同じ地域の点は少しずらす）。3分で消える。
 // 1件だけぽつんと来る報告は、いたずら・誤操作が多いので、1分間に6件以上来たとき（または揺れた報告の解析結果が出ているとき）だけ描く。
 const FELT_KEEP = 3 * 60e3, FELT_BURST = 6;
 const felt = {list: [], on: false, layer: L.layerGroup().addTo(map)};
 function onFelt(m, test){
   const a = P2P_AREA[+m.area]; if (!a) return;
-  const now = Date.now(), r = Math.sqrt(Math.random()) * .12, th = Math.random() * 2 * Math.PI;
+  const now = Date.now(), r = Math.sqrt(Math.random()) * .06, th = Math.random() * 2 * Math.PI;
   felt.list.push({t: now, name: a[0], lat: a[1] + r * Math.sin(th), lng: a[2] + r * Math.cos(th) / Math.cos(a[1] * Math.PI / 180), test: !!test});
   if (!felt.on && (felt.list.filter(x => now - x.t < 60e3).length >= FELT_BURST || (uq && !uq.test))) felt.on = true;
   renderFelt();
@@ -4746,7 +4746,7 @@ function renderFelt(){
     if (!felt.on){ if (x.m){ felt.layer.removeLayer(x.m); x.m = null; } continue; }
     const op = (1 - (now - x.t) / FELT_KEEP * .7).toFixed(2);
     if (!x.m){ // 一度描いた点は作り直さない（出てくる動きが毎回やり直しにならないように）
-      x.m = L.marker([x.lat, x.lng], {icon: L.divIcon({className: '', html: '<div class="feltm"></div>', iconSize: [16, 16], iconAnchor: [8, 8]}), zIndexOffset: 1500})
+      x.m = L.marker([x.lat, x.lng], {icon: L.divIcon({className: '', html: '<div class="feltm"></div>', iconSize: [9, 9], iconAnchor: [4.5, 4.5]}), zIndexOffset: 2500})
         .bindTooltip(() => esc(x.name) + '：揺れたという報告（1人）・' + Math.round((Date.now() - x.t) / 1000) + '秒前').addTo(felt.layer);
     }
     x.m.setOpacity(+op);
