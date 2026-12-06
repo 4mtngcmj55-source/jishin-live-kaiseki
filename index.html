@@ -763,7 +763,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <option value="hypo">震源に関する情報だけ（震度は未発表）</option>
     <option value="assume">緊急地震速報（仮定震源 → 震源が決まる）</option>
     <option value="cancel">緊急地震速報（15秒後に取り消し）</option>
-    <option value="uq">揺れた報告（緊急地震速報 → 震源のまわりから報告）</option>
+    <option value="uq">揺れた報告だけ（選んだ場所のあたりで揺れた）</option>
     <option value="warnHere">緊急地震速報（警報・現在地の都道府県が対象）</option>
     <option value="tsuHere">津波警報（現在地の都道府県の予報区）</option>
   </select></label>
@@ -4617,12 +4617,12 @@ $('tGo').onclick = () => {
   else if (kind === 'tsuHere'){ test.tsu = true; const it = new Date(now + 9 * 3600e3).toISOString().slice(0, 19).replace('T', ' ').replace(/-/g, '/');
     handle({code: 552, _test: true, id: 'test-t-' + now, issue: {time: it}, cancelled: false, areas: [{grade: 'Warning', name: tsuName}]}, true); }
   else if (kind === 'cancel'){ eew({}); at(15, () => eew({cancel: true})); }
-  else if (kind === 'uq'){ eew({}); at(6, () => testUQ(lat, lng, mag, 0.5)); at(14, () => testUQ(lat, lng, mag, 1)); }
+  else if (kind === 'uq'){ testUQ(lat, lng, mag, 0.5); at(8, () => testUQ(lat, lng, mag, 1)); }
   else if (kind === 'hypo') testHypo(real, origin);
   else if (kind === 'assume'){ eew({assumption: true, depth: 10, mag: 1}); at(8, () => eew({})); at(20, () => eew({final: true})); }
   else { eew(first); at(5, () => eew(mid)); at(10, () => eew({})); at(25, () => eew({final: true})); if (kind === 'flow') at(60, () => testHypo(real, origin)); }
 };
-// 架空の揺れた報告：震源に近い地域ほど報告が多く、信頼度が高い
+// 架空の揺れた報告：選んだ場所に近い地域ほど報告が多く、信頼度が高い
 function testUQ(lat, lng, mag, grow){
   const reach = 40 * 2 ** ((mag == null ? 6 : mag) - 4); // 揺れを感じる広さの目安（km）
   const ac = {};
