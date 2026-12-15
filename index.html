@@ -7,7 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<meta name="app-ver" content="2026-12-15-1">
+<meta name="app-ver" content="2026-12-16-1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -136,10 +136,6 @@ details summary{cursor:pointer;color:var(--accent);font-size:12px}
 #radModal .tf{display:block;font-size:12px;margin-top:8px;padding:0}
 #radModal .tf input,#radModal .tf select{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px;background:#0b1118;color:var(--text);border:1px solid var(--line);border-radius:6px;font-size:14px}
 #radModal .tg{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.rad-warn{background:#3a2a06;border:1px solid #d9a400;border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.5;margin-top:6px}
-.rw{display:grid;grid-template-columns:76px 1fr 78px 30px;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
-.rw select,.rw input{width:100%;box-sizing:border-box;padding:7px 5px;background:#0b1118;color:var(--text);border:1px solid var(--line);border-radius:6px;font-size:14px}
-.rw button{padding:4px 0}
 #radCv{position:absolute;inset:0;width:100%;height:100%;z-index:450;pointer-events:none;display:none}
 #radPanel{position:absolute;left:10px;right:10px;bottom:68px;z-index:900;background:rgba(15,23,32,.93);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;max-width:420px}
 #radPanel .rh{display:flex;align-items:center;gap:6px}
@@ -147,6 +143,10 @@ details summary{cursor:pointer;color:var(--accent);font-size:12px}
 #radPanel .rt{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 #radPanel input[type=range]{width:100%;margin:4px 0;accent-color:#a855f7}
 #radPanel .rs{color:var(--muted);font-size:11px}
+#radPanel .rtk{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:-3px 0 3px}
+#radPanel .rlg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+#radPanel .rlg i{display:inline-block;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsla(285,85%,62%,.25),hsla(262,85%,51%,.6),hsla(240,85%,40%,.85))}
+#radPanel .rlg .ra{color:#fff}
 .radsrc{font-size:20px;line-height:22px;text-align:center;color:#ffd400;text-shadow:0 0 3px #000,0 0 3px #000}
 #wavePanel.mini{width:auto;max-width:calc(100% - 20px);right:auto;padding:6px 8px 6px 10px}
 #wavePanel.mini .x{position:static;padding:1px 7px}
@@ -611,14 +611,14 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>場所を選んで避難</span></button>
   <button id="pinDelBtn" class="map-act del" hidden aria-label="ピンを消す"><svg class="ic"><use href="#i-x"/></svg><span>ピンを消す</span></button>
   <button id="locBtn" class="map-act loc"><svg class="ic"><use href="#i-loc"/></svg><span>現在地</span></button>
-  <button id="radMapBtn" class="map-act rad"><span class="radi">☢</span><span>放射性物質</span></button>
+  <button id="radMapBtn" class="map-act rad"><span class="radi">☢</span><span>もし放射性物質が出たら</span></button>
   <button id="backBtn" class="map-act back" disabled aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg><span>戻る</span></button>
   <button id="sndBtn" class="hbtn"><svg class="ic"><use href="#i-bell"/></svg><span>通知</span></button>
   <div class="menuwrap">
     <button id="menuBtn" class="hbtn icon" aria-label="メニュー" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
     <div id="menuPop" class="menupop" hidden>
       <button id="testBtn" type="button">地震のテスト</button>
-      <button id="radBtn" type="button">放射性物質の流れ（学習用）</button>
+      <button id="radBtn" type="button">☢ もし放射性物質が出たら</button>
       <button id="creditBtn" type="button">出典・ライセンス</button>
     </div>
   </div>
@@ -711,6 +711,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>津波浸水想定：出典：「ハザードマップポータルサイト」（<a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html" target="_blank" rel="noopener">オープンデータ</a>）、PDL1.0。このアプリの作成者が地図に重ね、区域の内か外かを判定しています。</li>
     <li>揺れた報告：<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a> の地震感知情報（利用者の報告をまとめたもの）。地域の位置は P2P地震情報の地域コード表（epsp-specifications、MIT License、© 2018 takuya (P2PQuake)）を使っています。</li>
     <li>強震モニタ（防災科学技術研究所）は、利用条件に従い、公式サイトへのリンクだけにしています。</li>
+    <li>「もし放射性物質が出たら」の風・雨・日照：出典：気象庁ホームページ（<a href="https://www.jma.go.jp/bosai/map.html#contents=amedas" target="_blank" rel="noopener">アメダス</a>）の観測値を使い、このアプリの作成者が流れを計算しています（気象庁の発表ではありません）。広がりは Briggs（1973）のσy、大気の安定度は Pasquill・Turner の分類、高さの補正は米国環境保護庁（EPA）のべき指数によります。</li>
     <li>地質図：産総研地質調査総合センター，<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">20万分の1日本シームレス地質図V2</a>。</li>
     <li>自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>）。</li>
     <li>現在位置の市区町村：国土地理院の住所検索（逆ジオコーダー <code>mreversegeocoder.gsi.go.jp</code>）と、地理院地図の市区町村コード一覧（<code>maps.gsi.go.jp/js/muni.js</code>）を使っています。</li>
@@ -825,20 +826,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   <div id="tErr" style="color:#ff8a8a;font-size:12px"></div>
   <div class="mfoot"><button id="tStop" type="button">終わる</button><button id="tGo" type="button" class="primary">テスト開始</button></div>
 </div></div>
-<div id="radModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="放射性物質の流れ（学習用）">
-  <div class="mh"><h2>放射性物質の流れ（学習用）</h2><button id="radClose" class="mx" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
-  <div class="rad-warn">⚠ 風は<b>自分で決めた仮の値</b>です。実際の天気・事故の情報は使いません。<br>事故のときは<b>国・自治体の指示</b>に従ってください。</div>
-  <label class="tf">出る場所<select id="rSrc"></select></label>
+<div id="radModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="もし放射性物質が出たら">
+  <div class="mh"><h2>☢ もし放射性物質が出たら</h2><button id="radClose" class="mx" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <label class="tf">場所<select id="rSrc"></select></label>
   <div class="chipbtns"><button id="rPick" type="button">地図で選ぶ</button></div>
-  <div class="tg">
-    <label class="tf">出ている時間<select id="rDur"><option value="1">1時間</option><option value="6" selected>6時間</option><option value="24">24時間</option></select></label>
-    <label class="tf">見る時間<select id="rLen"><option value="12">12時間</option><option value="24" selected>24時間</option><option value="48">48時間</option></select></label>
-  </div>
-  <div class="tf" style="padding-bottom:0">風（時間ごと）</div>
-  <div id="rWind"></div>
-  <div class="chipbtns"><button id="rAdd" type="button">＋ 風の変化を足す</button></div>
-  <div id="rErr" style="color:#ff8a8a;font-size:12px"></div>
-  <div class="mfoot"><button id="rStop" type="button">終わる</button><button id="rGo" type="button" class="primary">動かす</button></div>
+  <div class="rs" style="font-size:12px;color:var(--muted)">気象庁アメダスの実際の風・雨で、24時間前からいままでの流れを計算します</div>
+  <div id="rErr" style="color:#ffb35c;font-size:12px;min-height:16px;margin-top:6px"></div>
+  <div class="mfoot"><button id="rStop" type="button">終わる</button><button id="rGo" type="button" class="primary">計算する</button></div>
 </div></div>
 <!-- 位置情報を許可してください（許可がないとき・取れないときに出す） -->
 <div id="permModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="位置情報の許可">
@@ -5006,128 +5000,286 @@ async function checkVer(){
 setTimeout(checkVer, 3000); setInterval(checkVer, 10 * 60e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVer(); });
 
-/* ================= 放射性物質の流れ（学習用） ================= */
-// 利用者が自分で決めた「仮の風」で、出た物質がどちらへ流れるかを粒の動きで見せる。
-// 実際の風の観測や予報は使わない（観測・予報にもとづく大気中の物質の流れの予想は、気象業務法の予報業務に当たるため）。
-// 量・濃度・線量は計算しない。粒の多さは「流れた物質の多さの目安（相対）」だけ。
-// 粒の動き：風で流す＋広がり（乱れ。水平拡散係数 1500 m²/s のランダムウォーク）。10分ごとに計算。
+/* ================= もし放出されたら（気象庁アメダスの実際の風で計算） ================= */
+// 原子力発電所などから「ずっと出続けていたら」、空気に乗ってどう流れたかを、気象庁アメダスで観測された風で計算する。
+// 時間のバーは「24時間前 → いま」。観測された風（過去・現在）だけを使い、先の時間の予想はしない
+// （観測・予報にもとづいて大気中の物質の流れの「先」を予想して出すことは、気象業務法の予報業務に当たるため）。
+// 計算のしかた（粒子を風で流す方法。原子力規制庁などの拡散計算と同じ考え方を簡単にしたもの）：
+//  ・風：アメダスの10分値（1時間ごと）の風を、近い観測点4か所から距離で重みづけして約10kmの格子にし、時刻の間は直線で補う。
+//  ・高さ：地上10mの風を、放出の高さ約100mの風に直す（べき乗則。指数は大気の安定度による：EPAの田園地帯の値）。
+//  ・広がり：大気の安定度（パスキル A〜F：風速・太陽の高さ・日照・雨から決める）ごとの
+//    Briggs の式 σy＝a·x/√(1＋0.0001x) に合うように、粒子をランダムに散らす（xは流れた道のり）。
+//  ・雨：雨が降っている所では、物質が雨で地面に落ちる（洗い落とし係数 Λ＝1×10⁻⁴·R^0.8 /秒、Rは1時間雨量mm）ので、粒の重さを減らす。
+//  ・濃さは「いちばん濃い所を1としたときの割合（相対値）」。放出量が分からないので、量・線量は出さない。
+/* ==RADSIM== */
+const RADS = {HIST_H: 36, SHOW_H: 12, SLIDE_H: 24, STEP: 300, RATE: 30, FRAME: 600, GRID: .1, HALF_LAT: 4, HALF_LNG: 5, HEIGHT: 100};
+const PG_A = [.22, .16, .11, .08, .06, .04];          // Briggs（田園地帯）σy の係数 A〜F
+const PG_P = [.07, .07, .10, .15, .35, .55];          // 風速の高さ補正のべき指数（EPA 田園地帯）A〜F
+// パスキルの安定度（0=A 不安定 … 3=D 中立 … 5=F 安定）
+function radStab(ws, elev, rain, sun){
+  if (rain >= .5) return 3;
+  const c = ws < 2 ? 0 : ws < 3 ? 1 : ws < 5 ? 2 : ws < 6 ? 3 : 4;
+  if (elev > 0){
+    let ins = elev > 60 ? 3 : elev > 35 ? 2 : elev > 15 ? 1 : 0;       // 日射：強・中・弱・ほぼなし
+    if (sun != null && sun < .3) ins = Math.max(0, ins - 2);             // 曇り（日照がほとんどない）
+    if (!ins) return 3;
+    return [null, [1, 2, 2, 3, 3], [1, 1, 2, 2, 3], [0, 1, 1, 2, 2]][ins][c];
+  }
+  return [5, 4, 3, 3, 3][c];                                            // 夜
+}
+// 太陽の高さ（度）
+function solarElev(lat, lng, t){
+  const n = t / 864e5 + 2440587.5 - 2451545, r = Math.PI / 180;
+  const L = (280.46 + .9856474 * n) % 360, g = (357.528 + .9856003 * n) * r;
+  const lam = (L + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, eps = (23.439 - 4e-7 * n) * r;
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lam)), ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam));
+  const ha = ((280.46061837 + 360.98564736629 * n) % 360 + lng) * r - ra;
+  return Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(ha)) / r;
+}
+const radKm = (a, b, c, d) => { const x = (d - b) * Math.cos((a + c) / 2 * Math.PI / 180), y = c - a; return Math.sqrt(x * x + y * y) * 111.2; };
+// 観測点（stations：{lat,lng}）と、時刻ごとの観測（obs：[{t, val: Map(id→{u,v,rain,sun})}]）から、格子の風・雨・日照を作る
+function radField(src, stations, obs){
+  const la0 = src[0] - RADS.HALF_LAT, ln0 = src[1] - RADS.HALF_LNG, G = RADS.GRID;
+  const ny = Math.round(2 * RADS.HALF_LAT / G) + 1, nx = Math.round(2 * RADS.HALF_LNG / G) + 1;
+  const st = stations.filter(s => s.lat > la0 - 2 && s.lat < la0 + 2 * RADS.HALF_LAT + 2 && s.lng > ln0 - 2.5 && s.lng < ln0 + 2 * RADS.HALF_LNG + 2.5);
+  // 格子の点ごとに、近い観測点（最大8か所）を先に決めておく（時刻ごとに、そのうち値のある近い4か所を使う）
+  // 速くするため、0.5度ごとのまとまりで、まわりの観測点の候補をしぼってから比べる
+  const near = [], blk = new Map();
+  const cand = (bj, bi) => {
+    const key = bj + ':' + bi; if (blk.has(key)) return blk.get(key);
+    const cla = la0 + (bj + .5) * .5, cln = ln0 + (bi + .5) * .5;
+    let r = 1, c = [];
+    while (r <= 4 && c.length < 12){ c = []; st.forEach((s, k) => { if (Math.abs(s.lat - cla) <= r && Math.abs(s.lng - cln) <= r * 1.25) c.push(k); }); r *= 2; }
+    blk.set(key, c); return c;
+  };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){
+    const la = la0 + j * G, ln = ln0 + i * G;
+    near.push(cand(Math.floor(j * G / .5), Math.floor(i * G / .5)).map(k => [k, radKm(la, ln, st[k].lat, st[k].lng)]).sort((a, b) => a[1] - b[1]).slice(0, 8));
+  }
+  const frames = obs.map(o => {
+    const U = new Float32Array(nx * ny), V = new Float32Array(nx * ny), R = new Float32Array(nx * ny), S = new Float32Array(nx * ny);
+    for (let c = 0; c < nx * ny; c++){
+      let wu = 0, su = 0, sv = 0, nu = 0, wr = 0, sr = 0, nr = 0, ws = 0, ss = 0, ns = 0;
+      for (const [k, d] of near[c]){
+        const x = o.val.get(st[k].id); if (!x) continue;
+        const w = 1 / Math.max(d, 3) ** 2;
+        if (x.u != null && nu < 4){ su += x.u * w; sv += x.v * w; wu += w; nu++; }
+        if (x.rain != null && nr < 4){ sr += x.rain * w; wr += w; nr++; }
+        if (x.sun != null && ns < 2){ ss += x.sun * w; ws += w; ns++; }
+      }
+      U[c] = wu ? su / wu : 0; V[c] = wu ? sv / wu : 0; R[c] = wr ? sr / wr : 0; S[c] = ws ? ss / ws : NaN;
+    }
+    return {t: o.t, U, V, R, S};
+  });
+  return {la0, ln0, nx, ny, frames, src};
+}
+// 場所と時刻の値（格子は2次元の直線補間、時刻の間も直線補間）
+function radAt(F, la, ln, t){
+  const fr = F.frames; let k = 0;
+  while (k < fr.length - 2 && fr[k + 1].t <= t) k++;
+  const a = fr[k], b = fr[Math.min(k + 1, fr.length - 1)], f = b.t > a.t ? Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))) : 0;
+  const gx = Math.min(F.nx - 1.001, Math.max(0, (ln - F.ln0) / RADS.GRID)), gy = Math.min(F.ny - 1.001, Math.max(0, (la - F.la0) / RADS.GRID));
+  const i = Math.floor(gx), j = Math.floor(gy), dx = gx - i, dy = gy - j, c = j * F.nx + i;
+  const bil = A => A[c] * (1 - dx) * (1 - dy) + A[c + 1] * dx * (1 - dy) + A[c + F.nx] * (1 - dx) * dy + A[c + F.nx + 1] * dx * dy;
+  const mix = key => { const p = bil(a[key]), q = bil(b[key]); return isNaN(p) ? q : isNaN(q) ? p : p + (q - p) * f; };
+  return {u: mix('U'), v: mix('V'), rain: mix('R'), sun: mix('S')};
+}
+const radSig2 = (x, a) => a * a * x * x / (1 + 1e-4 * x);
+// 粒子を流す。粒子は RATE 秒に1つ、いちばん古い観測の時刻から「いま」まで、ずっと出続けたとする
+function radRun(F, rng){
+  rng = rng || Math.random;
+  const gauss = () => { let u = 0; while (!u) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); };
+  const t0 = F.frames[0].t, tEnd = F.frames[F.frames.length - 1].t, N = Math.floor((tEnd - t0) / 1000 / RADS.RATE);
+  const lat = new Float64Array(N).fill(F.src[0]), lng = new Float64Array(N).fill(F.src[1]), x = new Float64Array(N), w = new Float32Array(N).fill(1), rel = new Float64Array(N);
+  for (let i = 0; i < N; i++) rel[i] = t0 + (i + rng()) * RADS.RATE * 1000;
+  const fStart = tEnd - RADS.SLIDE_H * 3600e3, nF = Math.round(RADS.SLIDE_H * 3600 / RADS.FRAME) + 1;
+  const out = {N, rel, nF, fStart, lat: new Float32Array(nF * N), lng: new Float32Array(nF * N), w: new Float32Array(nF * N), stab: [], src: F.src};
+  const save = fi => { const o = fi * N; for (let i = 0; i < N; i++){ out.lat[o + i] = lat[i]; out.lng[o + i] = lng[i]; out.w[o + i] = rel[i] <= fStart + fi * RADS.FRAME * 1000 ? w[i] : 0; } };
+  let fi = 0;
+  for (let t = t0; t < tEnd + 1; t += RADS.STEP * 1000){
+    while (fi < nF && fStart + fi * RADS.FRAME * 1000 <= t){ save(fi); fi++; }
+    const elev = solarElev(F.src[0], F.src[1], t), tn = t + RADS.STEP * 1000;
+    for (let i = 0; i < N; i++){
+      if (rel[i] >= tn || !w[i]) continue;
+      const dt = Math.min(RADS.STEP, (tn - Math.max(t, rel[i])) / 1000), m = radAt(F, lat[i], lng[i], t);
+      const ws = Math.hypot(m.u, m.v), cls = radStab(ws, elev, m.rain, isNaN(m.sun) ? null : m.sun);
+      const fac = Math.min(3, (RADS.HEIGHT / 10) ** PG_P[cls]);                       // 地上10m → 約100mの風
+      const u = m.u * fac, v = m.v * fac, dx = Math.max(.5, ws * fac) * dt;
+      const sd = Math.sqrt(Math.max(0, radSig2(x[i] + dx, PG_A[cls]) - radSig2(x[i], PG_A[cls])));
+      const cl = Math.cos(lat[i] * Math.PI / 180);
+      lat[i] += (v * dt + gauss() * sd) / 111320; lng[i] += (u * dt + gauss() * sd) / (111320 * cl); x[i] += dx;
+      if (m.rain > 0) w[i] *= Math.exp(-1e-4 * m.rain ** .8 * dt);                   // 雨で地面に落ちる分
+      if (Math.abs(lat[i] - F.src[0]) > RADS.HALF_LAT || Math.abs(lng[i] - F.src[1]) > RADS.HALF_LNG) w[i] = 0;  // 計算の範囲の外
+      if (i === N - 1 || rel[i + 1] >= tn) out.stab.push(cls);
+    }
+  }
+  while (fi < nF){ save(fi); fi++; }
+  return out;
+}
+/* ==/RADSIM== */
 const RAD_SITES = [['泊', 43.036, 140.512], ['東通', 41.188, 141.390], ['女川', 38.401, 141.500], ['福島第一', 37.421, 141.033], ['福島第二', 37.316, 141.025],
   ['柏崎刈羽', 37.428, 138.598], ['東海第二', 36.466, 140.607], ['浜岡', 34.623, 138.143], ['志賀', 37.061, 136.726], ['敦賀', 35.740, 136.019],
   ['美浜', 35.703, 135.963], ['大飯', 35.540, 135.652], ['高浜', 35.522, 135.503], ['島根', 35.538, 132.999], ['伊方', 33.490, 132.311],
   ['玄海', 33.515, 129.837], ['川内', 31.834, 130.189]];
-const RAD_N = 1500, RAD_DT = 600, RAD_K = 1500;
-const rad = {picking: false, pick: null, sim: null, frame: 0, play: null, src: null};
+const AMD = 'https://www.jma.go.jp/bosai/amedas/';
+const rad = {picking: false, pick: null, sim: null, F: null, frame: 0, play: null, name: '', busy: false, stations: null};
 const radSrcMk = L.layerGroup().addTo(map);
 function radFillSites(){
   $('rSrc').innerHTML = (rad.pick ? '<option value="pick">地図で選んだ場所（' + rad.pick.lat.toFixed(2) + ', ' + rad.pick.lng.toFixed(2) + '）</option>' : '') +
-    RAD_SITES.map((s, i) => '<option value="' + i + '">' + s[0] + '原子力発電所</option>').join('');
+    RAD_SITES.map((s, i) => '<option value="' + i + '"' + (i === 3 && !rad.pick ? ' selected' : '') + '>' + s[0] + '原子力発電所</option>').join('');
 }
-function radRow(h, d, s){
-  const r = document.createElement('div'); r.className = 'rw';
-  r.innerHTML = '<label><input type="number" class="rh0" min="0" max="47" step="1" value="' + h + '"> 時間後〜</label>' +
-    '<select class="rd">' + DIR16.map((n, i) => '<option value="' + i + '"' + (i === d ? ' selected' : '') + '>' + n + 'から吹く</option>').join('') + '</select>' +
-    '<label><input type="number" class="rv" min="0" max="40" step="0.5" value="' + s + '"> m/s</label><button type="button" aria-label="消す">×</button>';
-  r.querySelector('button').onclick = () => { if ($('rWind').children.length > 1) r.remove(); };
-  $('rWind').appendChild(r);
-}
-function radWinds(){
-  const w = [...$('rWind').children].map(r => ({h: +r.querySelector('.rh0').value || 0, d: +r.querySelector('.rd').value, s: +r.querySelector('.rv').value}))
-    .filter(x => isFinite(x.s) && x.s >= 0).sort((a, b) => a.h - b.h);
-  if (w.length) w[0].h = 0;
-  return w;
-}
-function radSimulate(src, winds, dur, len){
-  const steps = Math.round(len * 3600 / RAD_DT), pos = new Float32Array((steps + 1) * RAD_N * 2), rel = new Float32Array(RAD_N);
-  const sd = Math.sqrt(2 * RAD_K * RAD_DT), mLat = 111320;
-  let la = new Float64Array(RAD_N).fill(src[0]), ln = new Float64Array(RAD_N).fill(src[1]);
-  for (let i = 0; i < RAD_N; i++) rel[i] = Math.random() * dur * 3600;
-  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  for (let k = 0; k <= steps; k++){
-    const ts = k * RAD_DT, w = winds.filter(x => x.h * 3600 <= ts).pop() || winds[0];
-    const th = w.d * 22.5 * Math.PI / 180, u = -w.s * Math.sin(th), v = -w.s * Math.cos(th);  // 「北から吹く」なら南へ流れる
-    for (let i = 0; i < RAD_N; i++){
-      if (k && ts > rel[i]){
-        const dt = Math.min(RAD_DT, ts - rel[i]), s = sd * Math.sqrt(dt / RAD_DT), cl = Math.cos(la[i] * Math.PI / 180);
-        la[i] += (v * dt + gauss() * s) / mLat; ln[i] += (u * dt + gauss() * s) / (mLat * cl);
-      }
-      pos[(k * RAD_N + i) * 2] = la[i]; pos[(k * RAD_N + i) * 2 + 1] = ln[i];
-    }
+const amdName = t => new Date(t + 9 * 3600e3).toISOString().replace(/[-:T]/g, '').slice(0, 14);
+// アメダスの観測（1時間ごと＋最新）を読む
+async function radLoadObs(prog){
+  if (!rad.stations){
+    const r = await fetch(AMD + 'const/amedastable.json'); if (!r.ok) throw new Error('観測点 ' + r.status);
+    rad.stations = Object.entries(await r.json()).map(([id, s]) => ({id, name: s.kjName, lat: s.lat[0] + s.lat[1] / 60, lng: s.lon[0] + s.lon[1] / 60}));
   }
-  return {src, winds, dur, len, steps, pos, rel};
+  const lt = new Date((await (await fetch(AMD + 'data/latest_time.txt', {cache: 'no-store'})).text()).trim()).getTime();
+  if (!(lt > 0)) throw new Error('最新の時刻');
+  const h0 = Math.floor(lt / 3600e3) * 3600e3, times = [];
+  for (let h = RADS.HIST_H; h >= 0; h--) times.push(h0 - h * 3600e3);
+  if (lt > h0) times.push(lt);
+  const obs = new Array(times.length); let done = 0;
+  const one = async k => {
+    try {
+      const r = await fetch(AMD + 'data/map/' + amdName(times[k]) + '.json');
+      if (r.ok){
+        const j = await r.json(), val = new Map();
+        for (const id in j){
+          const s = j[id], o = {};
+          if (s.wind && s.windDirection && s.wind[1] === 0 && s.windDirection[1] === 0 && s.wind[0] != null && s.windDirection[0] != null){
+            const sp = s.wind[0], d = s.windDirection[0];                     // 風向：1＝北北東 … 16＝北、0＝静穏（「〜から吹く」向き）
+            if (d === 0){ o.u = 0; o.v = 0; } else { const th = d * 22.5 * Math.PI / 180; o.u = -sp * Math.sin(th); o.v = -sp * Math.cos(th); }
+          }
+          if (s.precipitation1h && s.precipitation1h[1] === 0 && s.precipitation1h[0] != null) o.rain = s.precipitation1h[0];
+          if (s.sun1h && s.sun1h[1] === 0 && s.sun1h[0] != null) o.sun = s.sun1h[0];
+          if (Object.keys(o).length) val.set(id, o);
+        }
+        obs[k] = {t: times[k], val};
+      }
+    } catch (_) {}
+    done++; prog(done, times.length);
+  };
+  for (let k = 0; k < times.length; k += 6) await Promise.all(times.slice(k, k + 6).map((_, q) => one(k + q)));
+  const ok = obs.filter(Boolean);
+  if (ok.length < times.length * .7) throw new Error('風のデータが足りません');
+  return {now: lt, obs: ok};
 }
+// 描く：濃さ（相対）を約2kmの格子で数えて色にする＋風の矢印
 function radDraw(){
   const cv = $('radCv'), s = rad.sim; if (!s){ cv.style.display = 'none'; return; }
   const sz = map.getSize(), dpr = window.devicePixelRatio || 1;
   cv.style.display = 'block';
   if (cv.width !== sz.x * dpr || cv.height !== sz.y * dpr){ cv.width = sz.x * dpr; cv.height = sz.y * dpr; }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, sz.x, sz.y);
-  g.fillStyle = 'rgba(168,85,247,.35)';
-  const k = rad.frame, ts = k * RAD_DT;
-  for (let i = 0; i < RAD_N; i++){
-    if (s.rel[i] > ts) continue;
-    const p = map.latLngToContainerPoint([s.pos[(k * RAD_N + i) * 2], s.pos[(k * RAD_N + i) * 2 + 1]]);
-    if (p.x < -5 || p.y < -5 || p.x > sz.x + 5 || p.y > sz.y + 5) continue;
-    g.beginPath(); g.arc(p.x, p.y, 2.6, 0, 6.283); g.fill();
+  const T = s.fStart + rad.frame * RADS.FRAME * 1000, o = rad.frame * s.N, C = 7;
+  const nx = Math.ceil(sz.x / C) + 2, ny = Math.ceil(sz.y / C) + 2, grid = new Float32Array(nx * ny);
+  // 1マスの広さ（km²）で割って、拡大・縮小しても同じ濃さになるようにする
+  const kmPerPx = 40075 * Math.cos(map.getCenter().lat * Math.PI / 180) / (256 * 2 ** map.getZoom()), area = (C * kmPerPx) ** 2;
+  for (let i = 0; i < s.N; i++){
+    const w = s.w[o + i]; if (!w || T - s.rel[i] > RADS.SHOW_H * 3600e3) continue;
+    const p = map.latLngToContainerPoint([s.lat[o + i], s.lng[o + i]]), gx = Math.floor(p.x / C) + 1, gy = Math.floor(p.y / C) + 1;
+    if (gx < 1 || gy < 1 || gx >= nx - 1 || gy >= ny - 1) continue;
+    // まわりのマスにも少し分ける（ぼかし）
+    grid[gy * nx + gx] += w * .4;
+    grid[gy * nx + gx - 1] += w * .15; grid[gy * nx + gx + 1] += w * .15; grid[(gy - 1) * nx + gx] += w * .15; grid[(gy + 1) * nx + gx] += w * .15;
   }
+  for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++){
+    const d = grid[j * nx + i] / area / s.ref; if (d < 1e-3) continue;
+    const lv = Math.min(1, (Math.log10(d) + 3) / 3);                     // 1/1000 〜 1 を 0〜1 に
+    g.fillStyle = 'hsla(' + (285 - lv * 45) + ',85%,' + (62 - lv * 22) + '%,' + (.18 + lv * .62).toFixed(2) + ')';
+    g.fillRect((i - 1) * C, (j - 1) * C, C, C);
+  }
+  // 風の矢印（地上の風・アメダス）
+  g.strokeStyle = 'rgba(255,255,255,.85)'; g.fillStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.4;
+  g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 2;
+  for (let y = 60; y < sz.y - 30; y += 64) for (let x = 40; x < sz.x - 20; x += 64){
+    const ll = map.containerPointToLatLng([x, y]);
+    if (Math.abs(ll.lat - s.src[0]) > RADS.HALF_LAT || Math.abs(ll.lng - s.src[1]) > RADS.HALF_LNG) continue;
+    const m = radAt(rad.F, ll.lat, ll.lng, T), sp = Math.hypot(m.u, m.v); if (sp < .3) continue;
+    const L2 = Math.min(26, 6 + sp * 2.2), ux = m.u / sp, uy = -m.v / sp, x2 = x + ux * L2, y2 = y + uy * L2;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - ux * 6 - uy * 3.5, y2 - uy * 6 + ux * 3.5); g.lineTo(x2 - ux * 6 + uy * 3.5, y2 - uy * 6 - ux * 3.5); g.fill();
+  }
+  g.shadowBlur = 0;
 }
 map.on('move zoom resize viewreset', () => { if (rad.sim) radDraw(); });
+const DIR16R = ['北', '北北東', '北東', '東北東', '東', '東南東', '南東', '南南東', '南', '南南西', '南西', '西南西', '西', '西北西', '北西', '北北西'];
 function radPanel(){
   const s = rad.sim, el = $('radPanel'); if (!s){ el.hidden = true; return; }
-  const k = rad.frame, ts = k * RAD_DT, w = s.winds.filter(x => x.h * 3600 <= ts).pop() || s.winds[0];
+  const T = s.fStart + rad.frame * RADS.FRAME * 1000, o = rad.frame * s.N;
   let far = 0;
-  for (let i = 0; i < RAD_N; i++){ if (s.rel[i] > ts) continue; const d = distKm(s.src[0], s.src[1], s.pos[(k * RAD_N + i) * 2], s.pos[(k * RAD_N + i) * 2 + 1]); if (d > far) far = d; }
-  const hh = Math.floor(ts / 3600), mm = Math.round(ts % 3600 / 60);
+  for (let i = 0; i < s.N; i++){ if (!s.w[o + i] || T - s.rel[i] > RADS.SHOW_H * 3600e3) continue; const d = radKm(s.src[0], s.src[1], s.lat[o + i], s.lng[o + i]); if (d > far) far = d; }
+  const m = radAt(rad.F, s.src[0], s.src[1], T), sp = Math.hypot(m.u, m.v), az = (Math.atan2(-m.u, -m.v) * 180 / Math.PI + 360) % 360;
+  const ago = Math.round((rad.now - T) / 60e3), d = new Date(T + 9 * 3600e3);
   if (!el.dataset.built){
     el.dataset.built = '1';
-    el.innerHTML = '<div class="rh"><b>☢ 放射性物質の流れ（学習用）</b><button class="sm" id="radPlay">▶</button><button class="sm" id="radX" aria-label="閉じる">×</button></div>' +
-      '<div><span class="rt" id="radT"></span> <span class="rs" id="radW"></span></div><input type="range" id="radR" min="0" step="1">' +
-      '<div class="rs"><span class="mk" style="background:#a855f7"></span>紫の点＝流れる向きの目安（量・線量ではない）</div>';
+    el.innerHTML = '<div class="rh"><b id="radTitle"></b><button class="sm" id="radPlay">▶</button><button class="sm" id="radX" aria-label="閉じる">×</button></div>' +
+      '<div><span class="rt" id="radT"></span> <span class="rs" id="radAgo"></span></div>' +
+      '<input type="range" id="radR" min="0" step="1"><div class="rtk"><span>24時間前</span><span>いま</span></div>' +
+      '<div class="rs" id="radW"></div>' +
+      '<div class="rlg"><span>うすい</span><i></i><span>こい（相対）</span>　<span class="ra">➜</span>風（気象庁アメダス）</div>';
     $('radX').onclick = radStop;
     $('radPlay').onclick = () => rad.play ? radPause() : radStart();
     $('radR').oninput = e => { radPause(); rad.frame = +e.target.value; radDraw(); radPanel(); };
   }
   el.hidden = false; radLegend();
-  $('radR').max = s.steps; $('radR').value = k;
-  $('radT').textContent = '出始めから ' + hh + '時間' + (mm ? mm + '分' : '') + '後';
-  $('radW').textContent = '仮の風：' + DIR16[w.d] + 'から' + w.s + 'm/s・最遠 約' + Math.round(far) + 'km';
+  $('radTitle').textContent = '☢ ' + rad.name + 'から出続けたら';
+  $('radR').max = s.nF - 1; $('radR').value = rad.frame;
+  $('radT').textContent = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+  $('radAgo').textContent = ago <= 5 ? 'いま' : ago < 60 ? ago + '分前' : Math.floor(ago / 60) + '時間' + (ago % 60 ? ago % 60 + '分' : '') + '前';
+  $('radW').textContent = 'その場所の風：' + (sp < .3 ? '静か' : DIR16R[Math.round(az / 22.5) % 16] + 'から ' + sp.toFixed(1) + 'm/s') + (m.rain >= .5 ? '・雨 ' + m.rain.toFixed(1) + 'mm' : '') + '・最も遠い所 約' + Math.round(far) + 'km';
   $('radPlay').textContent = rad.play ? '⏸' : '▶';
 }
 function radStart(){
   if (!rad.sim) return;
-  if (rad.frame >= rad.sim.steps) rad.frame = 0;
+  if (rad.frame >= rad.sim.nF - 1) rad.frame = 0;
   clearInterval(rad.play);
-  rad.play = setInterval(() => { rad.frame++; if (rad.frame >= rad.sim.steps){ rad.frame = rad.sim.steps; radPause(); } radDraw(); radPanel(); }, 120);
+  rad.play = setInterval(() => { rad.frame++; if (rad.frame >= rad.sim.nF - 1){ rad.frame = rad.sim.nF - 1; radPause(); } radDraw(); radPanel(); }, 150);
   radPanel();
 }
 function radPause(){ clearInterval(rad.play); rad.play = null; if (rad.sim) radPanel(); }
-function radStop(){ radPause(); rad.sim = null; radSrcMk.clearLayers(); radDraw(); $('radPanel').hidden = true; radLegend(); }
-// 動かしているあいだは、右下の「円の大きさ」を隠して見出しと重ならないようにする
+function radStop(){ radPause(); rad.sim = null; rad.F = null; radSrcMk.clearLayers(); radDraw(); $('radPanel').hidden = true; radLegend(); }
 function radLegend(){ const lg = document.querySelector('.size-legend'); if (lg) lg.style.visibility = rad.sim ? 'hidden' : ''; }
 function radPickEnd(){ rad.picking = false; map.getContainer().classList.remove('pinmode'); }
 function radPicked(ll){ radPickEnd(); rad.pick = {lat: ll.lat, lng: ll.wrap().lng}; radFillSites(); $('rSrc').value = 'pick'; $('radModal').hidden = false; }
 $('radMapBtn').onclick = () => $('radBtn').onclick();
-$('radBtn').onclick = () => { if (!$('rWind').children.length){ radFillSites(); radRow(0, 12, 4); } $('rErr').textContent = ''; $('radModal').hidden = false; };
+$('radBtn').onclick = () => { if (!$('rSrc').options.length) radFillSites(); $('rErr').textContent = ''; $('radModal').hidden = false; };
 $('radClose').onclick = () => { $('radModal').hidden = true; };
 $('radModal').addEventListener('click', e => { if (e.target.id === 'radModal') $('radModal').hidden = true; });
-$('rAdd').onclick = () => { const w = radWinds(), last = w[w.length - 1] || {h: 0, d: 12, s: 4}; radRow(Math.min(47, last.h + 6), last.d, last.s); };
 $('rPick').onclick = () => { $('radModal').hidden = true; if (typeof setPinMode === 'function') setPinMode(false); rad.picking = true; map.getContainer().classList.add('pinmode'); };
 $('rStop').onclick = () => { radStop(); $('radModal').hidden = true; };
-$('rGo').onclick = () => {
+$('rGo').onclick = async () => {
+  if (rad.busy) return;
   const v = $('rSrc').value, src = v === 'pick' && rad.pick ? [rad.pick.lat, rad.pick.lng] : RAD_SITES[+v] ? [RAD_SITES[+v][1], RAD_SITES[+v][2]] : null;
-  const winds = radWinds();
-  if (!src){ $('rErr').textContent = '出る場所を選んでください'; return; }
-  if (!winds.length){ $('rErr').textContent = '風を入れてください'; return; }
-  radStop();
-  rad.sim = radSimulate(src, winds, +$('rDur').value, +$('rLen').value); rad.frame = 0;
-  L.marker(src, {icon: L.divIcon({className: '', html: '<div class="radsrc">☢</div>', iconSize: [22, 22], iconAnchor: [11, 11]}), interactive: false, zIndexOffset: 3000}).addTo(radSrcMk);
-  $('radModal').hidden = true;
-  if (tab !== 'live') switchTab('live');
-  // 全部の時間で粒が通る範囲が入るように地図を合わせる（下の見出しの分だけ余白）
-  const s = rad.sim;
-  const pts = [src];
-  for (let k = 0; k <= s.steps; k += 6) for (let i = 0; i < RAD_N; i += 15) if (s.rel[i] <= k * RAD_DT) pts.push([s.pos[(k * RAD_N + i) * 2], s.pos[(k * RAD_N + i) * 2 + 1]]);
-  map.fitBounds(L.latLngBounds(pts), {paddingTopLeft: [20, 60], paddingBottomRight: [20, 150], maxZoom: 9});
-  radDraw(); radStart();
+  if (!src){ $('rErr').textContent = '場所を選んでください'; return; }
+  rad.busy = true; $('rGo').disabled = true;
+  try {
+    const d = await radLoadObs((a, b) => { $('rErr').textContent = '気象庁の風を読んでいます… ' + a + '/' + b; });
+    $('rErr').textContent = '計算しています…';
+    await new Promise(r => setTimeout(r, 30));
+    radStop();
+    rad.name = v === 'pick' ? '選んだ場所' : RAD_SITES[+v][0] + '原発';
+    rad.now = d.now;
+    rad.F = radField(src, rad.stations, d.obs);
+    const s = radRun(rad.F);
+    // 濃さのものさし：いまの時点の、約2km四方でいちばん濃い所
+    const cnt = new Map(), o = (s.nF - 1) * s.N;
+    for (let i = 0; i < s.N; i++){ if (!s.w[o + i] || d.now - s.rel[i] > RADS.SHOW_H * 3600e3) continue; const k = Math.round(s.lat[o + i] * 55) + ':' + Math.round(s.lng[o + i] * 45); cnt.set(k, (cnt.get(k) || 0) + s.w[o + i]); }
+    s.ref = Math.max(1, ...cnt.values()) / 4;
+    rad.sim = s; rad.frame = s.nF - 1;
+    L.marker(src, {icon: L.divIcon({className: '', html: '<div class="radsrc">☢</div>', iconSize: [22, 22], iconAnchor: [11, 11]}), interactive: false, zIndexOffset: 3000}).addTo(radSrcMk);
+    $('radModal').hidden = true; $('rErr').textContent = '';
+    if (tab !== 'live') switchTab('live');
+    // いまの流れ全体が入るように地図を合わせる
+    const pts = [src];
+    for (let i = 0; i < s.N; i += 4) if (s.w[o + i] && d.now - s.rel[i] <= RADS.SHOW_H * 3600e3) pts.push([s.lat[o + i], s.lng[o + i]]);
+    map.fitBounds(L.latLngBounds(pts), {paddingTopLeft: [20, 60], paddingBottomRight: [20, 170], maxZoom: 9});
+    radDraw(); radPanel();
+  } catch (e) {
+    $('rErr').textContent = '読み込めませんでした（' + (e.message || e) + '）';
+  } finally { rad.busy = false; $('rGo').disabled = false; }
 };
 </script>
 </body>
