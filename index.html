@@ -7,7 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<meta name="app-ver" content="2026-12-10-1">
+<meta name="app-ver" content="2026-12-15-1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -472,6 +472,8 @@ header h1{font-size:17px;letter-spacing:.02em}
 #pinBtn.on{background:#ffb020;color:#1a1000;border:0;animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{box-shadow:0 0 0 6px rgba(255,176,32,.35),0 6px 16px rgba(10,17,25,.25)}}
 .map-act.del{color:#c8102e}
+.map-act.rad{height:36px;padding:0 12px 0 9px;font-size:13px;gap:5px;color:#6b21a8}
+.map-act.rad .radi{font-size:17px;color:#a855f7}
 .map-act.loc .ic{color:#6b7a89}
 .map-act.loc.on{background:#fff;color:#0d6b40}
 .map-act.loc.on .ic{color:#1e88ff}
@@ -609,6 +611,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
   <button id="pinBtn" class="map-act pin"><svg class="ic"><use href="#i-pin"/></svg><span>場所を選んで避難</span></button>
   <button id="pinDelBtn" class="map-act del" hidden aria-label="ピンを消す"><svg class="ic"><use href="#i-x"/></svg><span>ピンを消す</span></button>
   <button id="locBtn" class="map-act loc"><svg class="ic"><use href="#i-loc"/></svg><span>現在地</span></button>
+  <button id="radMapBtn" class="map-act rad"><span class="radi">☢</span><span>放射性物質</span></button>
   <button id="backBtn" class="map-act back" disabled aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg><span>戻る</span></button>
   <button id="sndBtn" class="hbtn"><svg class="ic"><use href="#i-bell"/></svg><span>通知</span></button>
   <div class="menuwrap">
@@ -994,6 +997,8 @@ const ActCtl = L.Control.extend({onAdd(){
   return d;
 }});
 // 後に入れたものほど上に来る：右上は「ピンを立てる・消す」の下に「現在位置」
+// 「放射性物質の流れ」は左上の拡大・縮小ボタンの下
+new ActCtl({position: 'topleft', btn: ['radMapBtn']}).addTo(map);
 for (const [pos, btn] of [['topright', ['locBtn']], ['topright', ['myHinanBtn', 'pinBtn', 'pinDelBtn']], ['topleft', ['backBtn']]]){
   const c = new ActCtl({position: pos, btn}).addTo(map), corner = map._controlCorners[pos];
   corner.insertBefore(c.getContainer(), corner.firstChild);
@@ -5100,6 +5105,7 @@ function radStop(){ radPause(); rad.sim = null; radSrcMk.clearLayers(); radDraw(
 function radLegend(){ const lg = document.querySelector('.size-legend'); if (lg) lg.style.visibility = rad.sim ? 'hidden' : ''; }
 function radPickEnd(){ rad.picking = false; map.getContainer().classList.remove('pinmode'); }
 function radPicked(ll){ radPickEnd(); rad.pick = {lat: ll.lat, lng: ll.wrap().lng}; radFillSites(); $('rSrc').value = 'pick'; $('radModal').hidden = false; }
+$('radMapBtn').onclick = () => $('radBtn').onclick();
 $('radBtn').onclick = () => { if (!$('rWind').children.length){ radFillSites(); radRow(0, 12, 4); } $('rErr').textContent = ''; $('radModal').hidden = false; };
 $('radClose').onclick = () => { $('radModal').hidden = true; };
 $('radModal').addEventListener('click', e => { if (e.target.id === 'radModal') $('radModal').hidden = true; });
