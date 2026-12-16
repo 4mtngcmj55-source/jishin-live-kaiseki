@@ -7,7 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<meta name="app-ver" content="2026-12-16-2">
+<meta name="app-ver" content="2026-12-16-3">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -494,6 +494,27 @@ header h1{font-size:17px;letter-spacing:.02em}
 .camlinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 .camlinks a{display:block;padding:10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13px}
 .camlinks a small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+#camModal .chips button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+#camMap{height:34vh;min-height:200px;border-radius:8px;margin:2px 0 4px;border:1px solid var(--line)}
+.camsec small{font-weight:400;font-size:11px}
+.cg{display:inline-block;font-size:10px;color:#fff;border-radius:4px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
+.camt .cplay{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;font-size:10px;padding:1px 5px}
+.camt .ctm{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;font-size:10px;padding:1px 5px}
+#camBig .cbx{width:100%;max-width:900px;aspect-ratio:16/9}
+#camBig iframe{width:100%;height:100%;border:0;border-radius:6px}
+#camBig .cbclose{margin-top:12px;padding:8px 22px;border-radius:999px}
+#camPop{position:fixed;top:calc(60px + env(safe-area-inset-top));right:8px;z-index:1500;width:min(250px,58vw);background:rgba(11,17,24,.96);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.5);color:#fff;font-size:12px;overflow:hidden}
+#camPop[hidden]{display:none}
+#camPop .cpt{display:flex;align-items:center;padding:5px 4px 5px 8px;font-weight:700;font-size:12px;white-space:nowrap}
+#camPop .cpt small{font-weight:400;font-size:10px;color:#ffb35c}
+#camPop .cpx{margin-left:auto;width:28px;height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1}
+#camPop .cpm{position:relative;aspect-ratio:16/9;background:#000}
+#camPop .cpm iframe,#camPop .cpm img{width:100%;height:100%;border:0;object-fit:cover;display:block}
+#camPop .cpm .cn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px}
+#camPop .cpl{padding:5px 8px;line-height:1.4}
+#camPop .cpn{display:flex;gap:4px;align-items:center;padding:0 6px 6px}
+#camPop .cpn button{padding:4px 9px;font-size:12px;border-radius:6px}
+#camPop .cpn span{flex:1;text-align:center;color:#bbb}
 #camBig{position:fixed;inset:0;z-index:4100;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #camBig[hidden]{display:none}
 #camBig img{max-width:100%;max-height:70vh;border-radius:6px}
@@ -740,6 +761,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>強震モニタ（防災科学技術研究所）は、利用条件に従い、公式サイトへのリンクだけにしています。</li>
     <li>「もし放射性物質が出たら」の風・雨・日照：出典：気象庁ホームページ（<a href="https://www.jma.go.jp/bosai/map.html#contents=amedas" target="_blank" rel="noopener">アメダス</a>）の観測値を使い、このアプリの作成者が流れを計算しています（気象庁の発表ではありません）。これから先の風・雨・日射は、<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0）経由の気象庁の数値予報モデル（MSM・GSM）の格子点の値です。広がりは Briggs（1973）のσy、大気の安定度は Pasquill・Turner の分類、高さの補正は米国環境保護庁（EPA）のべき指数によります。</li>
     <li>ライブカメラ（火山）：出典：気象庁ホームページ（<a href="https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php" target="_blank" rel="noopener">監視カメラ画像</a>）。原発・河川などのカメラは、各公式ページへのリンクです。</li>
+    <li>ライブカメラ（街・海・川）：各配信者がYouTubeで公開し、埋め込みを許可しているライブ配信を、YouTubeの公式埋め込みプレーヤー（youtube-nocookie.com）で表示しています。映像の権利は各配信者にあります（配信者名は各カメラに表示）。カメラの場所・市町村：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>の住所検索・逆ジオコーダ、気象庁の区域名・火山の位置をもとに作成。</li>
     <li>地質図：産総研地質調査総合センター，<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">20万分の1日本シームレス地質図V2</a>。</li>
     <li>自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>）。</li>
     <li>現在位置の市区町村：国土地理院の住所検索（逆ジオコーダー <code>mreversegeocoder.gsi.go.jp</code>）と、地理院地図の市区町村コード一覧（<code>maps.gsi.go.jp/js/muni.js</code>）を使っています。</li>
@@ -865,9 +887,16 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <div id="camModal" hidden role="dialog" aria-label="ライブカメラ">
   <div class="ch"><b>📷 ライブカメラ</b><button id="camClose" class="mx" aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="chips" id="camChips"></div>
-  <div id="camBody"></div>
+  <div id="camBody">
+    <div id="camMap"></div>
+    <div class="camsec"><span id="camCount"></span><small>　地図を動かすと一覧も変わります。点をタップで見る</small></div>
+    <div class="camg" id="camGrid"></div>
+    <div class="camsec">ほかのカメラ（公式のページで見る）</div><div class="camlinks" id="camLinks"></div>
+    <div class="camsec" style="font-weight:400;font-size:11px">街・海・川：各配信者がYouTubeで公開し、埋め込みを許可しているライブ映像（YouTubeの公式プレーヤーで表示）。火山：出典：気象庁ホームページ（監視カメラ画像）。市町村名は国土地理院の住所検索・逆ジオコーディングと気象庁の区域名から求めたもの（「付近」は火山の山頂付近の位置から求めたもの）</div>
+  </div>
 </div>
 <div id="camBig" hidden></div>
+<div id="camPop" hidden></div>
 <!-- 位置情報を許可してください（許可がないとき・取れないときに出す） -->
 <div id="permModal" class="modal" hidden><div class="modal-box" role="dialog" aria-label="位置情報の許可">
   <h2>位置情報を許可してください</h2>
@@ -2133,6 +2162,7 @@ function handleEEW(o){
   eewState.set(o.eventId, st);
   const pre = o.test ? '【テスト】' : '';
   if (o.lat != null){
+    camAuto(o.lat, o.lng, 'eew-' + o.eventId, o.test); // 震源の近くのカメラを右上に
     startWave({id, kind:'eew', lat:o.lat, lng:o.lng, depth:o.depth || 0, noDepth:o.depth == null, assumption:!!o.assumption, test:!!o.test, mag:o.mag, origin:o.origin.getTime(),
       title: pre + '緊急地震速報（' + (o.warn ? '警報' : '予報') + '）第' + o.serial + '報' + (o.final ? '（最終）' : ''),
       sub: (o.name || '震源不明') + '・' + magLabel(o.mag) + '・深さ ' + depthLabel(o.depth) + (o.maxInt ? '・予想最大震度' + o.maxInt : '') + (o.assumption ? '（仮定震源）' : '')});
@@ -2214,7 +2244,7 @@ function onLive551(res){
     if (!map.hasLayer(pointLayer)) pointLayer.addTo(map);
     renderAll(true);
     // 震源が決まったら、観測された震度がS波とともに広がる様子を自動で再生（等速）
-    if (r.lat != null && r.time && Date.now() - r.time.getTime() < 30*60e3) startReplay(r, 1);
+    if (r.lat != null && r.time && Date.now() - r.time.getTime() < 30*60e3){ startReplay(r, 1); camAuto(r.lat, r.lng, r.key, r.test); }
     if (res.isNew) flashTitle('【地震】震度' + scaleLabel(r.maxScale) + ' ' + displayName(r));
   } else if (r.key === selectedKey) renderAll(false);
   else { renderMarkers(); renderList(); renderStats(); }
@@ -5376,75 +5406,163 @@ $('rGo').onclick = async () => {
 /* ================= ライブカメラ ================= */
 // 気象庁の火山監視カメラ（2分ごとの静止画）を一覧で見る。気象庁ホームページのコンテンツは「公共データ利用規約（第1.0版）」で、出典を書けば使える。
 // 画像のファイル名は撮った時刻（日本時間）。最新の画像の名前は分からないので、新しい時刻から順に探す（無い画像は 10×10 の小さな画像が返る）。
+// 街・海・川は、配信者が埋め込みを許可しているYouTubeのライブ配信だけを、YouTubeの公式プレーヤーで表示する。
 // 東京電力の原発のカメラ・国の河川カメラなどは、利用の条件があるため、公式のページへのリンクにする。
-const CAMS = [["10401","アトサヌプリ 北東山麓","104_82002710","00"],["10402","アトサヌプリ 硫黄山駐車場北","104_82002774","00"],["10403","アトサヌプリ 屈斜路湖南","104_82003070","00"],["10501","雌阿寒岳 上徹別","105_820027D8","00"],["10502","雌阿寒岳 阿寒富士北","105_820028A0","00"],["10701","大雪山 忠別湖東","107_82002904","00"],["10702","大雪山 旭岳姿見２","107_82002968","01"],["10801","十勝岳 白金模範牧場","108_820029CC","00"],["10802","十勝岳 避難小屋南東","108_82002AF8","00"],["10803","十勝岳 西山麓","108_820030D4","00"],["10901","樽前山 別々川","109_82002B5C","00"],["11101","倶多楽 ４１４ｍ山","111_82002C88","00"],["11102","倶多楽 地獄谷","111_82002CEC","00"],["11201","有珠山 東湖畔","112_82002D50","00"],["11202","有珠山 月浦","112_82002DB4","00"],["11301","北海道駒ヶ岳 鹿部公園南東","113_82002E18","00"],["11401","恵山 高岱","114_82002FA8","00"],["11402","恵山 火口原","114_8200300C","05"],["20201","岩木山 百沢東","202_82004E20","01"],["20301","八甲田山 大川原","203_82004E84","01"],["20302","八甲田山 地獄沼","203_82004EE8","01"],["20401","十和田 銀山","204_82004F4C","01"],["20501","秋田焼山 栂森","205_82005014","00"],["20701","岩手山 柏台","207_82005078","01"],["20702","岩手山 黒倉山","207_820050DC","00"],["20901","鳥海山 上郷２","209_820057E4","01"],["21001","栗駒山 大柳","210_820052D0","01"],["21002","栗駒山 展望岩頭","210_82005334","00"],["21201","蔵王山 遠刈田温泉","212_82005398","01"],["21204","蔵王山 刈田岳２","212_82005910","00"],["21301","吾妻山 上野寺","213_82005528","01"],["21401","安達太良山 若宮","214_82005654","01"],["21402","安達太良山 鉄山","214_820056B8","00"],["21501","磐梯山 剣ケ峯","215_8200571C","01"],["21502","磐梯山 櫛ヶ峰","215_82005780","00"],["30101","那須岳 湯本２","301_82007530","01"],["30102","那須岳 日の出平北","301_82007594","00"],["30201","日光白根山 歌ヶ浜","302_820075F8","00"],["30202","日光白根山 上小川","302_82008A48","01"],["30501","草津白根山 奥山田","305_820076C0","00"],["30502","草津白根山 逢ノ峰山頂","305_8200765C","00"],["30504","草津白根山 草津","305_82008AAC","01"],["30601","浅間山 鬼押","306_820078B4","00"],["30602","浅間山 追分","306_82007850","00"],["30701","新潟焼山 宇棚","307_82007B70","00"],["30901","弥陀ヶ原 芦峅","309_820089E4","00"],["31001","焼岳 中尾峠","310_82007DC8","00"],["31101","乗鞍岳 乗鞍高原","311_82007E2C","01"],["31201","御嶽山 三岳黒沢","312_82007E90","00"],["31202","御嶽山 奥の院","312_82007FBC","00"],["31301","白山 白峰","313_82008020","00"],["31401","富士山 萩原","314_82008084","00"],["31501","箱根山 宮城野","315_820081B0","01"],["31504","箱根山 箱根峠","315_82008B10","01"],["31601","伊豆東部火山群 大原","316_820082DC","00"],["31602","伊豆東部火山群 大崎","316_82008340","01"],["31701","伊豆大島 北西外輪","317_820083A4","00"],["31702","伊豆大島 中央火孔北","317_82008408","00"],["31801","新島 式根","318_820084D0","00"],["31901","神津島 前浜南東","319_82008534","00"],["32001","三宅島 坪田","320_82008598","00"],["32002","三宅島 神着","320_82008660","00"],["32003","三宅島 山頂火口北西","320_820086C4","05"],["32101","八丈島 楊梅ヶ原","321_8200878C","01"],["32201","青ヶ島 手取山","322_820087F0","00"],["51301","鶴見岳・伽藍岳 塚原無田","513_8200D28C","01"],["50201","九重山 上野","502_8200C350","01"],["50202","九重山 星生山北尾根","502_8200C3B4","00"],["50203","九重山 飯田大原","502_8200D2F0","01"],["50301","阿蘇山 草千里","503_8200C418","01"],["50302","阿蘇山 車帰","503_8200D354","01"],["50303","阿蘇山 南阿蘇村２","503_8200D5AC","01"],["50401","雲仙岳 野岳","504_8200C544","01"],["50402","雲仙岳 垂木台地","504_8200D7A0","00"],["50501","霧島山 猪子石（新燃岳）","505_8200C60C","01"],["50502","霧島山 猪子石（御鉢）","505_8200C670","01"],["50507","霧島山 御鉢火口南縁","505_8200C6D4","01"],["50508","霧島山 高原西麓","505_8200C800","01"],["50504","霧島山 韓国岳","505_8200C8C8","01"],["50505","霧島山 えびの高原","505_8200C738","01"],["50506","霧島山 硫黄山南","505_8200C92C","05"],["50601","桜島 牛根","506_8200C990","01"],["50602","桜島 中央港新町","506_8200C9F4","01"],["50801","薩摩硫黄島 岩ノ上","508_8200CCB0","01"],["50901","口永良部島 本村西","509_8200CD78","01"],["50902","口永良部島 屋久島吉田","509_8200D1C4","01"],["51001","中之島 寄木","510_8200D6D8","01"],["51002","中之島 御岳山頂","510_8200D73C","01"],["51101","諏訪之瀬島 寄木","511_8200CF08","01"],["51102","諏訪之瀬島 キャンプ場","511_8200CF6C","01"]];
+// ===== ライブカメラ =====
+// 火山：気象庁の監視カメラ画像（2分ごとの静止画）。[番号, 名前, フォルダ, よく使う秒, 緯度, 経度, 県, 市町村, 場所が正確か(1)/山頂付近(0)]
+const CAMS = [["10401","アトサヌプリ 北東山麓","104_82002710","00",43.61,144.439,"北海道","弟子屈町",0],["10402","アトサヌプリ 硫黄山駐車場北","104_82002774","00",43.61,144.439,"北海道","弟子屈町",0],["10403","アトサヌプリ 屈斜路湖南","104_82003070","00",43.5712,144.3089,"北海道","弟子屈町",1],["10501","雌阿寒岳 上徹別","105_820027D8","00",43.386,144.009,"北海道","釧路市",0],["10502","雌阿寒岳 阿寒富士北","105_820028A0","00",43.386,144.009,"北海道","釧路市",0],["10701","大雪山 忠別湖東","107_82002904","00",43.6242,142.6693,"北海道","美瑛町",1],["10702","大雪山 旭岳姿見２","107_82002968","01",43.664,142.854,"北海道","東川町",0],["10801","十勝岳 白金模範牧場","108_820029CC","00",43.4728,142.6438,"北海道","美瑛町",1],["10802","十勝岳 避難小屋南東","108_82002AF8","00",43.418,142.686,"北海道","上富良野町",0],["10803","十勝岳 西山麓","108_820030D4","00",43.418,142.686,"北海道","上富良野町",0],["10901","樽前山 別々川","109_82002B5C","00",42.5771,141.4244,"北海道","苫小牧市",1],["11101","倶多楽 ４１４ｍ山","111_82002C88","00",42.505,141.144,"北海道","登別市",0],["11102","倶多楽 地獄谷","111_82002CEC","00",42.4938,141.1426,"北海道","登別市",1],["11201","有珠山 東湖畔","112_82002D50","00",42.5828,140.9115,"北海道","壮瞥町",1],["11202","有珠山 月浦","112_82002DB4","00",42.5962,140.7875,"北海道","洞爺湖町",1],["11301","北海道駒ヶ岳 鹿部公園南東","113_82002E18","00",42.0266,140.8317,"北海道","鹿部町",1],["11401","恵山 高岱","114_82002FA8","00",41.7994,141.1084,"北海道","函館市",1],["11402","恵山 火口原","114_8200300C","05",41.805,141.166,"北海道","函館市",0],["20201","岩木山 百沢東","202_82004E20","01",40.6239,140.3313,"青森県","弘前市",1],["20301","八甲田山 大川原","203_82004E84","01",40.6382,140.7808,"青森県","黒石市",1],["20302","八甲田山 地獄沼","203_82004EE8","01",40.6474,140.8545,"青森県","青森市",1],["20401","十和田 銀山","204_82004F4C","01",40.4716,140.8323,"秋田県","小坂町",1],["20501","秋田焼山 栂森","205_82005014","00",39.965,140.7711,"秋田県","鹿角市",1],["20701","岩手山 柏台","207_82005078","01",39.9206,140.9788,"岩手県","八幡平市",1],["20702","岩手山 黒倉山","207_820050DC","00",39.8518,140.967,"岩手県","八幡平市",1],["20901","鳥海山 上郷２","209_820057E4","01",39.099,140.049,"山形県","遊佐町",0],["21001","栗駒山 大柳","210_820052D0","01",39.087,140.7186,"秋田県","東成瀬村",1],["21002","栗駒山 展望岩頭","210_82005334","00",38.961,140.788,"岩手県","一関市",0],["21201","蔵王山 遠刈田温泉","212_82005398","01",38.1132,140.5378,"宮城県","白石市",1],["21204","蔵王山 刈田岳２","212_82005910","00",38.144,140.44,"山形県","山形市",0],["21301","吾妻山 上野寺","213_82005528","01",37.76,140.4058,"福島県","福島市",1],["21401","安達太良山 若宮","214_82005654","01",37.5932,140.4275,"福島県","二本松市",1],["21402","安達太良山 鉄山","214_820056B8","00",37.6324,140.2831,"福島県","猪苗代町",1],["21501","磐梯山 剣ケ峯","215_8200571C","01",37.601,140.072,"福島県","磐梯町",0],["21502","磐梯山 櫛ヶ峰","215_82005780","00",37.6016,140.0958,"福島県","猪苗代町",1],["30101","那須岳 湯本２","301_82007530","01",37.125,139.963,"栃木県","那須町",0],["30102","那須岳 日の出平北","301_82007594","00",37.125,139.963,"栃木県","那須町",0],["30201","日光白根山 歌ヶ浜","302_820075F8","00",36.7325,139.4923,"栃木県","日光市",1],["30202","日光白根山 上小川","302_82008A48","01",36.799,139.376,"群馬県","片品村",0],["30501","草津白根山 奥山田","305_820076C0","00",36.678,138.4358,"長野県","高山村",1],["30502","草津白根山 逢ノ峰山頂","305_8200765C","00",36.644,138.528,"群馬県","草津町",0],["30504","草津白根山 草津","305_82008AAC","01",36.6206,138.5961,"群馬県","草津町",1],["30601","浅間山 鬼押","306_820078B4","00",36.4403,138.5254,"群馬県","嬬恋村",1],["30602","浅間山 追分","306_82007850","00",36.3379,138.5425,"長野県","軽井沢町",1],["30701","新潟焼山 宇棚","307_82007B70","00",36.921,138.036,"新潟県","妙高市",0],["30901","弥陀ヶ原 芦峅","309_820089E4","00",36.5837,137.5819,"富山県","立山町",1],["31001","焼岳 中尾峠","310_82007DC8","00",36.227,137.587,"長野県","松本市",0],["31101","乗鞍岳 乗鞍高原","311_82007E2C","01",36.1153,137.6201,"長野県","松本市",1],["31201","御嶽山 三岳黒沢","312_82007E90","00",35.8552,137.6063,"長野県","木曽町",1],["31202","御嶽山 奥の院","312_82007FBC","00",35.893,137.48,"長野県","王滝村",0],["31301","白山 白峰","313_82008020","00",36.1318,136.6869,"石川県","白山市",1],["31401","富士山 萩原","314_82008084","00",35.3095,138.9321,"静岡県","御殿場市",1],["31501","箱根山 宮城野","315_820081B0","01",35.2638,139.0486,"神奈川県","箱根町",1],["31504","箱根山 箱根峠","315_82008B10","01",35.2324,139.1069,"神奈川県","箱根町",1],["31601","伊豆東部火山群 大原","316_820082DC","00",34.903,139.095,"静岡県","伊東市",0],["31602","伊豆東部火山群 大崎","316_82008340","01",34.903,139.095,"静岡県","伊東市",0],["31701","伊豆大島 北西外輪","317_820083A4","00",34.724,139.394,"東京都","大島町",0],["31702","伊豆大島 中央火孔北","317_82008408","00",34.724,139.394,"東京都","大島町",0],["31801","新島 式根","318_820084D0","00",34.3264,139.2116,"東京都","新島村",1],["31901","神津島 前浜南東","319_82008534","00",34.219,139.153,"東京都","神津島村",0],["32001","三宅島 坪田","320_82008598","00",34.0703,139.5453,"東京都","三宅村",1],["32002","三宅島 神着","320_82008660","00",34.1083,139.5408,"東京都","三宅村",1],["32003","三宅島 山頂火口北西","320_820086C4","05",34.094,139.526,"東京都","三宅村",0],["32101","八丈島 楊梅ヶ原","321_8200878C","01",33.1049,139.7869,"東京都","八丈町",1],["32201","青ヶ島 手取山","322_820087F0","00",32.458,139.759,"東京都","青ヶ島村",0],["51301","鶴見岳・伽藍岳 塚原無田","513_8200D28C","01",33.287,131.43,"大分県","別府市",0],["50201","九重山 上野","502_8200C350","01",33.086,131.249,"大分県","竹田市",0],["50202","九重山 星生山北尾根","502_8200C3B4","00",33.086,131.249,"大分県","竹田市",0],["50203","九重山 飯田大原","502_8200D2F0","01",33.086,131.249,"大分県","竹田市",0],["50301","阿蘇山 草千里","503_8200C418","01",32.8822,131.0535,"熊本県","南阿蘇村",1],["50302","阿蘇山 車帰","503_8200D354","01",32.9223,130.9704,"熊本県","阿蘇市",1],["50303","阿蘇山 南阿蘇村２","503_8200D5AC","01",32.8451,131.0178,"熊本県","南阿蘇村",1],["50401","雲仙岳 野岳","504_8200C544","01",32.761,130.299,"長崎県","島原市",0],["50402","雲仙岳 垂木台地","504_8200D7A0","00",32.7663,130.3239,"長崎県","島原市",1],["50501","霧島山 猪子石（新燃岳）","505_8200C60C","01",31.934,130.862,"宮崎県","小林市",0],["50502","霧島山 猪子石（御鉢）","505_8200C670","01",31.934,130.862,"宮崎県","小林市",0],["50507","霧島山 御鉢火口南縁","505_8200C6D4","01",31.934,130.862,"宮崎県","小林市",0],["50508","霧島山 高原西麓","505_8200C800","01",31.934,130.862,"宮崎県","小林市",0],["50504","霧島山 韓国岳","505_8200C8C8","01",31.9342,130.8616,"宮崎県","小林市",1],["50505","霧島山 えびの高原","505_8200C738","01",32.0456,130.8111,"宮崎県","えびの市",1],["50506","霧島山 硫黄山南","505_8200C92C","05",31.934,130.862,"宮崎県","小林市",0],["50601","桜島 牛根","506_8200C990","01",31.5687,130.8173,"鹿児島県","鹿屋市",1],["50602","桜島 中央港新町","506_8200C9F4","01",31.5371,130.5522,"鹿児島県","鹿児島市",1],["50801","薩摩硫黄島 岩ノ上","508_8200CCB0","01",30.793,130.305,"鹿児島県","三島村",0],["50901","口永良部島 本村西","509_8200CD78","01",30.443,130.217,"鹿児島県","屋久島町",0],["50902","口永良部島 屋久島吉田","509_8200D1C4","01",30.443,130.217,"鹿児島県","屋久島町",0],["51001","中之島 寄木","510_8200D6D8","01",29.8302,129.8565,"鹿児島県","十島村",1],["51002","中之島 御岳山頂","510_8200D73C","01",29.859,129.857,"鹿児島県","十島村",0],["51101","諏訪之瀬島 寄木","511_8200CF08","01",29.638,129.714,"鹿児島県","十島村",0],["51102","諏訪之瀬島 キャンプ場","511_8200CF6C","01",29.638,129.714,"鹿児島県","十島村",0]];
+// 街・海・川：YouTubeで公開され、埋め込みが許可されているライブ配信。[動画ID, 名前, 県, 市町村, 緯度, 経度, 配信者, 種類]
+const CAMS_YT = [["fC0SvFclg3U","中部国際空港セントレア 国際線","愛知県","常滑市",34.8583,136.815,"中京テレビNEWS","city"],["6cFjH2f0ZHg","内海海岸 （南知多町）","愛知県","南知多町",34.7471,136.8541,"南知多町観光協会","sea"],["TJsy_Z7wgPs","久屋大通公園 （中部電力 MIRAI TOWER）","愛知県","名古屋市中区",35.1721,136.9083,"トリニティーライブ","city"],["822Uf8VdxsA","ささしまライブ","愛知県","名古屋市中村区",35.165,136.8887,"[公式]スターキャット","city"],["C3yW6ecbclA","師崎港","愛知県","南知多町",34.6977,136.9725,"南知多町観光協会","sea"],["gfz2-fSadKQ","名古屋駅 （東海道新幹線・JR各線）","愛知県","名古屋市中村区",35.1706,136.8816,"中京テレビNEWS","city"],["gtJywT5srns","名古屋高速 新洲崎JCT","愛知県","名古屋市中川区",35.156,136.885,"[公式]スターキャット","city"],["QuoO5rTHaRA","蒲郡クラシックホテル 竹島・三河湾","愛知県","蒲郡市",34.8125,137.2405,"蒲郡クラシックホテル【公式】","sea"],["V4sgelp4rZk","ABS お天気カメラ 秋田駅前","秋田県","秋田市",39.7173,140.1201,"ABS秋田放送","city"],["NqMCWu_4QLY","角館武家屋敷通り","秋田県","仙北市",39.5983,140.5636,"秋田県仙北市","city"],["sSt19_O8Xyg","青森駅前","青森県","青森市",40.8289,140.7336,"ABA青森朝日放送","city"],["THryehCFhUU","かりゆしビーチ （沖縄・名護市喜瀬）","沖縄県","名護市",26.524,127.945,"Kariyushi Hotels","sea"],["kuXzu7p5AUE","九十九里浜・飯岡漁港 （刑部岬 カントリーハウス海辺里）","千葉県","旭市",35.6925,140.7388,"バクノビジョン","sea"],["47xoP12hJxs","一松海岸 （長生村）","千葉県","長生村",35.3909,140.374,"千葉県長生村","sea"],["ZsoV_eLAngM","松山城","愛媛県","松山市",33.8457,132.7657,"【公式】南海放送NEWS（チャン４）","city"],["9eFB6hE72Ro","八幡浜港フェリーターミナル","愛媛県","八幡浜市",33.4594,132.4188,"八幡浜市役所","sea"],["OV0JEv6C2QQ","しまなみ海道・来島海峡大橋","愛媛県","今治市",34.1097,132.9944,"テレビ愛媛【公式】","sea"],["CIjhFpsN-3k","三国サンセットビーチ","福井県","坂井市",36.2181,136.15,"福井ケーブルテレビ","sea"],["acLJEotPVJc","FBC情報カメラ（小浜市）","福井県","小浜市",35.4959,135.7455,"FBC 福井放送公式チャンネル","city"],["tHMEnSTnFd4","FBC情報カメラ（福井駅ほか）","福井県","福井市",36.0619,136.2237,"FBC 福井放送公式チャンネル","city"],["k3lKNrqtSyE","足羽川 木田橋","福井県","福井市",36.0482,136.2234,"福井ケーブルテレビ","river"],["cG_-7ItG0Mk","北前船主の館 右近家","福井県","南越前町",35.8281,136.0796,"福井ケーブルテレビ","sea"],["Lo1mf9sTVjg","波津海岸 （岡垣町）","福岡県","岡垣町",33.8875,130.544,"岡垣町観光協会のまいにち","sea"],["EkH8SihBx9E","テレQ 博多港","福岡県","福岡市早良区",33.5907,130.3568,"テレQ7ch","sea"],["J4gl5Rgyquk","郡山・福島・会津・小名浜","福島県","郡山市",37.3999,140.3835,"福島中央テレビNEWS","city"],["Pc2IQEMr4wg","付知峡 不動公園","岐阜県","中津川市",35.6645,137.4396,"Visit Nakatsugawa【中津川市観光情報】","city"],["fbY0VRfHsS8","飛騨高山 陣屋前","岐阜県","高山市",36.1386,137.2576,"飛騨・高山観光コンベンション協会","city"],["rRJo8uVlAGo","飛騨高山 中橋","岐阜県","高山市",36.14,137.2592,"飛騨・高山観光コンベンション協会","city"],["Yquw9eRQfTo","忠海港 （うさぎの島への玄関口）","広島県","竹原市",34.3356,132.9903,"The Gateway to Rabbit Island | Tadanômi Port","sea"],["g3P6ooY6igk","JR広島駅","広島県","広島市南区",34.3971,132.4753,"【公式】広島ホームテレビ","city"],["ju3n3bvYlRw","尾道 千光寺山ロープウェイ 4K","広島県","尾道市",34.4118,133.1976,"千光寺山ロープウェイ","city"],["Pk8Q-69MWSU","宮島 嚴島神社前","広島県","廿日市市",34.2959,132.3197,"【公式】宮島観光協会","city"],["0W-sxbJ-6AM","札幌 藻岩山 山頂","北海道","札幌市南区",43.015,141.325,"札幌もいわ山ロープウェイ【公式】","city"],["s--MDmshT3I","函館山ロープウェイ 山頂","北海道","函館市",41.759,140.704,"ＦＭいるか","city"],["EmtsXnYXyVM","オホーツクとっかりセンター","北海道","紋別市",44.3556,143.3606,"紋別アザラシシーパラダイス","city"],["eS9qhrWtKTw","神戸空港 （カンテレ）","兵庫県","神戸市中央区",34.6377,135.2248,"カンテレNEWS","city"],["AU_2zfM4m68","神戸ウォーターフロント","兵庫県","神戸市中央区",34.6827,135.187,"神戸ウォーターフロント開発機構","sea"],["W5iKrSNyJhQ","舞子ビラ神戸 明石海峡","兵庫県","神戸市垂水区",34.632,135.0356,"[公式]シーサイドホテル舞子ビラ神戸","sea"],["urS_gdQPwS8","波崎海岸 砂浜","茨城県","神栖市",35.7674,140.7985,"波崎海洋研究施設","sea"],["HJp34x62osw","金沢城公園 三の丸広場","石川県","金沢市",36.5638,136.659,"石川県土木部公園緑地課","city"],["HmnLIvhyUZw","金沢市街","石川県","金沢市",36.5613,136.6562,"MRO北陸放送公式チャンネル","city"],["MJv8moHUmlU","能登珠洲","石川県","珠洲市",37.4386,137.2641,"北陸朝日放送公式チャンネル","city"],["JY0VPKVjmRs","北陸新幹線 金沢駅","石川県","金沢市",36.5783,136.6486,"北陸朝日放送公式チャンネル","city"],["Mr7aXbVkhxY","千里浜なぎさドライブウェイ","石川県","羽咋市",36.8953,136.7693,"北陸朝日放送公式チャンネル","sea"],["jxG3qZd6xKo","サンポート高松","香川県","高松市",34.352,134.047,"CMSチャンネル(ケーブルメディア四国)","sea"],["mq51TmlKo7I","テレビ神奈川 横浜定点","神奈川県","横浜市中区",35.449,139.6395,"テレビ神奈川 tvk3ch","city"],["62_twW5uXd4","平塚海岸","神奈川県","平塚市",35.319,139.349,"神奈川県海岸・港湾ライブカメラ","sea"],["DoC_PlS1P_M","江の島ヨットハーバー","神奈川県","藤沢市",35.2996,139.483,"【公式】リビエラ / Riviera Official","sea"],["DYZNt9R5szY","にこ淵 （仁淀ブルー）","高知県","いの町",33.7002,133.3577,"一般社団法人いの町観光協会","river"],["JC0_aImeb6o","熊本市内 （RKK）","熊本県","熊本市中央区",32.8032,130.7079,"RKK NEWS DIG","city"],["HfSrh4sZf1U","牛深 （RKK・天草市）","熊本県","天草市",32.1933,130.0294,"RKK NEWS DIG","sea"],["J3xHBUgWRqc","祇園 花見小路","京都府","京都市東山区",35.0035,135.7745,"京都市観光協会_Live配信","city"],["01nT87VRcQk","北野天満宮前","京都府","京都市上京区",35.0335,135.7355,"京都市観光協会_Live配信","city"],["cUnYPpK7ENk","清水坂","京都府","京都市東山区",34.9957,135.7818,"京都観光混雑状況Live","city"],["ABJKHT5ZrF4","京都駅前バス乗り場","京都府","京都市下京区",34.9868,135.759,"京都市観光協会_Live配信","city"],["qZ2ghbe3zc0","錦市場","京都府","京都市中京区",35.005,135.765,"京都市観光協会_Live配信","city"],["Qm4X_oY-9YM","嵯峨鳥居本","京都府","京都市右京区",35.0368,135.6605,"京都市観光協会Kyoto City Tourism Association","city"],["niQh-vFZBs4","京都東山 ねねの道","京都府","京都市東山区",35.0005,135.78,"京都市観光協会_Live配信","city"],["2WB7nCKjijg","嵯峨嵐山 渡月橋","京都府","京都市右京区",35.0151,135.6752,"京都市観光協会_Live配信","city"],["oR6eTyTAGvc","国崎漁港 （鳥羽市）","三重県","鳥羽市",34.4162,136.9153,"鳥羽市観光協会","sea"],["i99I20Z0xGI","石鏡港","三重県","鳥羽市",34.4414,136.9177,"鳥羽市観光協会","sea"],["HRPuSpah5Sw","鳥羽マリンターミナル","三重県","鳥羽市",34.4816,136.8447,"鳥羽市観光協会","sea"],["2juaHARzTCg","仙台 大橋","宮城県","仙台市青葉区",38.2582,140.8601,"Discover SENDAI","city"],["-t_6V7iJjGA","松島湾 （日本三景 松島）","宮城県","松島町",38.38,141.065,"ホテル松島大観荘","city"],["CFgxlt_yf8k","日南海岸 油津","宮崎県","日南市",31.5829,131.4081,"日南テレビ!","sea"],["Atafz3NLftg","阿武隈川 富久山大橋下流","福島県","郡山市",37.4284,140.4138,"福島中央テレビNEWS","river"],["Iv2VUE_UhRQ","上高地 河童橋","長野県","松本市",36.2516,137.6363,"五千尺ホテル上高地","river"],["HvJdPF46kak","善光寺","長野県","長野市",36.6617,138.1876,"INC長野ケーブルテレビ 【公式】","city"],["zNahac5x0Tw","長崎空港 （NCC）","長崎県","大村市",32.9164,129.9145,"NCC長崎文化放送","city"],["orjoGv9Z1ng","壱岐 清石浜","長崎県","壱岐市",33.7851,129.7543,"イキテレチャンネル【壱岐市ケーブルテレビ】","sea"],["oOGLOLR8VKw","長崎港 （NCC）","長崎県","長崎市",32.7472,129.87,"NCC長崎文化放送","sea"],["Y5OA9z2YiJ4","佐世保港 （NCC）","長崎県","佐世保市",33.1658,129.725,"NCC長崎文化放送","sea"],["pmdZ-D1XOJA","世界遺産 軍艦島","長崎県","長崎市",32.5821,129.7449,"長崎ケーブルメディア[公式]","city"],["ZgYgQR9ir8o","なら歴史芸術文化村","奈良県","天理市",34.5919,135.8509,"なら歴史芸術文化村【公式】","city"],["npUguwCxiwI","新潟日報メディアシップ 展望カメラ","新潟県","新潟市中央区",37.9186,139.0616,"新潟日報","city"],["x7eCQxlXlpo","万代シテイ","新潟県","新潟市中央区",37.9165,139.0567,"NST新潟総合テレビ【公式】","city"],["TUjtOgs_fCM","新潟駅前 （NST）","新潟県","新潟市中央区",37.9124,139.0616,"新潟ニュース NST　-NIIGATA NEWS NST-","city"],["sFhl7CFnNZA","大分空港 （OAB）","大分県","国東市",33.4698,131.7236,"【公式】OAB大分ニュース","city"],["FLKZxsNoT0U","鷲羽山 情報カメラ（瀬戸大橋）","岡山県","倉敷市",34.4355,133.8124,"倉敷ケーブルテレビKCTコミちゃん","city"],["AhQErfreEOE","沖縄かりゆしビーチリゾート・オーシャンスパ","沖縄県","恩納村",26.5153,127.9245,"Kariyushi Hotels","sea"],["vALZRyqT_Jg","宮古島 お天気カメラ","沖縄県","宮古島市",24.7803,125.3436,"沖縄ニュースOTV","city"],["4itP44kmCXE","海洋博公園 熱帯ドリームセンター 遠見台","沖縄県","本部町",26.6947,127.8783,"【公式】海洋博公園・沖縄美ら海水族館","city"],["Pu_yjra492Q","RBC 石垣島","沖縄県","石垣市",24.3406,124.1553,"【琉球放送】RBC NEWS","city"],["dOKOq-jU1b8","大阪城・天満橋 天気 （テレビ大阪）","大阪府","大阪市中央区",34.6863,135.5225,"大阪NEWS【テレビ大阪ニュース】","city"],["QJC3YiRhTHc","通天閣・あべのハルカス","大阪府","大阪市浪速区",34.6532,135.5066,"Osaka Ebisu Hotel","city"],["6OgYfTMOmhY","道頓堀 グリコサイン （MBS）","大阪府","大阪市中央区",34.6687,135.501,"MBS NEWS","city"],["owWQ_TECeVA","SAGATV 佐賀県内の天気","佐賀県","佐賀市",33.247,130.2984,"サガテレビ ニュース","city"],["PdSoyrNorjg","蕨市まちなか","埼玉県","蕨市",35.8259,139.6906,"蕨ケーブル「ウインクチャンネル」","city"],["rS5Iu49mitQ","川越 一番街（蔵造りの町並み）","埼玉県","川越市",35.9209,139.4819,"川越TV","city"],["VWpOgCVKoK4","部瀬名岬 （ザ・ブセナテラス／沖縄・名護）","沖縄県","名護市",26.5271,127.9436,"TheTerraceHotels","city"],["Tpxj6KwYAqE","美郷町 粕渕市街地","島根県","美郷町",35.0957,132.5997,"【島根県美郷町公式】ライブカメラCH","city"],["GaKp6Mofepc","西郷港 （隠岐の島町）","島根県","隠岐の島町",36.2058,133.3341,"1ちゃん!日本海テレビ","sea"],["NOp3jDYcZd8","道の駅ゆうひパーク浜田","島根県","浜田市",34.8813,132.0711,"1ちゃん!日本海テレビ","sea"],["EGbjDf5nVGQ","熱海駅前広場","静岡県","熱海市",35.1029,139.0763,"熱海市道路状況公式チャンネル","city"],["GsD9QQEKSzQ","由比さった峠（薩埵峠）","静岡県","静岡市清水区",35.1078,138.5442,"静岡市さった峠 ライブカメラ","city"],["augCXu3BkhM","日光 神橋","栃木県","日光市",36.7521,139.6042,"日光二荒山神社 ライブカメラ","city"],["luOqDxsRiPU","徳島市かちどき橋方面","徳島県","徳島市",34.0606,134.5753,"テレビトクシマ公式チャンネル","city"],["fgE74IC74DY","勝浦川 星谷橋","徳島県","勝浦町",33.9223,134.5193,"徳島県勝浦町公式YouTubeチャンネル","river"],["2PIdi3Xa7TY","羽田空港 第2ターミナル","東京都","大田区",35.5494,139.7844,"日テレNEWS","city"],["5B4LmH4JbnY","渋谷スクランブル交差点","東京都","渋谷区",35.6595,139.7004,"ANNnewsCH","city"],["kGG1CaeQ9oM","お台場・レインボーブリッジ","東京都","港区",35.6265,139.7745,"FNNプライムオンライン","sea"],["jX4ezjIYI_I","JR米子駅","鳥取県","米子市",35.423,133.3364,"日本海テレビニュース","city"],["eFAa1Ku7HLo","鳥取市街地","鳥取県","鳥取市",35.5106,134.2245,"1ちゃん!日本海テレビ","city"],["BBLpltI2QYM","倉吉 打吹山","鳥取県","倉吉市",35.4316,133.8257,"1ちゃん!日本海テレビ","city"],["7wY_HO3HECY","KNB情報カメラ（富山空港ほか）","富山県","富山市",36.6483,137.1877,"KNB公式チャンネル","city"],["1raX4KS2_sA","白良浜ビーチ （南紀白浜）","和歌山県","白浜町",33.6853,135.3392,"共同通信LiveCamera","sea"],["QPFEvMS-LoU","串本町 情報カメラ（本州最南端）","和歌山県","串本町",33.4757,135.783,"テレビ和歌山【公式】","sea"],["iNH8GfYWjkQ","TUY 山形市・酒田市 情報カメラ","山形県","山形市",38.255,140.34,"tuy6ch","city"],["MIwitK_brdk","菊ヶ浜 （萩）","山口県","萩市",34.4161,131.3844,"萩大志館","sea"],["GoC37SVY94w","KRY Live！周南 工場夜景","山口県","周南市",34.0517,131.806,"KRY山口放送ニュース公式チャンネル","city"],["xGfw98KW8g0","大島大橋 （周防大島）","山口県","周防大島町",33.9397,132.1936,"アイ・キャン制作G","sea"],["z6tIfP0qS94","関門橋 （下関・壇之浦）","山口県","下関市",33.9628,130.9535,"tysテレビ山口【公式】","sea"],["tHwWcSdBjjY","錦帯橋","山口県","岩国市",34.1673,132.1775,"錦帯橋課公式チャンネル","city"],["Ifpk8p-EDAQ","山梨県立科学館","山梨県","甲府市",35.679,138.582,"UTYテレビ山梨公式チャンネル","city"]];
 const CAM_BASE = 'https://www.data.jma.go.jp/vois/data/obs/camera/', CAM_PAGE = 'https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php?VC=';
-const CAM_REG = [['all', '全部'], ['1', '北海道'], ['2', '東北'], ['3', '関東・中部'], ['5', '九州・南西諸島']];
+const CAM_G = {city: ['街', '#1e88ff'], sea: ['海・港', '#00a3a3'], river: ['川', '#7a5cff'], vol: ['火山', '#e0542a']};
+const CAM_ALL = [
+  ...CAMS_YT.map(c => ({id: 'y' + c[0], yt: c[0], name: c[1], pref: c[2], city: c[3], lat: c[4], lng: c[5], by: c[6], g: c[7]})),
+  ...CAMS.map(c => ({id: 'v' + c[0], vc: c[0], name: c[1], folder: c[2], ss: c[3], lat: c[4], lng: c[5], pref: c[6], city: c[7] + (c[8] ? '' : ' 付近'), by: '気象庁', g: 'vol'}))
+];
 const CAM_LINKS = [
   ['福島第一原発（東京電力）', '1号機側・4号機側のライブ映像', 'https://www.tepco.co.jp/decommission/progress/about/livecamera/index-j.html'],
   ['川の防災情報（国土交通省）', '全国の川のカメラ画像', 'https://www.river.go.jp/'],
   ['気象庁 火山の監視カメラ', '気象庁のページで全部見る', 'https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php']
 ];
-const cam = {reg: 'all', found: new Map(), timer: null, io: null};
+const cam = {g: 'all', found: new Map(), timer: null, io: null, map: null, mk: null, tick: Math.floor(Date.now() / 300e3)};
 const camName = (t, ss) => { const d = new Date(t + 9 * 3600e3); return d.toISOString().replace(/[-:T]/g, '').slice(0, 12) + ss; };
 const camLoad = url => new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth > 20); im.onerror = () => res(false); im.src = url; });
-// 新しい時刻から順に、その画像があるか確かめる
+const camPlace = c => c.pref + ' ' + c.city;
+const camYtThumb = c => 'https://i.ytimg.com/vi/' + c.yt + '/hqdefault_live.jpg?t=' + cam.tick;
+// 火山カメラ：新しい時刻から順に、その画像があるか確かめる
 async function camFind(c){
-  const [vc, , folder, pref] = c, base = Math.floor(Date.now() / 120e3) * 120e3;
+  const base = Math.floor(Date.now() / 120e3) * 120e3;
   // まずそのカメラでよく使われる秒で新しい順に探し、見つからなければほかの秒も試す（気象庁への問い合わせを少なくするため）
-  const prev = cam.found.get(vc), from = prev && prev.url ? Math.max(1, Math.ceil((base - prev.t) / 120e3) - 4) : 1;
-  const passes = [[pref, from, 12], ...['00', '01', '05', '02', '06'].filter(s => s !== pref).map(s => [s, 1, 6])];
+  const prev = cam.found.get(c.id), from = prev && prev.url ? Math.max(1, Math.ceil((base - prev.t) / 120e3) - 4) : 1;
+  const passes = [[c.ss, from, 12], ...['00', '01', '05', '02', '06'].filter(s => s !== c.ss).map(s => [s, 1, 6])];
   for (const [ss, k0, k1] of passes) for (let k = k0; k <= k1; k++){
-    const tm = base - k * 120e3, url = CAM_BASE + folder + '/' + camName(tm, ss) + '.jpg';
-    if (await camLoad(url)){ cam.found.set(vc, {url, t: tm + +ss * 1000, at: Date.now()}); return true; }
+    const tm = base - k * 120e3, url = CAM_BASE + c.folder + '/' + camName(tm, ss) + '.jpg';
+    if (await camLoad(url)){ cam.found.set(c.id, {url, t: tm + +ss * 1000, at: Date.now()}); return true; }
   }
-  cam.found.set(vc, {url: null, at: Date.now()}); return false;
+  cam.found.set(c.id, {url: null, at: Date.now()}); return false;
 }
 const camTime = t => { const d = new Date(t + 9 * 3600e3); return d.getUTCHours() + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
+const camTag = c => '<span class="cg" style="background:' + CAM_G[c.g][1] + '">' + CAM_G[c.g][0] + '</span>';
 function camTile(el, c){
-  const f = cam.found.get(c[0]);
-  el.innerHTML = f && f.url ? '<img src="' + f.url + '" alt="' + esc(c[1]) + '" loading="lazy"><div class="cl">' + esc(c[1]) + '<small>' + camTime(f.t) + '（気象庁）</small></div>'
-    : '<div class="cn">' + (f ? '最新の画像が見つかりません<br>タップで気象庁のページへ' : '読み込み中…') + '</div><div class="cl">' + esc(c[1]) + '</div>';
+  const lab = '<div class="cl">' + camTag(c) + esc(c.name) + '<small>' + esc(camPlace(c)) + '</small></div>';
+  if (c.yt){ el.innerHTML = '<img src="' + camYtThumb(c) + '" alt="" loading="lazy"><span class="cplay">▶</span>' + lab; return; }
+  const f = cam.found.get(c.id);
+  el.innerHTML = f && f.url ? '<img src="' + f.url + '" alt="" loading="lazy"><span class="ctm">' + camTime(f.t) + '</span>' + lab
+    : '<div class="cn">' + (f ? '最新の画像が見つかりません' : '読み込み中…') + '</div>' + lab;
 }
 const camQueue = []; let camBusy = 0;
 function camPump(){
   while (camBusy < 6 && camQueue.length){
     const [c, el] = camQueue.shift(); camBusy++;
-    camFind(c).then(() => { camBusy--; camTile(el, c); camPump(); });
+    camFind(c).then(() => { camBusy--; if (el) camTile(el, c); camPump(); });
   }
 }
-function camRender(){
-  $('camChips').innerHTML = CAM_REG.map(([k, n]) => '<button type="button" data-r="' + k + '"' + (cam.reg === k ? ' class="on"' : '') + '>' + n + '</button>').join('');
-  $('camChips').querySelectorAll('button').forEach(b => b.onclick = () => { cam.reg = b.dataset.r; camRender(); });
-  const list = CAMS.filter(c => cam.reg === 'all' || c[0][0] === cam.reg);
-  $('camBody').innerHTML = '<div class="camsec">火山の監視カメラ（気象庁・2分ごと） ' + list.length + '台</div><div class="camg" id="camGrid">' +
-    list.map(c => '<div class="camt" data-vc="' + c[0] + '"></div>').join('') + '</div>' +
-    '<div class="camsec">ほかのカメラ（公式のページで見る）</div><div class="camlinks">' +
-    CAM_LINKS.map(([n, s, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + n + '<small>' + s + ' ›</small></a>').join('') + '</div>' +
-    '<div class="camsec" style="font-weight:400;font-size:11px">火山の画像：出典：気象庁ホームページ（監視カメラ画像）</div>';
+// 大きく見る（YouTubeは公式の埋め込みプレーヤー、火山は気象庁の画像）
+function camShow(c){
+  const head = '<div class="bt"><b>' + camTag(c) + esc(c.name) + '</b><br>' + esc(camPlace(c)) + '</div>';
+  if (c.yt){
+    $('camBig').innerHTML = '<div class="cbx"><iframe src="https://www.youtube-nocookie.com/embed/' + c.yt + '?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + esc(c.name) + '"></iframe></div>' + head +
+      '<div class="bt"><small>配信：' + esc(c.by) + '（YouTube）・配信が止まっていることもあります</small><br><a href="https://www.youtube.com/watch?v=' + c.yt + '" target="_blank" rel="noopener">YouTubeで見る ›</a></div><button type="button" class="cbclose">閉じる</button>';
+  } else {
+    const f = cam.found.get(c.id);
+    if (!f || !f.url){ window.open(CAM_PAGE + c.vc, '_blank', 'noopener'); return; }
+    $('camBig').innerHTML = '<img src="' + f.url + '" alt="">' + head + '<div class="bt">' + camTime(f.t) + ' の画像（気象庁）<br><a href="' + CAM_PAGE + c.vc + '" target="_blank" rel="noopener">気象庁のページで動きを見る ›</a></div><button type="button" class="cbclose">閉じる</button>';
+  }
+  $('camBig').hidden = false;
+}
+$('camBig').onclick = e => { if (e.target === $('camBig') || e.target.tagName === 'IMG' || e.target.classList.contains('cbclose')){ $('camBig').hidden = true; $('camBig').innerHTML = ''; } };
+const camListNow = () => CAM_ALL.filter(c => cam.g === 'all' || c.g === cam.g);
+// カメラの場所の地図
+function camMapInit(){
+  if (cam.map){ cam.map.invalidateSize(); return; }
+  cam.map = L.map('camMap', {zoomControl: true, attributionControl: true, preferCanvas: true});
+  cam.map.fitBounds(L.latLngBounds(CAM_ALL.map(c => [c.lat, c.lng])), {padding: [8, 8]});
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {maxZoom: 16, attribution: GSI_CREDIT}).addTo(cam.map);
+  cam.mk = L.layerGroup().addTo(cam.map);
+  let t = null; cam.map.on('moveend', () => { clearTimeout(t); t = setTimeout(camGrid, 200); });
+}
+function camMarkers(){
+  cam.mk.clearLayers();
+  for (const c of camListNow()){
+    L.circleMarker([c.lat, c.lng], {radius: 6, color: '#fff', weight: 1.5, fillColor: CAM_G[c.g][1], fillOpacity: 1})
+      .bindTooltip(esc(c.name) + '<br><small>' + esc(camPlace(c)) + '</small>', {direction: 'top'})
+      .on('click', () => camShow(c)).addTo(cam.mk);
+  }
+}
+// 一覧：地図に見えている範囲のカメラだけ
+function camGrid(){
+  if (!cam.map) return;
+  const b = cam.map.getBounds(), list = camListNow().filter(c => b.contains([c.lat, c.lng]));
+  list.sort((a, b2) => b2.lat - a.lat); // 北から南へ
+  $('camCount').textContent = '地図の範囲 ' + list.length + '台';
+  $('camGrid').innerHTML = list.length ? list.map(c => '<div class="camt" data-id="' + c.id + '"></div>').join('') : '<div class="cn" style="position:static;padding:20px">この範囲にカメラはありません。地図を広げてください</div>';
   if (cam.io) cam.io.disconnect();
   camQueue.length = 0;
   cam.io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     cam.io.unobserve(e.target);
-    const c = CAMS.find(x => x[0] === e.target.dataset.vc), f = cam.found.get(c[0]);
+    const c = CAM_ALL.find(x => x.id === e.target.dataset.id), f = cam.found.get(c.id);
     camTile(e.target, c);
-    if (!f || Date.now() - f.at > 240e3){ camQueue.push([c, e.target]); camPump(); }
+    if (!c.yt && (!f || Date.now() - f.at > 240e3)){ camQueue.push([c, e.target]); camPump(); }
   }), {root: $('camBody'), rootMargin: '200px'});
-  $('camGrid').querySelectorAll('.camt').forEach(el => {
-    cam.io.observe(el);
-    el.onclick = () => {
-      const c = CAMS.find(x => x[0] === el.dataset.vc), f = cam.found.get(c[0]);
-      if (!f || !f.url){ window.open(CAM_PAGE + c[0], '_blank', 'noopener'); return; }
-      $('camBig').innerHTML = '<img src="' + f.url + '" alt=""><div class="bt"><b>' + esc(c[1]) + '</b>　' + camTime(f.t) + '<br><a href="' + CAM_PAGE + c[0] + '" target="_blank" rel="noopener">気象庁のページで動きを見る ›</a><br><small>タップで閉じる</small></div>';
-      $('camBig').hidden = false;
-    };
-  });
+  $('camGrid').querySelectorAll('.camt').forEach(el => { cam.io.observe(el); el.onclick = () => camShow(CAM_ALL.find(x => x.id === el.dataset.id)); });
 }
-$('camBig').onclick = e => { if (e.target.tagName !== 'A') $('camBig').hidden = true; };
-function camOpen(){ $('camModal').hidden = false; camRender(); clearInterval(cam.timer); cam.timer = setInterval(() => { if (!$('camModal').hidden) camRender(); }, 240e3); }
+function camRender(){
+  const n = g => g === 'all' ? CAM_ALL.length : CAM_ALL.filter(c => c.g === g).length;
+  $('camChips').innerHTML = [['all', '全部'], ...Object.entries(CAM_G).map(([k, v]) => [k, v[0]])].map(([k, nm]) =>
+    '<button type="button" data-g="' + k + '"' + (cam.g === k ? ' class="on"' : '') + '>' + (k !== 'all' ? '<i style="background:' + CAM_G[k][1] + '"></i>' : '') + nm + ' ' + n(k) + '</button>').join('');
+  $('camChips').querySelectorAll('button').forEach(b => b.onclick = () => { cam.g = b.dataset.g; camRender(); });
+  camMapInit(); camMarkers(); camGrid();
+}
+function camOpen(){
+  $('camModal').hidden = false;
+  $('camLinks').innerHTML = CAM_LINKS.map(([n, s, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + n + '<small>' + s + ' ›</small></a>').join('');
+  camRender();
+  clearInterval(cam.timer);
+  cam.timer = setInterval(() => { if (!$('camModal').hidden){ cam.tick = Math.floor(Date.now() / 300e3); camGrid(); } }, 240e3);
+}
 $('camBtn').onclick = camOpen; $('camMapBtn').onclick = camOpen;
 $('camClose').onclick = () => { $('camModal').hidden = true; clearInterval(cam.timer); if (cam.io) cam.io.disconnect(); camQueue.length = 0; };
+
+// ===== 地震のとき：震源の近くのカメラを右上に自動で出す =====
+const camPop = {list: [], i: 0, key: null};
+function camNear(lat, lng, maxKm){
+  return CAM_ALL.map(c => ({c, d: distKm(lat, lng, c.lat, c.lng)})).filter(x => x.d <= maxKm)
+    .sort((a, b) => a.d - b.d) // 近い順
+    .slice(0, 6);
+}
+function camAuto(lat, lng, key, test){
+  if (lat == null || lng == null || camPop.key === key) return;
+  // 同じ地震（緊急地震速報のあとの地震情報など）でもう出したときは出し直さない
+  if (camPop.at && Date.now() - camPop.at < 15 * 60e3 && distKm(lat, lng, camPop.lat, camPop.lng) < 100){ camPop.key = key; return; }
+  let list = camNear(lat, lng, 150);
+  if (!list.length) list = camNear(lat, lng, 300);
+  if (!list.length) return;
+  Object.assign(camPop, {key, list, i: 0, test: !!test, at: Date.now(), lat, lng});
+  camPopDraw();
+}
+function camPopDraw(){
+  const el = $('camPop'), x = camPop.list[camPop.i];
+  if (!x){ el.hidden = true; el.innerHTML = ''; return; }
+  const c = x.c, n = camPop.list.length;
+  const media = c.yt ? '<iframe src="https://www.youtube-nocookie.com/embed/' + c.yt + '?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + esc(c.name) + '"></iframe>'
+    : '<img id="camPopImg" alt=""><div class="cn" id="camPopMsg">読み込み中…</div>';
+  el.innerHTML = '<div class="cpt">📷 震源の近くのカメラ' + (camPop.test ? '<small>（テスト）</small>' : '') + '<button type="button" class="cpx" aria-label="閉じる">×</button></div>' +
+    '<div class="cpm">' + media + '</div>' +
+    '<div class="cpl">' + camTag(c) + '<b>' + esc(c.name) + '</b><br>' + esc(camPlace(c)) + '・震源から約' + Math.round(x.d) + 'km</div>' +
+    (n > 1 ? '<div class="cpn"><button type="button" data-d="-1">◀</button><span>' + (camPop.i + 1) + ' / ' + n + '</span><button type="button" data-d="1">▶</button><button type="button" data-big="1">大きく</button></div>'
+      : '<div class="cpn"><button type="button" data-big="1">大きく</button></div>');
+  el.hidden = false;
+  el.querySelector('.cpx').onclick = () => { el.hidden = true; el.innerHTML = ''; };
+  el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { camPop.i = (camPop.i + +b.dataset.d + n) % n; camPopDraw(); });
+  el.querySelector('[data-big]').onclick = () => camShow(c);
+  if (!c.yt){
+    const show = () => { const f = cam.found.get(c.id); if (camPop.list[camPop.i] !== x) return;
+      if (f && f.url){ $('camPopImg').src = f.url; $('camPopMsg').remove(); } else $('camPopMsg').textContent = '最新の画像が見つかりません'; };
+    const f = cam.found.get(c.id);
+    if (f && Date.now() - f.at < 240e3) show(); else camFind(c).then(show);
+  }
+}
 </script>
 </body>
 </html>
