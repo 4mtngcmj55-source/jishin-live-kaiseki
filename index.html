@@ -7,7 +7,7 @@
 <!-- スマホのホーム画面に追加したときの名前・アイコン -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1720">
-<meta name="app-ver" content="2026-12-16-3">
+<meta name="app-ver" content="2026-12-17-1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -515,6 +515,11 @@ header h1{font-size:17px;letter-spacing:.02em}
 #camPop .cpn{display:flex;gap:4px;align-items:center;padding:0 6px 6px}
 #camPop .cpn button{padding:4px 9px;font-size:12px;border-radius:6px}
 #camPop .cpn span{flex:1;text-align:center;color:#bbb}
+.camyt{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.camyt button{text-align:left;padding:8px;border-radius:8px;font-size:12px;line-height:1.35}
+.camyt button small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+#camPop .cpm .cpyt{background:rgba(0,0,0,.45);color:#fff;font-size:12px;text-align:center;cursor:pointer}
+#camPop .cpm .cpyt small{font-size:10px;color:#ddd}
 #camBig{position:fixed;inset:0;z-index:4100;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #camBig[hidden]{display:none}
 #camBig img{max-width:100%;max-height:70vh;border-radius:6px}
@@ -761,6 +766,7 @@ button.primary{background:#1769e0;border-color:#1769e0;color:#fff}
     <li>強震モニタ（防災科学技術研究所）は、利用条件に従い、公式サイトへのリンクだけにしています。</li>
     <li>「もし放射性物質が出たら」の風・雨・日照：出典：気象庁ホームページ（<a href="https://www.jma.go.jp/bosai/map.html#contents=amedas" target="_blank" rel="noopener">アメダス</a>）の観測値を使い、このアプリの作成者が流れを計算しています（気象庁の発表ではありません）。これから先の風・雨・日射は、<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0）経由の気象庁の数値予報モデル（MSM・GSM）の格子点の値です。広がりは Briggs（1973）のσy、大気の安定度は Pasquill・Turner の分類、高さの補正は米国環境保護庁（EPA）のべき指数によります。</li>
     <li>ライブカメラ（火山）：出典：気象庁ホームページ（<a href="https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php" target="_blank" rel="noopener">監視カメラ画像</a>）。原発・河川などのカメラは、各公式ページへのリンクです。</li>
+    <li>ライブカメラ（川の画像）：出典：国土交通省 関東地方整備局 利根川上流河川事務所ウェブサイト（<a href="https://www.ktr.mlit.go.jp/tonejo/cctv/" target="_blank" rel="noopener">ライブ映像</a>）。公共データ利用規約（第1.0版）に基づき利用。市町村名は国土地理院の逆ジオコーダで求めたもの。</li>
     <li>ライブカメラ（街・海・川）：各配信者がYouTubeで公開し、埋め込みを許可しているライブ配信を、YouTubeの公式埋め込みプレーヤー（youtube-nocookie.com）で表示しています。映像の権利は各配信者にあります（配信者名は各カメラに表示）。カメラの場所・市町村：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>の住所検索・逆ジオコーダ、気象庁の区域名・火山の位置をもとに作成。</li>
     <li>地質図：産総研地質調査総合センター，<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">20万分の1日本シームレス地質図V2</a>。</li>
     <li>自転車・車のルート：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM（FOSSGIS e.V.）</a>、地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）（<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>）。</li>
@@ -889,10 +895,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   <div class="chips" id="camChips"></div>
   <div id="camBody">
     <div id="camMap"></div>
-    <div class="camsec"><span id="camCount"></span><small>　地図を動かすと一覧も変わります。点をタップで見る</small></div>
+    <div class="camsec"><span id="camCount"></span><small>　地図を動かすと一覧も変わります。● 画像（数分ごとに更新）　○ 動画（YouTube）</small></div>
     <div class="camg" id="camGrid"></div>
+    <div class="camsec" id="camYtHead" hidden></div><div class="camyt" id="camYt"></div>
     <div class="camsec">ほかのカメラ（公式のページで見る）</div><div class="camlinks" id="camLinks"></div>
-    <div class="camsec" style="font-weight:400;font-size:11px">街・海・川：各配信者がYouTubeで公開し、埋め込みを許可しているライブ映像（YouTubeの公式プレーヤーで表示）。火山：出典：気象庁ホームページ（監視カメラ画像）。市町村名は国土地理院の住所検索・逆ジオコーディングと気象庁の区域名から求めたもの（「付近」は火山の山頂付近の位置から求めたもの）</div>
+    <div class="camsec" style="font-weight:400;font-size:11px">動画（街・海・川）：各配信者がYouTubeで公開し、埋め込みを許可しているライブ映像（YouTubeの公式プレーヤーで表示）。川の画像：出典：国土交通省 関東地方整備局 利根川上流河川事務所ウェブサイト（ライブ映像）。火山：出典：気象庁ホームページ（監視カメラ画像）。市町村名は国土地理院の住所検索・逆ジオコーディングと気象庁の区域名から求めたもの（「付近」は火山の山頂付近の位置から求めたもの）</div>
   </div>
 </div>
 <div id="camBig" hidden></div>
@@ -5415,7 +5422,12 @@ const CAMS = [["10401","アトサヌプリ 北東山麓","104_82002710","00",43.
 const CAMS_YT = [["fC0SvFclg3U","中部国際空港セントレア 国際線","愛知県","常滑市",34.8583,136.815,"中京テレビNEWS","city"],["6cFjH2f0ZHg","内海海岸 （南知多町）","愛知県","南知多町",34.7471,136.8541,"南知多町観光協会","sea"],["TJsy_Z7wgPs","久屋大通公園 （中部電力 MIRAI TOWER）","愛知県","名古屋市中区",35.1721,136.9083,"トリニティーライブ","city"],["822Uf8VdxsA","ささしまライブ","愛知県","名古屋市中村区",35.165,136.8887,"[公式]スターキャット","city"],["C3yW6ecbclA","師崎港","愛知県","南知多町",34.6977,136.9725,"南知多町観光協会","sea"],["gfz2-fSadKQ","名古屋駅 （東海道新幹線・JR各線）","愛知県","名古屋市中村区",35.1706,136.8816,"中京テレビNEWS","city"],["gtJywT5srns","名古屋高速 新洲崎JCT","愛知県","名古屋市中川区",35.156,136.885,"[公式]スターキャット","city"],["QuoO5rTHaRA","蒲郡クラシックホテル 竹島・三河湾","愛知県","蒲郡市",34.8125,137.2405,"蒲郡クラシックホテル【公式】","sea"],["V4sgelp4rZk","ABS お天気カメラ 秋田駅前","秋田県","秋田市",39.7173,140.1201,"ABS秋田放送","city"],["NqMCWu_4QLY","角館武家屋敷通り","秋田県","仙北市",39.5983,140.5636,"秋田県仙北市","city"],["sSt19_O8Xyg","青森駅前","青森県","青森市",40.8289,140.7336,"ABA青森朝日放送","city"],["THryehCFhUU","かりゆしビーチ （沖縄・名護市喜瀬）","沖縄県","名護市",26.524,127.945,"Kariyushi Hotels","sea"],["kuXzu7p5AUE","九十九里浜・飯岡漁港 （刑部岬 カントリーハウス海辺里）","千葉県","旭市",35.6925,140.7388,"バクノビジョン","sea"],["47xoP12hJxs","一松海岸 （長生村）","千葉県","長生村",35.3909,140.374,"千葉県長生村","sea"],["ZsoV_eLAngM","松山城","愛媛県","松山市",33.8457,132.7657,"【公式】南海放送NEWS（チャン４）","city"],["9eFB6hE72Ro","八幡浜港フェリーターミナル","愛媛県","八幡浜市",33.4594,132.4188,"八幡浜市役所","sea"],["OV0JEv6C2QQ","しまなみ海道・来島海峡大橋","愛媛県","今治市",34.1097,132.9944,"テレビ愛媛【公式】","sea"],["CIjhFpsN-3k","三国サンセットビーチ","福井県","坂井市",36.2181,136.15,"福井ケーブルテレビ","sea"],["acLJEotPVJc","FBC情報カメラ（小浜市）","福井県","小浜市",35.4959,135.7455,"FBC 福井放送公式チャンネル","city"],["tHMEnSTnFd4","FBC情報カメラ（福井駅ほか）","福井県","福井市",36.0619,136.2237,"FBC 福井放送公式チャンネル","city"],["k3lKNrqtSyE","足羽川 木田橋","福井県","福井市",36.0482,136.2234,"福井ケーブルテレビ","river"],["cG_-7ItG0Mk","北前船主の館 右近家","福井県","南越前町",35.8281,136.0796,"福井ケーブルテレビ","sea"],["Lo1mf9sTVjg","波津海岸 （岡垣町）","福岡県","岡垣町",33.8875,130.544,"岡垣町観光協会のまいにち","sea"],["EkH8SihBx9E","テレQ 博多港","福岡県","福岡市早良区",33.5907,130.3568,"テレQ7ch","sea"],["J4gl5Rgyquk","郡山・福島・会津・小名浜","福島県","郡山市",37.3999,140.3835,"福島中央テレビNEWS","city"],["Pc2IQEMr4wg","付知峡 不動公園","岐阜県","中津川市",35.6645,137.4396,"Visit Nakatsugawa【中津川市観光情報】","city"],["fbY0VRfHsS8","飛騨高山 陣屋前","岐阜県","高山市",36.1386,137.2576,"飛騨・高山観光コンベンション協会","city"],["rRJo8uVlAGo","飛騨高山 中橋","岐阜県","高山市",36.14,137.2592,"飛騨・高山観光コンベンション協会","city"],["Yquw9eRQfTo","忠海港 （うさぎの島への玄関口）","広島県","竹原市",34.3356,132.9903,"The Gateway to Rabbit Island | Tadanômi Port","sea"],["g3P6ooY6igk","JR広島駅","広島県","広島市南区",34.3971,132.4753,"【公式】広島ホームテレビ","city"],["ju3n3bvYlRw","尾道 千光寺山ロープウェイ 4K","広島県","尾道市",34.4118,133.1976,"千光寺山ロープウェイ","city"],["Pk8Q-69MWSU","宮島 嚴島神社前","広島県","廿日市市",34.2959,132.3197,"【公式】宮島観光協会","city"],["0W-sxbJ-6AM","札幌 藻岩山 山頂","北海道","札幌市南区",43.015,141.325,"札幌もいわ山ロープウェイ【公式】","city"],["s--MDmshT3I","函館山ロープウェイ 山頂","北海道","函館市",41.759,140.704,"ＦＭいるか","city"],["EmtsXnYXyVM","オホーツクとっかりセンター","北海道","紋別市",44.3556,143.3606,"紋別アザラシシーパラダイス","city"],["eS9qhrWtKTw","神戸空港 （カンテレ）","兵庫県","神戸市中央区",34.6377,135.2248,"カンテレNEWS","city"],["AU_2zfM4m68","神戸ウォーターフロント","兵庫県","神戸市中央区",34.6827,135.187,"神戸ウォーターフロント開発機構","sea"],["W5iKrSNyJhQ","舞子ビラ神戸 明石海峡","兵庫県","神戸市垂水区",34.632,135.0356,"[公式]シーサイドホテル舞子ビラ神戸","sea"],["urS_gdQPwS8","波崎海岸 砂浜","茨城県","神栖市",35.7674,140.7985,"波崎海洋研究施設","sea"],["HJp34x62osw","金沢城公園 三の丸広場","石川県","金沢市",36.5638,136.659,"石川県土木部公園緑地課","city"],["HmnLIvhyUZw","金沢市街","石川県","金沢市",36.5613,136.6562,"MRO北陸放送公式チャンネル","city"],["MJv8moHUmlU","能登珠洲","石川県","珠洲市",37.4386,137.2641,"北陸朝日放送公式チャンネル","city"],["JY0VPKVjmRs","北陸新幹線 金沢駅","石川県","金沢市",36.5783,136.6486,"北陸朝日放送公式チャンネル","city"],["Mr7aXbVkhxY","千里浜なぎさドライブウェイ","石川県","羽咋市",36.8953,136.7693,"北陸朝日放送公式チャンネル","sea"],["jxG3qZd6xKo","サンポート高松","香川県","高松市",34.352,134.047,"CMSチャンネル(ケーブルメディア四国)","sea"],["mq51TmlKo7I","テレビ神奈川 横浜定点","神奈川県","横浜市中区",35.449,139.6395,"テレビ神奈川 tvk3ch","city"],["62_twW5uXd4","平塚海岸","神奈川県","平塚市",35.319,139.349,"神奈川県海岸・港湾ライブカメラ","sea"],["DoC_PlS1P_M","江の島ヨットハーバー","神奈川県","藤沢市",35.2996,139.483,"【公式】リビエラ / Riviera Official","sea"],["DYZNt9R5szY","にこ淵 （仁淀ブルー）","高知県","いの町",33.7002,133.3577,"一般社団法人いの町観光協会","river"],["JC0_aImeb6o","熊本市内 （RKK）","熊本県","熊本市中央区",32.8032,130.7079,"RKK NEWS DIG","city"],["HfSrh4sZf1U","牛深 （RKK・天草市）","熊本県","天草市",32.1933,130.0294,"RKK NEWS DIG","sea"],["J3xHBUgWRqc","祇園 花見小路","京都府","京都市東山区",35.0035,135.7745,"京都市観光協会_Live配信","city"],["01nT87VRcQk","北野天満宮前","京都府","京都市上京区",35.0335,135.7355,"京都市観光協会_Live配信","city"],["cUnYPpK7ENk","清水坂","京都府","京都市東山区",34.9957,135.7818,"京都観光混雑状況Live","city"],["ABJKHT5ZrF4","京都駅前バス乗り場","京都府","京都市下京区",34.9868,135.759,"京都市観光協会_Live配信","city"],["qZ2ghbe3zc0","錦市場","京都府","京都市中京区",35.005,135.765,"京都市観光協会_Live配信","city"],["Qm4X_oY-9YM","嵯峨鳥居本","京都府","京都市右京区",35.0368,135.6605,"京都市観光協会Kyoto City Tourism Association","city"],["niQh-vFZBs4","京都東山 ねねの道","京都府","京都市東山区",35.0005,135.78,"京都市観光協会_Live配信","city"],["2WB7nCKjijg","嵯峨嵐山 渡月橋","京都府","京都市右京区",35.0151,135.6752,"京都市観光協会_Live配信","city"],["oR6eTyTAGvc","国崎漁港 （鳥羽市）","三重県","鳥羽市",34.4162,136.9153,"鳥羽市観光協会","sea"],["i99I20Z0xGI","石鏡港","三重県","鳥羽市",34.4414,136.9177,"鳥羽市観光協会","sea"],["HRPuSpah5Sw","鳥羽マリンターミナル","三重県","鳥羽市",34.4816,136.8447,"鳥羽市観光協会","sea"],["2juaHARzTCg","仙台 大橋","宮城県","仙台市青葉区",38.2582,140.8601,"Discover SENDAI","city"],["-t_6V7iJjGA","松島湾 （日本三景 松島）","宮城県","松島町",38.38,141.065,"ホテル松島大観荘","city"],["CFgxlt_yf8k","日南海岸 油津","宮崎県","日南市",31.5829,131.4081,"日南テレビ!","sea"],["Atafz3NLftg","阿武隈川 富久山大橋下流","福島県","郡山市",37.4284,140.4138,"福島中央テレビNEWS","river"],["Iv2VUE_UhRQ","上高地 河童橋","長野県","松本市",36.2516,137.6363,"五千尺ホテル上高地","river"],["HvJdPF46kak","善光寺","長野県","長野市",36.6617,138.1876,"INC長野ケーブルテレビ 【公式】","city"],["zNahac5x0Tw","長崎空港 （NCC）","長崎県","大村市",32.9164,129.9145,"NCC長崎文化放送","city"],["orjoGv9Z1ng","壱岐 清石浜","長崎県","壱岐市",33.7851,129.7543,"イキテレチャンネル【壱岐市ケーブルテレビ】","sea"],["oOGLOLR8VKw","長崎港 （NCC）","長崎県","長崎市",32.7472,129.87,"NCC長崎文化放送","sea"],["Y5OA9z2YiJ4","佐世保港 （NCC）","長崎県","佐世保市",33.1658,129.725,"NCC長崎文化放送","sea"],["pmdZ-D1XOJA","世界遺産 軍艦島","長崎県","長崎市",32.5821,129.7449,"長崎ケーブルメディア[公式]","city"],["ZgYgQR9ir8o","なら歴史芸術文化村","奈良県","天理市",34.5919,135.8509,"なら歴史芸術文化村【公式】","city"],["npUguwCxiwI","新潟日報メディアシップ 展望カメラ","新潟県","新潟市中央区",37.9186,139.0616,"新潟日報","city"],["x7eCQxlXlpo","万代シテイ","新潟県","新潟市中央区",37.9165,139.0567,"NST新潟総合テレビ【公式】","city"],["TUjtOgs_fCM","新潟駅前 （NST）","新潟県","新潟市中央区",37.9124,139.0616,"新潟ニュース NST　-NIIGATA NEWS NST-","city"],["sFhl7CFnNZA","大分空港 （OAB）","大分県","国東市",33.4698,131.7236,"【公式】OAB大分ニュース","city"],["FLKZxsNoT0U","鷲羽山 情報カメラ（瀬戸大橋）","岡山県","倉敷市",34.4355,133.8124,"倉敷ケーブルテレビKCTコミちゃん","city"],["AhQErfreEOE","沖縄かりゆしビーチリゾート・オーシャンスパ","沖縄県","恩納村",26.5153,127.9245,"Kariyushi Hotels","sea"],["vALZRyqT_Jg","宮古島 お天気カメラ","沖縄県","宮古島市",24.7803,125.3436,"沖縄ニュースOTV","city"],["4itP44kmCXE","海洋博公園 熱帯ドリームセンター 遠見台","沖縄県","本部町",26.6947,127.8783,"【公式】海洋博公園・沖縄美ら海水族館","city"],["Pu_yjra492Q","RBC 石垣島","沖縄県","石垣市",24.3406,124.1553,"【琉球放送】RBC NEWS","city"],["dOKOq-jU1b8","大阪城・天満橋 天気 （テレビ大阪）","大阪府","大阪市中央区",34.6863,135.5225,"大阪NEWS【テレビ大阪ニュース】","city"],["QJC3YiRhTHc","通天閣・あべのハルカス","大阪府","大阪市浪速区",34.6532,135.5066,"Osaka Ebisu Hotel","city"],["6OgYfTMOmhY","道頓堀 グリコサイン （MBS）","大阪府","大阪市中央区",34.6687,135.501,"MBS NEWS","city"],["owWQ_TECeVA","SAGATV 佐賀県内の天気","佐賀県","佐賀市",33.247,130.2984,"サガテレビ ニュース","city"],["PdSoyrNorjg","蕨市まちなか","埼玉県","蕨市",35.8259,139.6906,"蕨ケーブル「ウインクチャンネル」","city"],["rS5Iu49mitQ","川越 一番街（蔵造りの町並み）","埼玉県","川越市",35.9209,139.4819,"川越TV","city"],["VWpOgCVKoK4","部瀬名岬 （ザ・ブセナテラス／沖縄・名護）","沖縄県","名護市",26.5271,127.9436,"TheTerraceHotels","city"],["Tpxj6KwYAqE","美郷町 粕渕市街地","島根県","美郷町",35.0957,132.5997,"【島根県美郷町公式】ライブカメラCH","city"],["GaKp6Mofepc","西郷港 （隠岐の島町）","島根県","隠岐の島町",36.2058,133.3341,"1ちゃん!日本海テレビ","sea"],["NOp3jDYcZd8","道の駅ゆうひパーク浜田","島根県","浜田市",34.8813,132.0711,"1ちゃん!日本海テレビ","sea"],["EGbjDf5nVGQ","熱海駅前広場","静岡県","熱海市",35.1029,139.0763,"熱海市道路状況公式チャンネル","city"],["GsD9QQEKSzQ","由比さった峠（薩埵峠）","静岡県","静岡市清水区",35.1078,138.5442,"静岡市さった峠 ライブカメラ","city"],["augCXu3BkhM","日光 神橋","栃木県","日光市",36.7521,139.6042,"日光二荒山神社 ライブカメラ","city"],["luOqDxsRiPU","徳島市かちどき橋方面","徳島県","徳島市",34.0606,134.5753,"テレビトクシマ公式チャンネル","city"],["fgE74IC74DY","勝浦川 星谷橋","徳島県","勝浦町",33.9223,134.5193,"徳島県勝浦町公式YouTubeチャンネル","river"],["2PIdi3Xa7TY","羽田空港 第2ターミナル","東京都","大田区",35.5494,139.7844,"日テレNEWS","city"],["5B4LmH4JbnY","渋谷スクランブル交差点","東京都","渋谷区",35.6595,139.7004,"ANNnewsCH","city"],["kGG1CaeQ9oM","お台場・レインボーブリッジ","東京都","港区",35.6265,139.7745,"FNNプライムオンライン","sea"],["jX4ezjIYI_I","JR米子駅","鳥取県","米子市",35.423,133.3364,"日本海テレビニュース","city"],["eFAa1Ku7HLo","鳥取市街地","鳥取県","鳥取市",35.5106,134.2245,"1ちゃん!日本海テレビ","city"],["BBLpltI2QYM","倉吉 打吹山","鳥取県","倉吉市",35.4316,133.8257,"1ちゃん!日本海テレビ","city"],["7wY_HO3HECY","KNB情報カメラ（富山空港ほか）","富山県","富山市",36.6483,137.1877,"KNB公式チャンネル","city"],["1raX4KS2_sA","白良浜ビーチ （南紀白浜）","和歌山県","白浜町",33.6853,135.3392,"共同通信LiveCamera","sea"],["QPFEvMS-LoU","串本町 情報カメラ（本州最南端）","和歌山県","串本町",33.4757,135.783,"テレビ和歌山【公式】","sea"],["iNH8GfYWjkQ","TUY 山形市・酒田市 情報カメラ","山形県","山形市",38.255,140.34,"tuy6ch","city"],["MIwitK_brdk","菊ヶ浜 （萩）","山口県","萩市",34.4161,131.3844,"萩大志館","sea"],["GoC37SVY94w","KRY Live！周南 工場夜景","山口県","周南市",34.0517,131.806,"KRY山口放送ニュース公式チャンネル","city"],["xGfw98KW8g0","大島大橋 （周防大島）","山口県","周防大島町",33.9397,132.1936,"アイ・キャン制作G","sea"],["z6tIfP0qS94","関門橋 （下関・壇之浦）","山口県","下関市",33.9628,130.9535,"tysテレビ山口【公式】","sea"],["tHwWcSdBjjY","錦帯橋","山口県","岩国市",34.1673,132.1775,"錦帯橋課公式チャンネル","city"],["Ifpk8p-EDAQ","山梨県立科学館","山梨県","甲府市",35.679,138.582,"UTYテレビ山梨公式チャンネル","city"]];
 const CAM_BASE = 'https://www.data.jma.go.jp/vois/data/obs/camera/', CAM_PAGE = 'https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php?VC=';
 const CAM_G = {city: ['街', '#1e88ff'], sea: ['海・港', '#00a3a3'], river: ['川', '#7a5cff'], vol: ['火山', '#e0542a']};
+// 川（静止画）：国土交通省 関東地方整備局 利根川上流河川事務所のライブカメラ画像（約10分ごと）。公共データ利用規約（PDL1.0）で、出典を書けば使える。
+// [画像ファイル, 名前, 川, 緯度, 経度, 県, 市町村]
+const CAMS_KT = [["cam11_320.jpg","田中調節池下流","利根川",35.9059,140.009,"千葉県","柏市"],["cam43_320.jpg","田中水位（我孫子市）","利根川",35.895,140.0369,"千葉県","我孫子市"],["cam44_320.jpg","稲戸井越流堤下流（守谷市）","利根川",35.9224,139.9807,"茨城県","守谷市"],["cam45_320.jpg","菅生越流堤（野田市）","利根川",35.9601,139.9308,"千葉県","野田市"],["cam42_320.jpg","三ツ堀 水位監視","利根川",35.9425,139.9321,"千葉県","野田市"],["cam28_320.jpg","むしろ打 水位監視","利根川",35.9862,139.8927,"茨城県","坂東市"],["cam4_320.jpg","芽吹橋","利根川",35.9806,139.8911,"千葉県","野田市"],["cam17_320.jpg","下総利根大橋上流","利根川",36.0373,139.8372,"千葉県","野田市"],["cam26_320.jpg","境大橋下流","利根川",36.0991,139.799,"茨城県","境町"],["cam10_320.jpg","江戸川流頭部","利根川",36.1063,139.7721,"茨城県","五霞町"],["cam15_320.jpg","栗橋水衝部","利根川",36.133,139.7138,"茨城県","五霞町"],["cam3_320.jpg","渡良瀬川合流点","利根川",36.1433,139.6986,"埼玉県","久喜市"],["cam16_320.jpg","栗橋水位","利根川",36.1431,139.7021,"埼玉県","久喜市"],["cam13_320.jpg","埼玉大橋下流","利根川",36.1786,139.6508,"埼玉県","加須市"],["cam35_320.jpg","谷田川排水機場屋上","利根川",36.2125,139.5906,"群馬県","板倉町"],["cam18_320.jpg","谷田川排水機場 川表側","利根川",36.2119,139.5902,"群馬県","板倉町"],["cam30_320.jpg","昭和橋上流（羽生市）","利根川",36.1901,139.507,"埼玉県","羽生市"],["cam2_320.jpg","川俣","利根川",36.1947,139.5153,"群馬県","明和町"],["cam19_320.jpg","福川水門 上流側","利根川",36.1935,139.4387,"埼玉県","行田市"],["cam22_320.jpg","休泊川排水門対岸","利根川",36.2121,139.4162,"埼玉県","熊谷市"],["cam12_320.jpg","古戸水位","利根川",36.2416,139.382,"群馬県","太田市"],["cam36_320.jpg","石田川合流点","利根川",36.2463,139.3676,"埼玉県","熊谷市"],["cam23_320.jpg","刀水橋上流","利根川",36.2394,139.3629,"埼玉県","熊谷市"],["cam21_320.jpg","新上武大橋上流","利根川",36.2415,139.3104,"群馬県","太田市"],["cam25_320.jpg","上武大橋下流","利根川",36.2441,139.2736,"埼玉県","深谷市"],["cam1_320.jpg","八斗島水位","利根川",36.2647,139.1978,"群馬県","伊勢崎市"],["cam32_320.jpg","御陣場川合流点","利根川",36.2613,139.1851,"埼玉県","本庄市"],["cam20_320.jpg","烏川合流点","利根川",36.2747,139.1809,"群馬県","伊勢崎市"],["cam27_320.jpg","五料橋","利根川",36.2904,139.1659,"群馬県","伊勢崎市"],["cam8_320.jpg","渡良瀬遊水池","渡良瀬川",36.2281,139.6594,"群馬県","板倉町"],["cam24_320.jpg","本郷水位","渡良瀬川",36.1655,139.6916,"埼玉県","加須市"],["cam5_320.jpg","古河","渡良瀬川",36.1925,139.6958,"茨城県","古河市"],["cam31_320.jpg","松原大橋上流 水位監視","思川",36.2432,139.7224,"栃木県","野木町"],["cam41_320.jpg","松原大橋左岸上流","思川",36.2386,139.7265,"栃木県","野木町"],["cam6_320.jpg","乙女","思川",36.2619,139.7475,"栃木県","小山市"],["cam14_320.jpg","帯刀水位上流","巴波川",36.2636,139.6944,"栃木県","栃木市"],["cam7_320.jpg","中里","巴波川",36.2925,139.7325,"栃木県","栃木市"]];
+const KT_BASE = 'https://www.ktr.mlit.go.jp/tonejo/cctv/cameraimage/', KT_PAGE = 'https://www.ktr.mlit.go.jp/tonejo/cctv/';
 const CAM_ALL = [
+  ...CAMS_KT.map(c => ({id: 'k' + c[0], kt: c[0], name: c[2] + ' ' + c[1], lat: c[3], lng: c[4], pref: c[5], city: c[6], by: '国土交通省 関東地方整備局', g: 'river'})),
   ...CAMS_YT.map(c => ({id: 'y' + c[0], yt: c[0], name: c[1], pref: c[2], city: c[3], lat: c[4], lng: c[5], by: c[6], g: c[7]})),
   ...CAMS.map(c => ({id: 'v' + c[0], vc: c[0], name: c[1], folder: c[2], ss: c[3], lat: c[4], lng: c[5], pref: c[6], city: c[7] + (c[8] ? '' : ' 付近'), by: '気象庁', g: 'vol'}))
 ];
@@ -5428,6 +5440,7 @@ const cam = {g: 'all', found: new Map(), timer: null, io: null, map: null, mk: n
 const camName = (t, ss) => { const d = new Date(t + 9 * 3600e3); return d.toISOString().replace(/[-:T]/g, '').slice(0, 12) + ss; };
 const camLoad = url => new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth > 20); im.onerror = () => res(false); im.src = url; });
 const camPlace = c => c.pref + ' ' + c.city;
+const camKtUrl = (c, w) => KT_BASE + c.kt.replace('_320', '_' + w) + '?t=' + cam.tick; // 同じ名前の画像が更新されるので、時刻を付けて新しい画像を読む
 const camYtThumb = c => 'https://i.ytimg.com/vi/' + c.yt + '/hqdefault_live.jpg?t=' + cam.tick;
 // 火山カメラ：新しい時刻から順に、その画像があるか確かめる
 async function camFind(c){
@@ -5446,6 +5459,7 @@ const camTag = c => '<span class="cg" style="background:' + CAM_G[c.g][1] + '">'
 function camTile(el, c){
   const lab = '<div class="cl">' + camTag(c) + esc(c.name) + '<small>' + esc(camPlace(c)) + '</small></div>';
   if (c.yt){ el.innerHTML = '<img src="' + camYtThumb(c) + '" alt="" loading="lazy"><span class="cplay">▶</span>' + lab; return; }
+  if (c.kt){ el.innerHTML = '<img src="' + camKtUrl(c, 320) + '" alt="" loading="lazy" onerror="this.remove()"><span class="ctm">約10分ごと</span>' + lab; return; }
   const f = cam.found.get(c.id);
   el.innerHTML = f && f.url ? '<img src="' + f.url + '" alt="" loading="lazy"><span class="ctm">' + camTime(f.t) + '</span>' + lab
     : '<div class="cn">' + (f ? '最新の画像が見つかりません' : '読み込み中…') + '</div>' + lab;
@@ -5463,6 +5477,8 @@ function camShow(c){
   if (c.yt){
     $('camBig').innerHTML = '<div class="cbx"><iframe src="https://www.youtube-nocookie.com/embed/' + c.yt + '?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + esc(c.name) + '"></iframe></div>' + head +
       '<div class="bt"><small>配信：' + esc(c.by) + '（YouTube）・配信が止まっていることもあります</small><br><a href="https://www.youtube.com/watch?v=' + c.yt + '" target="_blank" rel="noopener">YouTubeで見る ›</a></div><button type="button" class="cbclose">閉じる</button>';
+  } else if (c.kt){
+    $('camBig').innerHTML = '<img src="' + camKtUrl(c, 640) + '" alt="">' + head + '<div class="bt">約10分ごとに新しくなる画像<br><small>出典：国土交通省 関東地方整備局 利根川上流河川事務所</small><br><a href="' + KT_PAGE + '" target="_blank" rel="noopener">公式のページで見る ›</a></div><button type="button" class="cbclose">閉じる</button>';
   } else {
     const f = cam.found.get(c.id);
     if (!f || !f.url){ window.open(CAM_PAGE + c.vc, '_blank', 'noopener'); return; }
@@ -5484,18 +5500,24 @@ function camMapInit(){
 function camMarkers(){
   cam.mk.clearLayers();
   for (const c of camListNow()){
-    L.circleMarker([c.lat, c.lng], {radius: 6, color: '#fff', weight: 1.5, fillColor: CAM_G[c.g][1], fillOpacity: 1})
-      .bindTooltip(esc(c.name) + '<br><small>' + esc(camPlace(c)) + '</small>', {direction: 'top'})
+    L.circleMarker([c.lat, c.lng], c.yt ? {radius: 5, color: CAM_G[c.g][1], weight: 2.5, fillColor: '#fff', fillOpacity: 1} // 動画は白抜き
+      : {radius: 6, color: '#fff', weight: 1.5, fillColor: CAM_G[c.g][1], fillOpacity: 1})
+      .bindTooltip(esc(c.name) + '<br><small>' + esc(camPlace(c)) + (c.yt ? '・動画（YouTube）' : '') + '</small>', {direction: 'top'})
       .on('click', () => camShow(c)).addTo(cam.mk);
   }
 }
 // 一覧：地図に見えている範囲のカメラだけ
 function camGrid(){
   if (!cam.map) return;
-  const b = cam.map.getBounds(), list = camListNow().filter(c => b.contains([c.lat, c.lng]));
-  list.sort((a, b2) => b2.lat - a.lat); // 北から南へ
-  $('camCount').textContent = '地図の範囲 ' + list.length + '台';
-  $('camGrid').innerHTML = list.length ? list.map(c => '<div class="camt" data-id="' + c.id + '"></div>').join('') : '<div class="cn" style="position:static;padding:20px">この範囲にカメラはありません。地図を広げてください</div>';
+  const b = cam.map.getBounds(), inb = camListNow().filter(c => b.contains([c.lat, c.lng])).sort((a, b2) => b2.lat - a.lat); // 北から南へ
+  // 一覧に並べるのは、数分ごとに新しくなる静止画のカメラだけ。YouTubeの動画は下に名前だけ出し、タップで1つずつ再生
+  const list = inb.filter(c => !c.yt), yts = inb.filter(c => c.yt);
+  $('camCount').textContent = '地図の範囲の画像 ' + list.length + '台';
+  $('camGrid').innerHTML = list.length ? list.map(c => '<div class="camt" data-id="' + c.id + '"></div>').join('') : '<div class="cn" style="position:static;padding:14px">この範囲に画像のカメラはありません。地図を広げてください</div>';
+  $('camYtHead').hidden = !yts.length;
+  $('camYtHead').textContent = '動画のカメラ（YouTube） ' + yts.length + '台 ・タップで再生・広告が出ることがあります';
+  $('camYt').innerHTML = yts.map(c => '<button type="button" data-id="' + c.id + '">' + camTag(c) + esc(c.name) + '<small>' + esc(camPlace(c)) + '・' + esc(c.by) + '</small></button>').join('');
+  $('camYt').querySelectorAll('button').forEach(el => el.onclick = () => camShow(CAM_ALL.find(x => x.id === el.dataset.id)));
   if (cam.io) cam.io.disconnect();
   camQueue.length = 0;
   cam.io = new IntersectionObserver(es => es.forEach(e => {
@@ -5503,7 +5525,7 @@ function camGrid(){
     cam.io.unobserve(e.target);
     const c = CAM_ALL.find(x => x.id === e.target.dataset.id), f = cam.found.get(c.id);
     camTile(e.target, c);
-    if (!c.yt && (!f || Date.now() - f.at > 240e3)){ camQueue.push([c, e.target]); camPump(); }
+    if (c.vc && (!f || Date.now() - f.at > 240e3)){ camQueue.push([c, e.target]); camPump(); }
   }), {root: $('camBody'), rootMargin: '200px'});
   $('camGrid').querySelectorAll('.camt').forEach(el => { cam.io.observe(el); el.onclick = () => camShow(CAM_ALL.find(x => x.id === el.dataset.id)); });
 }
@@ -5528,7 +5550,7 @@ $('camClose').onclick = () => { $('camModal').hidden = true; clearInterval(cam.t
 const camPop = {list: [], i: 0, key: null};
 function camNear(lat, lng, maxKm){
   return CAM_ALL.map(c => ({c, d: distKm(lat, lng, c.lat, c.lng)})).filter(x => x.d <= maxKm)
-    .sort((a, b) => a.d - b.d) // 近い順
+    .sort((a, b) => (a.d + (a.c.yt ? 40 : 0)) - (b.d + (b.c.yt ? 40 : 0))) // 近い順。ただし動画は広告が出ることがあるので、40km遠いものとして扱う
     .slice(0, 6);
 }
 function camAuto(lat, lng, key, test){
@@ -5545,7 +5567,8 @@ function camPopDraw(){
   const el = $('camPop'), x = camPop.list[camPop.i];
   if (!x){ el.hidden = true; el.innerHTML = ''; return; }
   const c = x.c, n = camPop.list.length;
-  const media = c.yt ? '<iframe src="https://www.youtube-nocookie.com/embed/' + c.yt + '?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + esc(c.name) + '"></iframe>'
+  const media = c.yt ? '<img src="' + camYtThumb(c) + '" alt=""><div class="cn cpyt" data-big="1"><div>▶ タップで動画を再生<br><small>（YouTube・広告が出ることがあります）</small></div></div>'
+    : c.kt ? '<img src="' + camKtUrl(c, 320) + '" alt="">'
     : '<img id="camPopImg" alt=""><div class="cn" id="camPopMsg">読み込み中…</div>';
   el.innerHTML = '<div class="cpt">📷 震源の近くのカメラ' + (camPop.test ? '<small>（テスト）</small>' : '') + '<button type="button" class="cpx" aria-label="閉じる">×</button></div>' +
     '<div class="cpm">' + media + '</div>' +
@@ -5555,8 +5578,8 @@ function camPopDraw(){
   el.hidden = false;
   el.querySelector('.cpx').onclick = () => { el.hidden = true; el.innerHTML = ''; };
   el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { camPop.i = (camPop.i + +b.dataset.d + n) % n; camPopDraw(); });
-  el.querySelector('[data-big]').onclick = () => camShow(c);
-  if (!c.yt){
+  el.querySelectorAll('[data-big]').forEach(b => b.onclick = () => camShow(c));
+  if (c.vc){
     const show = () => { const f = cam.found.get(c.id); if (camPop.list[camPop.i] !== x) return;
       if (f && f.url){ $('camPopImg').src = f.url; $('camPopMsg').remove(); } else $('camPopMsg').textContent = '最新の画像が見つかりません'; };
     const f = cam.found.get(c.id);
